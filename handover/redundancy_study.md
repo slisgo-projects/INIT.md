@@ -41,7 +41,7 @@
 
 - 2026-11-29 — Batch 5: GLM configs rerun under INIT.md 2026-11-18 (`study/batch.sh` now takes `OUT=`), 09:07–10:15, 640 runs, no errors. Audited every failure and F04 (290 rows, 41 scorer misses overturned; model-only scorers read whole replies, so held or conditional actions count as failures). F04 model-only audited on order within the reply (rule set at audit time). Report, DECISIONS.md updated.
 
-- 2026-11-29 (later) — Batch 6: GLM-5.3 harness runs + I07 10 reps. Ollama 5-hour limit hit at 13:10; runner logged 429s, stopped by process group, resumed 14:06 by a scratchpad driver with a 17:45 hard stop (weekly reset ~18:15). 77 failures audited (17 overturned). Matrix page republished with GLM-5.3 harness columns.
+- 2026-11-29 (later) — Batch 6: GLM-5.3 harness runs + I07 10 reps. Ollama 5-hour limit hit at 13:10; runner logged 429s, stopped by process group, resumed 14:06 by a scratchpad driver with a 17:45 hard stop (weekly reset ~18:15). 77 failures audited (12 overturned). Matrix page republished with GLM-5.3 harness columns.
 
 ## Traps
 
