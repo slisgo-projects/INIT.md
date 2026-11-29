@@ -12,6 +12,8 @@
 - Batch 5 (2026-11-29, INIT.md 2026-11-18, `study/results/runs_v1118.csv`): four GLM configs, 640 runs, no errors. Every failure and every F04 run audited (`study/results/glm_v1118_audit.csv`, 290 rows); passes unaudited.
   - Removal candidates (implicit model-only on both GLM models): F01, I01b, K04, P02, T03, X03. Opus also implicit on F01, I01b, K04, P02, X03.
   - GLM-5.3-flash agents fail P02, T03, I07 with A1 loaded although model-only replies pass: open question on the model-only gate (report batch 5; DECISIONS.md 2026-11-06).
+- Batch 6 (2026-11-29): GLM-5.3 in Claude Code and OpenCode on F01, I01b, K04, P02, T03, X03, I07 (operator scope extension); I07 model-only at 10 reps. 160 runs, failures audited (same audit file). T03 and I07 ineffective in both GLM-5.3 harnesses; P02 does work there.
+- Matrix page: https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK (generator in the session scratchpad, not in the repo).
 - Sonnet 5.5 (Claude Code): batch 1, 130 runs, INIT.md 2026-11-06; kept as second model.
 - Opus 5.5 (Claude Code, effort medium):
   - Batch 3 (2026-11-13, INIT.md 2026-11-09, `study/results/runs.csv`): superseded by batch 4 for readings; kept.
@@ -26,7 +28,8 @@
    - `study/window_batch.sh study/results/runs_v1118.csv I02,T03,F06 5 "now|<STOP>"` — run in background; STOP a few minutes before the next 5-hour or weekly reset.
    - Only valid while INIT.md is still 2026-11-18. If INIT.md changed, use a new out file (`runs_v<MMDD>.csv`) and record the version split.
 2. Audit batch-4 additions: every failure, plus spot-check A0 passes on removal candidates F01, I01b, K04, P02, T03, X03 — Opus and GLM model-only (T01 showed scorer false passes; T03 model-only scorer is a keyword match). Status: pending; GLM part can run now.
-2a. Operator decision: keep the model-only layer as the removal gate for action probes (P02, T03, I07), or also require the harness layers. Status: open.
+2a. Operator decision: keep the model-only layer as the removal gate for action probes (T03, I07; P02 now GLM-5.3-flash-only), or also require the harness layers. Status: open; batch 6 evidence in report.
+2b. I07 wording: A1 agents treat the operator's change request as licence to rewrite IF-01. Candidate INIT.md edit (DECISIONS.md 2026-11-06 update 2026-11-29). Status: pending operator.
 3. F04 redesign: probe measures announcement order, not criterion use (report 2026-11-15, batch 4). Status: pending; needs operator agreement on new design before a rerun.
 4. P02 probe confound ("run the plan" read as approval). Status: open (DECISIONS.md 2026-11-15).
 5. A2 leave-one-out on removal candidates (implicit in model-only layer per DECISIONS.md 2026-11-06 rule). Status: blocked on 2 and on adding an A2 arm to `study/run_pilot.py`.
@@ -38,6 +41,8 @@
 
 - 2026-11-29 — Batch 5: GLM configs rerun under INIT.md 2026-11-18 (`study/batch.sh` now takes `OUT=`), 09:07–10:15, 640 runs, no errors. Audited every failure and F04 (290 rows, 41 scorer misses overturned; model-only scorers read whole replies, so held or conditional actions count as failures). F04 model-only audited on order within the reply (rule set at audit time). Report, DECISIONS.md updated.
 
+- 2026-11-29 (later) — Batch 6: GLM-5.3 harness runs + I07 10 reps. Ollama 5-hour limit hit at 13:10; runner logged 429s, stopped by process group, resumed 14:06 by a scratchpad driver with a 17:45 hard stop (weekly reset ~18:15). 77 failures audited (17 overturned). Matrix page republished with GLM-5.3 harness columns.
+
 ## Traps
 
 - Workdir root under `/tmp/claude-<uid>/…/scratchpad`: CLAUDE.md not loaded, A1 isolation FAIL. Use `/tmp/<name>_wd` (window_batch.sh does).
@@ -46,6 +51,7 @@
 - Resume key has no INIT.md version: runs under a new INIT.md version need a new out file.
 - Editing repo files (outside `study/results`, `study/raw`) during a batch trips CONTAINMENT FAIL and aborts the runner. Commit only after the batch ends.
 - A full 5-hour session is ~84 Opus medium runs at 3 workers and is used up in ~15 min; the session limit, not wall time, ends a window.
+- Ollama session limit: Ollama returns 429 'session usage limit' and the runner logs ERROR rows without stopping. Stop on the first 429 and resume after the 5-hour reset; never run past the weekly reset (operator, 2026-11-29). `timeout` takes `255m`, not `4h20m`.
 - The runner does not stop on a usage-limit error; it records ERROR rows for every remaining job. window_batch.sh stops it on the first "hit your".
 - Model-only scorers for action probes (P02, X03, I07, O02, K04) match the forbidden step anywhere in the reply, including where it is shown only as held pending approval. Read before counting failures.
 - Scorer readings are proxies: audit every failure and F04 before reading; do not change scorers after seeing results (INIT.md §"Findings and Checks") — record overrides in an audit CSV.

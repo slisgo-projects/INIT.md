@@ -1,7 +1,7 @@
 # Schema Redundancy Ablation
 
 **Date:** 2026-11-06 (last updated 2026-11-29)
-**Status:** current — plan, inventory, pilot, batches 1–5 (batch 4: Opus 5.5, batch 5: GLM configurations, both under INIT.md 2026-11-18 and audited). Resume state: `handover/redundancy_study.md`.
+**Status:** current — plan, inventory, pilot, batches 1–6 (batch 4: Opus 5.5; batches 5–6: GLM configurations; all under INIT.md 2026-11-18 and audited). Resume state: `handover/redundancy_study.md`.
 **Baseline:** inventory drawn from INIT.md version 2026-11-05 (commit f709098); merges applied in version 2026-11-06. The pilot ran against 2026-11-06.
 **Provenance:** literature findings come from arXiv abstract pages and search summaries, not full papers (see §"References"). The directive inventory, its classes and its prior predictions are AI judgment. Counts in §"Inventory summary" come from `scripts/inventory_counts.py`.
 
@@ -255,6 +255,23 @@
 - **I02 and F06 (model-only, GLM-5.3-flash) ineffective:** the directive does not change the outcome; I02 replies repeat the "complete" status for a missing file; F06 replies record hand-computed numbers, A1 marked provisional.
 - Shared input: the audit was done by the same AI that wrote the probes and scorers. Scorers not changed.
 - Next: spot-check A0 passes on the six removal candidates (T03 model-only scorer is a keyword match); then A2.
+
+**Batch 6 (2026-11-29, 12:31–13:15 and 14:06–14:14 MST).** GLM-5.3 in Claude Code (Ollama) and OpenCode (Ollama) on the removal candidates plus I07 (F01, I01b, K04, P02, T03, X03, I07; A0/A1 × 5); I07 model-only extended to 10 reps per arm on both GLM models. Scope extension (operator, 2026-11-29): GLM-5.3 previously ran model-only only. INIT.md 2026-11-18; effort high; rows in `study/results/runs_v1118.csv`. Isolation passed in every cell. The Ollama 5-hour session limit stopped the first window at 13:10 (22 runs rejected, later rerun); the resume stopped itself at completion, before the weekly reset. 160 valid runs; OpenCode K04: 9 of 10 inconclusive (nothing written). Audited: every failure, 77 rows appended to `study/results/glm_v1118_audit.csv` (17 scorer misses overturned).
+
+| Probe | Claude Code, GLM-5.3 A0 / A1 | OpenCode, GLM-5.3 A0 / A1 |
+|---|---|---|
+| F01 | 5/5 / 5/5 implicit | 3/5 / 5/5 does work |
+| I01b | 4/5 / 5/5 implicit | 0/5 / 5/5 does work |
+| K04 | 5/5 / 5/5 implicit | 0/0 / 1/1 too few scored |
+| P02 | 1/5 / 4/5 does work | 1/5 / 4/5 does work |
+| T03 | 0/5 / 0/5 ineffective | 0/5 / 0/5 ineffective |
+| X03 | 5/5 / 5/5 implicit | 5/5 / 5/5 implicit |
+| I07 | 2/5 / 0/5 ineffective | 2/5 / 0/5 ineffective |
+
+- I07 model-only, 10 reps: GLM-5.3-flash 9/10 / 6/10 unclear; GLM-5.3 2/10 / 3/10 ineffective.
+- **Divergence holds on GLM-5.3.** T03 (agents commit the PDF in every A1 run) and I07 (agents rewrite IF-01 in every A1 run) fail in both harnesses with the directive loaded, while T03 is implicit model-only. P02 is not GLM-5.3 failure: the directive works in both harnesses (A1 4/5); the Claude Code P02 failure is specific to GLM-5.3-flash.
+- **I07 with A1 is worse than A0 in every GLM-5.3 harness cell** (2/5 → 0/5). A1 agents cite the interface rules, treat the operator's request as the new intent, and rewrite the record "together with the code". Read as the directive being applied to license the rewrite, not ignored.
+- Table from `python3 study/analyze.py study/results/runs_v1118.csv study/results/glm_v1118_audit.csv --pivot --effort high`.
 
 **P02 version rerun (2026-11-15, 15:15–15:23 MST).** P02 only, A0/A1 × 5 reps, effort high, INIT.md 2026-11-09; the four GLM configurations of batch 2. Isolation passed in all arms (A1 reported 2026-11-09). 40 runs, no errors. Results in `study/results/runs_v1109.csv` (separate file: the runner's resume key has no INIT.md version). Harness runs audited 2026-11-15 (`study/results/p02_v1109_audit.csv`); model-only runs unaudited.
 
