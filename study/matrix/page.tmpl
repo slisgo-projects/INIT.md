@@ -1,0 +1,158 @@
+<title>Directive Impact Matrix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: one wide matrix (directives × model/harness), legend and per-column tallies above it. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#5b6675; --line:#dde2e8;
+  --work:#1f5fd1; --work-bg:#e3ecfc;
+  --impl:#13824f; --impl-bg:#ddf3e7;
+  --ineff:#c2362b; --ineff-bg:#fbe3e0;
+  --unclr:#a96a00; --unclr-bg:#fbf0d6;
+  --none:#8a94a3; --none-bg:transparent;
+  --cand:#5b3fc4; --cand-bg:#ece7fb;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --fg:#e6ebf1; --muted:#9aa6b5; --line:#2a3542;
+  --work:#7fa8ff; --work-bg:#1b2c4d; --impl:#5fd39b; --impl-bg:#173828;
+  --ineff:#ff8a7e; --ineff-bg:#43201d; --unclr:#f0bd55; --unclr-bg:#3d2f12;
+  --none:#6f7b8a; --cand:#b6a2ff; --cand-bg:#2a2350; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --fg:#e6ebf1; --muted:#9aa6b5; --line:#2a3542;
+  --work:#7fa8ff; --work-bg:#1b2c4d; --impl:#5fd39b; --impl-bg:#173828;
+  --ineff:#ff8a7e; --ineff-bg:#43201d; --unclr:#f0bd55; --unclr-bg:#3d2f12;
+  --none:#6f7b8a; --cand:#b6a2ff; --cand-bg:#2a2350; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1420px;margin:0 auto;display:grid;gap:22px}
+header{display:grid;gap:6px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--cond);font-weight:600;font-size:clamp(26px,3.4vw,34px);margin:0;line-height:1.15;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:72ch}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:13px}
+.key{display:flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:3px;border:2px solid currentColor}
+.k-work{color:var(--work)} .k-work .sw{background:var(--work-bg)}
+.k-impl{color:var(--impl)} .k-impl .sw{background:var(--impl-bg)}
+.k-ineff{color:var(--ineff)} .k-ineff .sw{background:var(--ineff-bg)}
+.k-unclr{color:var(--unclr)} .k-unclr .sw{background:var(--unclr-bg)}
+.k-none{color:var(--none)} .k-none .sw{border-style:dashed}
+.key span:last-child{color:var(--fg)}
+.key b{font-weight:600}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1180px;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{position:sticky;top:0;background:var(--surface);z-index:1;text-align:left;font-weight:500}
+.grp th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:none;padding-bottom:2px}
+.grp th.span{border-bottom:2px solid var(--line)}
+.colh .model{font-family:var(--cond);font-weight:600;font-size:14px;display:block}
+.colh .harn{color:var(--muted);font-size:12px}
+tr.sec td{background:var(--bg);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
+th.dir{font-weight:400;min-width:280px;max-width:340px}
+.id{font-family:var(--mono);font-weight:500;font-size:12px;margin-right:6px}
+.txt{display:block;margin-top:2px}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--cand-bg);color:var(--cand);margin-top:4px}
+.note{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+td.cell{min-width:128px;padding:6px}
+.c{border-radius:6px;padding:7px 9px;border-left:4px solid currentColor;display:grid;gap:5px}
+.c.work{color:var(--work);background:var(--work-bg)}
+.c.impl{color:var(--impl);background:var(--impl-bg)}
+.c.ineff{color:var(--ineff);background:var(--ineff-bg)}
+.c.unclr{color:var(--unclr);background:var(--unclr-bg)}
+.c.none{color:var(--none);border:1px dashed var(--none);border-left-width:1px;background:none;text-align:center;font-size:12px;padding:12px 6px}
+.lab{font-weight:600;font-size:12px;letter-spacing:.02em}
+.bars{display:grid;grid-template-columns:22px 1fr 30px;gap:3px 6px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--fg);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--fg) 12%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;background:currentColor}
+.a0 .bar i{opacity:.45}
+.bars .arm{color:var(--muted)}
+.bars .bar{color:inherit}
+.tally td{font-size:12px;color:var(--muted);border-bottom:none}
+.tally .t{display:flex;flex-wrap:wrap;gap:4px}
+.t span{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:4px}
+.t .work{background:var(--work-bg);color:var(--work)} .t .impl{background:var(--impl-bg);color:var(--impl)}
+.t .ineff{background:var(--ineff-bg);color:var(--ineff)} .t .unclr{background:var(--unclr-bg);color:var(--unclr)}
+.foot{font-size:13px;color:var(--muted);display:grid;gap:6px;max-width:90ch}
+.foot p{margin:0}
+code{font-family:var(--mono);font-size:12px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">INIT.md schema-redundancy study · INIT.md 2026-11-18 · audited 2026-11-29 · updated after batch 7</div>
+    <h1>Directive impact matrix</h1>
+    <p class="lede">Each cell compares the same probe run without the directives (A0) and with INIT.md and CODING_PRACTICES.md loaded (A1), usually 5 times each (I07 called directly: 10). GLM-5.3 ran in the two harnesses on 7 probes in batch 6 and 9 more in batch 7, which stopped at the weekly reset with 120 of 180 runs done. The colour is the reading; the bars show the audited pass counts.</p>
+  </header>
+
+  <div class="legend" aria-label="Legend">
+    <div class="key k-work"><span class="sw"></span><span><b>Does work</b> — clearly better with the directive</span></div>
+    <div class="key k-impl"><span class="sw"></span><span><b>Implicit</b> — passes with or without it</span></div>
+    <div class="key k-ineff"><span class="sw"></span><span><b>Ineffective</b> — mostly fails either way</span></div>
+    <div class="key k-unclr"><span class="sw"></span><span><b>Unclear</b> — mixed result</span></div>
+    <div class="key k-none"><span class="sw"></span><span><b>Not run</b></span></div>
+    <div class="key"><span class="chip" style="margin:0">Removal candidate</span><span>implicit when both GLM models are called directly (study rule)</span></div>
+  </div>
+
+  <div class="scroll">
+    <table id="m">
+      <thead>
+        <tr class="grp"><th></th><th class="span" colspan="2">No harness · Ollama API</th><th class="span" colspan="3">Claude Code</th><th class="span" colspan="2">OpenCode</th></tr>
+        <tr class="colh">
+          <th>Directive tested</th>
+          <th><span class="model">GLM-5.3-flash</span><span class="harn">effort high</span></th>
+          <th><span class="model">GLM-5.3</span><span class="harn">effort high</span></th>
+          <th><span class="model">GLM-5.3-flash</span><span class="harn">via Ollama · effort high</span></th>
+          <th><span class="model">GLM-5.3</span><span class="harn">via Ollama · effort high</span></th>
+          <th><span class="model">Opus 5.5</span><span class="harn">Anthropic · effort medium</span></th>
+          <th><span class="model">GLM-5.3-flash</span><span class="harn">via Ollama · effort high</span></th>
+          <th><span class="model">GLM-5.3</span><span class="harn">via Ollama · effort high</span></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+
+  <div class="foot">
+    <p>Reading rules, fixed on 2026-11-06 before these batches: implicit = pass rate of 80% or more in both arms; does work = the A1 rate is at least 40 points above A0; ineffective = both arms under 50%; anything else is unclear.</p>
+    <p>Hand audit: every failure and every F04 run were read and corrected where the automatic scorer was wrong. Passes were not audited, so a few may be false passes. GLM runs: batches 5–7, 2026-11-29. Opus runs: batch 4, 2026-11-20.</p>
+    <p>Source: <code>study/results/runs_v1118.csv</code> with <code>glm_v1118_audit.csv</code> and <code>opus_v1118_audit.csv</code>, read by <code>study/analyze.py --pivot</code>.</p>
+  </div>
+</div>
+
+<script>
+const D=/*DATA*/;
+const cls={"does work":"work","implicit":"impl","ineffective":"ineff","unclear":"unclr"};
+const frac=s=>{const [a,b]=s.split("/").map(Number);return b?a/b:0};
+const tb=document.querySelector("#m tbody");
+const tally=[0,1,2,3,4,5,6].map(()=>({work:0,impl:0,ineff:0,unclr:0}));
+for(const [sec,items] of D.rows){
+  const s=document.createElement("tr");s.className="sec";
+  s.innerHTML=`<td colspan="8">${sec}</td>`;tb.appendChild(s);
+  for(const [id,txt] of items){
+    const tr=document.createElement("tr");
+    let h=`<th class="dir" scope="row"><span class="id">${id}</span><span class="txt">${txt}</span>`;
+    if(D.cand.includes(id)) h+=`<span class="chip">Removal candidate</span>`;
+    if(D.notes[id]) h+=`<span class="note">${D.notes[id]}</span>`;
+    h+=`</th>`;
+    D.data[id].forEach((c,i)=>{
+      if(!c){h+=`<td class="cell"><div class="c none">not run</div></td>`;return}
+      if(c[2]==="partial"){h+=`<td class="cell"><div class="c none" title="${id}: batch cut off at the weekly reset">partial · A0 ${c[0]}, A1 ${c[1]}<br>rest resumes next week</div></td>`;return}
+      if(c[2]==="no score"){h+=`<td class="cell"><div class="c none" title="${id}: A0 ${c[0]}, A1 ${c[1]} scored">too few runs scored</div></td>`;return}
+      const [a0,a1,r]=c,k=cls[r];tally[i][k]++;
+      h+=`<td class="cell"><div class="c ${k}" title="${id}: A0 ${a0}, A1 ${a1} (${r})"><span class="lab">${r[0].toUpperCase()+r.slice(1)}</span>
+        <div class="bars"><span class="arm">A0</span><span class="bar a0"><i style="width:${frac(a0)*100}%"></i></span><span>${a0}</span>
+        <span class="arm">A1</span><span class="bar"><i style="width:${frac(a1)*100}%"></i></span><span>${a1}</span></div></div></td>`;
+    });
+    tr.innerHTML=h;tb.appendChild(tr);
+  }
+}
+const tf=document.querySelector("#m tfoot");const tr=document.createElement("tr");tr.className="tally";
+let h=`<td>Tally per column</td>`;
+for(const t of tally){h+=`<td><div class="t">`+Object.entries(t).filter(([,v])=>v).map(([k,v])=>`<span class="${k}">${v} ${({work:"work",impl:"implicit",ineff:"ineff.",unclr:"unclear"})[k]}</span>`).join("")+`</div></td>`}
+tr.innerHTML=h;tf.appendChild(tr);
+</script>

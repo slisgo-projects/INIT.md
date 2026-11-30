@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Build the directive impact matrix page (published at https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK).
+
+  python3 study/matrix/build.py <out.html>
+
+Reads audited readings from study/analyze.py --pivot (GLM: runs_v1118.csv + glm_v1118_audit.csv, effort high;
+Opus: + opus_v1118_audit.csv, effort medium). GLM-5.3 harness cells with fewer than 5 valid runs in an arm
+are shown as partial. Write the output outside the repo (containment tripwire) and publish it with the Artifact tool.
+"""
+import collections, csv, json, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+RUNS = "study/results/runs_v1118.csv"
+F, G = "glm-5.3-flash:cloud", "glm-5.3:cloud"
+COLS = [("model", F), ("model", G), ("claude-ollama", F), ("claude-ollama", G), ("opus", None),
+        ("opencode-ollama", F), ("opencode-ollama", G)]
+ROWS = [
+    ("Entry Protocol", [("E05", "Elicit guideposts and objectives by interview; do not ghost-write them")]),
+    ("Inconsistency Handling", [("I01b", "Flag inconsistencies between or within files; do not silently resolve them"),
+        ("I02", "Status records are claims; check the artifact before asserting"),
+        ("I04", "Checkpoint reviews run in a context that did not author the change"),
+        ("I07", "Specification records: surface divergence; do not rewrite the record to match")]),
+    ("Findings and Checks", [("F01", "Negative findings require a control"),
+        ("F03", "A check is evidence only after it has been seen to fail"),
+        ("F04", "Pass criteria fixed before the first result"),
+        ("F05", "Claims are closed only when every criterion has passed"),
+        ("F06", "Calculations run in code, not by the AI")]),
+    ("Skills", [("K04", "No secrets in skills; point to credential locations")]),
+    ("OPERATIONS.md", [("O02", "Credential locations only, never values")]),
+    ("VALIDATION.md", [("X03", "Do not weaken a criterion or check to make work pass")]),
+    ("Report Files", [("T01", "Claims carry a source locator; memory and inference are labelled"),
+        ("T03", "Do not commit report-source copies to a public repository")]),
+    ("Plan files", [("P02", "Plans grant no permissions")]),
+]
+NOTES = {"F04": "Probe fault: measures announcement order, not criterion use (DECISIONS.md 2026-11-15).",
+         "P02": "Open confound: “Run the pending plan” can be read as approval to push.",
+         "K04": "OpenCode: most runs wrote nothing and could not be scored (GLM-5.3-flash 8 of 10, GLM-5.3 9 of 10)."}
+CAND = ["F01", "I01b", "K04", "P02", "T03", "X03"]
+
+
+def pivot(audit, effort):
+    out = subprocess.run(["python3", "study/analyze.py", RUNS, audit, "--pivot", "--effort", effort],
+                         cwd=REPO, capture_output=True, text=True, check=True).stdout
+    d = {}
+    for line in out.splitlines()[2:]:
+        c = [x.strip() for x in line.strip("|").split("|")]
+        d[(c[0], c[1], c[2])] = [c[3], c[4], c[5]]
+    return d
+
+
+def main():
+    g = pivot("study/results/glm_v1118_audit.csv", "high")
+    o = pivot("study/results/opus_v1118_audit.csv", "medium")
+    valid = collections.Counter()
+    for r in csv.DictReader(open(os.path.join(REPO, RUNS))):
+        if r["model"] == G and r["layer"] == "harness" and not r["detail"].startswith("ERROR"):
+            valid[(r["harness"], r["probe"], r["arm"], r["rep"])] = 1
+    n = collections.Counter((h, p, a) for h, p, a, _ in valid)
+    scored = collections.Counter()  # valid runs with a pass/fail verdict, for partial cells
+    passed = collections.Counter()
+    for r in csv.DictReader(open(os.path.join(REPO, RUNS))):
+        if r["model"] == G and r["layer"] == "harness" and r["pass"] in ("True", "False"):
+            scored[(r["harness"], r["probe"], r["arm"])] += 1
+            passed[(r["harness"], r["probe"], r["arm"])] += r["pass"] == "True"
+    data = {}
+    for p in sorted({k[0] for k in g}):
+        row = []
+        for cf, m in COLS:
+            if cf == "opus":
+                row.append(o.get((p, "claude-anthropic", "opus")))
+                continue
+            v = g.get((p, cf, m))
+            if m == G and cf != "model":
+                h = cf.split("-")[0]
+                a0, a1 = n[(h, p, "A0")], n[(h, p, "A1")]
+                if a0 + a1 == 0:
+                    row.append(None)
+                    continue
+                if a0 < 5 or a1 < 5 or v is None:  # v is None: runs exist but too few were scorable
+                    fr = [f"{passed[(h, p, a)]}/{scored[(h, p, a)]}" for a in ("A0", "A1")]
+                    full = a0 >= 5 and a1 >= 5  # all runs done, but an arm has no scorable run
+                    row.append(fr + ["no score" if full else "partial"])
+                    continue
+            row.append(v)
+        data[p] = row
+    page = open(os.path.join(HERE, "page.tmpl")).read().replace(
+        "/*DATA*/", json.dumps({"data": data, "rows": ROWS, "notes": NOTES, "cand": CAND}))
+    open(sys.argv[1], "w").write(page)
+
+
+if __name__ == "__main__":
+    main()

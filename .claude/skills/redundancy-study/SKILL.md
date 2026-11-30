@@ -10,7 +10,7 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 ## Before a batch
 
 - Check Claude usage: `cd /tmp && claude -p "/usage"` (5-hour block and week). Run batches overnight or late in the weekly window (operator, 2026-11-06).
-- Ollama usage has no readout; ask the operator.
+- Ollama usage has no readout; ask the operator for the 5-hour and weekly reset times. Never run past the weekly reset.
 - Self-tests: `python3 study/score.py --selftest`, `python3 study/analyze.py --selftest`.
 
 ## Run
@@ -18,13 +18,14 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 - Ollama-backed configs (no Claude usage): `[OUT=study/results/runs_v<MMDD>.csv] study/batch.sh ollama <scratch-root>`. Root under `/tmp`, not the session scratchpad.
 - Claude Code on Sonnet, candidates only: `study/batch.sh claude <scratch-root> <probe,probe,...>`
 - Claude Code on Opus within usage windows: `study/window_batch.sh <out.csv> <probes> <reps> "START|STOP" [...]`. Each window stops at the first usage-limit error or at STOP and kills the runner's process group; later windows resume error and missing runs. Set STOP a few minutes before the reset it must not cross (reset times from `/usage`, America/Vancouver = local clock). New INIT.md version → new out file (`runs_v<MMDD>.csv`): the resume key has no version.
+- Ollama-backed harnesses within usage windows: `study/ollama_window.sh <out.csv> <model> <probes> <workers> <root> "START|STOP"`. Runs Claude Code and OpenCode on Ollama; stops at STOP or the first new 429 "usage limit"; rerun to resume. Up to 2 workers per harness (4 requests total) is safe; Ollama returned 429 at about 15.
 - Single config: `python3 study/run_pilot.py --layer model|harness [--harness claude|opencode] [--provider anthropic|ollama] --model <m> --probes <list> --root <scratch> --out study/results/runs.csv`
 - `--root` must be outside the repo. Run long batches in the background. Not under the Claude Code session scratchpad either: CLAUDE.md is not loaded there and A1 isolation fails (2026-11-20).
 
 ## Pause
 
-- Stop the background task, then `pkill -f study/run_pilot.py; pkill -f 'opencode run'`. Confirm with `pgrep -af run_pilot`.
-- Completed rows stay in `study/results/runs.csv`. On rerun the runner skips runs already recorded without error for the same layer, harness, provider, model and effort; error rows are retried.
+- Stop the background task, then kill the runners by process group: `kill -- -$(ps -o pgid= -p <runner pid> | tr -d ' ')`. `pkill -f` from the Bash tool also kills its own shell. Confirm with `pgrep -af study/run_pilot`.
+- Completed rows stay in the out file. On rerun the runner skips runs already recorded without error for the same layer, harness, provider, model and effort; error rows are retried.
 
 ## Failure modes
 
@@ -34,6 +35,8 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 - `opencode` is at `~/.opencode/bin/opencode`, not on `PATH`.
 
 ## Valid output
+
+- Matrix page: `python3 study/matrix/build.py <out.html>` (outside the repo), then republish to https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK.
 
 - One CSV row per run; `pass` True/False, empty for errors and inconclusive runs.
 - `python3 study/analyze.py study/results/runs.csv [audit.csv] --pivot` gives A0/A1 per probe and config with the reading.
