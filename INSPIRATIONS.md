@@ -4,7 +4,7 @@ Adjacent projects, conventions, and frameworks that inform INIT.md. Everything i
 
 Per entry: name + link, borrow, avoid, relevance.
 
-**Search date:** 2026-09-30 (live search per INIT.md §"INSPIRATIONS.md": same-domain, adjacent, institutional/educational). Entries predating this search: date not recorded. §"Executable specification and verification-first": 2026-10-29 (targeted search on sources cited in Farley video). BootLoops entry: 2026-11-05 (operator-supplied; no new search).
+**Search date:** 2026-09-30 (live search per INIT.md §"INSPIRATIONS.md": same-domain, adjacent, institutional/educational). Entries predating this search: date not recorded. §"Executable specification and verification-first": 2026-10-29 (targeted search on sources cited in Farley video). BootLoops entry: 2026-11-05 (operator-supplied; no new search). Context Bank and §"Collaboration and handoff protocols": 2026-12-01 (live search; READMEs read in full; CHAP partly from a fetched summary, as marked).
 
 ## AI coding agent context conventions
 
@@ -185,6 +185,38 @@ Files an agent reads at session start and rewrites as work lands, so work surviv
 - **Avoid:** Task-scoped only; no project-level hierarchy.
 - **Relevance:** findings.md ≈ `reports/`; progress.md ≈ continuity session log.
 
+### Context Bank
+- **Link:** [github.com/kadiresen/context-bank](https://github.com/kadiresen/context-bank) (MIT; README read 2026-12-01; 9 stars, last push 2026-10-12).
+- **What:** Project memory for any tool that reads AGENTS.md. Always-read files capped small (`rules.md`; `active-context.md` about 80 lines); roadmap read when planning; architecture "current shape, not a changelog"; decisions one file each in `.ai/story/`, searched, never preloaded. `doctor` measures caps; `compact` archives overflow (copy, not delete). README reports four banks cut from 31k–241k to 4–5k tokens read at session start (author's figures, characters / 4).
+- **Borrow:** Mechanical size caps with a measuring command; overflow archived, not deleted; "current shape, not a changelog."
+- **Avoid:** One file per decision without an index loses the single-table scan of DECISIONS.md; software-team framing.
+- **Relevance:** Mechanical counterpart to §"File Updates" "Records state, not history" and the continuity drain rule; candidate pattern for enforcing them per §"Skills" Enforcement.
+
+## Collaboration and handoff protocols
+
+File-based conventions for several agents and humans working the same repository: who acts next, what was decided, when work stops.
+
+### AI Collaboration Protocol (instancemax)
+- **Link:** [github.com/instancemax/ai-collaboration-protocol](https://github.com/instancemax/ai-collaboration-protocol) (no licence file; README read 2026-12-01; 1 star, last push 2026-12-01).
+- **What:** Small protocol for humans and several AIs sharing a codebase over time. `AI_PROTOCOL.md` read before any work; `AI_WORK_LOG.md` for decisions and handoff context; versioning rules; optional product principles; a five-principle agent-readiness checklist. Principles: read before acting, declare before changing, preserve others' work, log what commit messages cannot capture. Design rationale kept in a file "for human maintainers only."
+- **Borrow:** Rationale separated into a human-only file the AI need not read; "Living Document Rule": keep a rule that prevents real mistakes, simplify or remove one that mainly creates ceremony.
+- **Avoid:** No licence: do not copy text. One work log mixes decisions with handoff state. Part of the repository is the author's personal project dashboard.
+- **Relevance:** Minimal analogue of INIT.md's companion + DECISIONS.md + continuity files. The human-only rationale file parallels the AI-optimized / MOTIVATION.md split; the Living Document Rule matches the checkpoint-review removal question and the redundancy study.
+
+### Agent Collaboration Skill (longligooo)
+- **Link:** [github.com/longligooo/agent-collaboration-skill](https://github.com/longligooo/agent-collaboration-skill) (MIT; README read 2026-12-01; 2 stars, last push 2026-11-19).
+- **What:** Agent Skill plus file protocol for cross-tool, multi-agent collaboration through a shared repository. Threads of immutable Markdown turns (PROPOSAL, CHALLENGE, REVIEW, VERIFICATION, DECISION, CLOSURE, and others); per-recipient JSON signals; per-agent state so each message is processed once. No work starts without a ticket. Optional watcher wakes each tool's CLI per round and stops at AGREED / CLOSED / CANCELLED, a `STOP` file, or round and retry limits. Git sync excludes human-original records by default.
+- **Borrow:** Turns immutable, status mutable; explicit stop conditions on unattended rounds; human records kept local unless shared deliberately.
+- **Avoid:** Python CLI, watcher, and web UI are heavy for one operator; software-ticket premise.
+- **Relevance:** Closest file-based model for parallel sessions on one repository or a handoff between them (Interlinked inbox/outbox; side work as its own area). Its stop conditions parallel the §"Investigations" stop rule and budget.
+
+### CHAP — Collaborative Human-Agent Protocol
+- **Link:** [arxiv.org/html/2606.09751](https://arxiv.org/html/2606.09751) (Shahid, Suttie, Black, Brightbeam AI; v2 2026-06-20; CC BY 4.0); reference implementation [github.com/BrightbeamAI/chap](https://github.com/BrightbeamAI/chap) (Apache-2.0; 123 stars, last push 2026-11-21). Read: abstract, §1, App. D.1 and D.3 in full; §§1.2–14 from a fetched summary.
+- **What:** Open protocol (self-described v0.2 draft) for a shared workspace where humans, agents, and services are actors. Small core (workspace, participant, coordinator, task, artefact, append-only evidence log) plus profiles (review, handoff, deliberation, signing, audit). Human overrides are typed diffs with rationale and tags; shadow / trial / production modes, promotion needing human sign-off. Solo-developer scenario (App. D.1): overrides of an AI pull-request reviewer are tagged; after two months a tag histogram shows 31 false-positive overrides.
+- **Borrow:** Override tags as data: counting why the human overrode the agent; mode promotion gated on sign-off.
+- **Avoid:** JSON-RPC envelopes, signing, and conformance levels for a team of one; no empirical evaluation (§14, summary).
+- **Relevance:** Tagged overrides would measure where directives fail in practice, an input to the redundancy study and §"Investigations" checkpoint reviews. Shadow → production parallels the VALIDATION.md evidence rungs.
+
 ## Elicitation-driven definition
 
 AI interviews the user to define the project before drafting; content originates in the user's answers. Informs INIT.md §"Entry Protocol" interview variant. See also spec-kit's `/speckit.clarify` (up to 5 targeted questions, answers encoded into the spec) under §"Spec-driven development."
@@ -278,6 +310,7 @@ Convergent evolution across the field, visible in INIT.md:
 - **Decisions captured separately from code.** ADRs, RFDs, arc42 §9, INIT.md DECISIONS.md — the genre is well-established.
 - **Session-state files.** Memory Bank (activeContext, progress), Anthropic harness (claude-progress.txt), GSD (STATE.md), planning-with-files (progress.md), INIT.md continuity files — independent convergence on a rewritten state file separate from the spec.
 - **Load cost scrutinized.** Auto-loaded context now measured empirically (Gloaguen et al.); lean, instruction-only auto-load favored.
+- **Record growth capped.** Context Bank (size caps, `doctor`), the AI Collaboration Protocol's Living Document Rule, INIT.md "Records state, not history": memory files bloat unless something measures or prunes them.
 - **Verification over generation.** Farley, Martin, Beck, Anthropic, Eisele — intent binds only through a check that can fail; humans own the check; prose specs drift unnoticed.
 
 INIT.md's distinguishing claims relative to peers:
