@@ -43,7 +43,7 @@ Specification records (INTERFACES.md contracts, OPERATIONS.md entries) are the r
 
 During review: the user will request thorough reviews at checkpoints. The reviewer surfaces inconsistencies; the authoring session resolves them per the drafting rule above. Run checkpoint reviews in a context that did not author the changes under review. Checkpoint reviews also ask what can be removed: unnecessary content, requirements, phases, recurring records. Removed items follow the owning file's archive rule, if any.
 
-Propose a checkpoint review unprompted when an investigation's stop rule fires, after a week of active work on one area without a review, or when an area's records grow while its conclusions do not.
+Propose a checkpoint review unprompted when an investigation's stop rule fires, after five sessions on one area without a review, or when an area's continuity file doubles in length without a newly closed claim.
 
 # Findings and Checks
 
@@ -52,24 +52,23 @@ Propose a checkpoint review unprompted when an investigation's stop rule fires, 
 - **Checks must be independent.** A check certifies a result only if nothing it relies on shaped that result. Fix checks and pass criteria before the first result exists. Record any input the check shares with the work. A check designed after the result was seen is weak evidence.
 - **Claims are closed or open.** A claim is closed only when every criterion has passed and the evidence is recorded. Anything less is open and lists what remains.
 - **Calculations run in code.** Any number recorded, relied on for a decision, or reported is computed by a script, not by the AI. Keep the script in the project. Record which script and inputs produced the number. Check the script on a known-answer case before relying on its output. Re-check AI-computed numbers already in project files when next touched.
-- **Exploration carries no verdict.** Checks and pass criteria certify claims that a decision, record, or report rests on. Steps that map behaviour or try levers are exploration: record what was run and seen, without pass/fail (see §"Investigations").
+- **Exploration carries no verdict.** Checks and pass criteria certify claims that a decision rests on or that a report states as established. Steps that map behavior or try levers are exploration: record what was run and seen, without pass/fail (see §"Investigations").
 
 # Investigations
 
-An investigation is a series of analysis, simulation, or experiment steps on one question.
+An investigation is a series of analysis, simulation, or experiment steps on one question, expected to span more than one session.
 
-- **Serves a decision.** Name the open DECISIONS.md entry or phase deliverable it informs, and the result that would change it. Stop when no remaining step can change it.
-- **Workplan first.** Before the first step, write one page in the work area's continuity file or scaffolding file: question, frozen target, steps in order with one change per step, a fail action per step, stop rule, budget (runs, sessions, or days). The user approves it.
-- **Escalate at plan level.** Within an approved workplan, run steps, choose levers, and apply fail actions without asking. Return to the user when the stop rule fires, the budget is spent, or the target or goal would change; report the batch of results with a recommendation.
-- **Exploration, then confirmation.** Label each step.
-  - Exploration: maps behaviour, tries levers, locates limits. No held-out check, no pass/fail, no user gate per step.
-  - Confirmation: checks a claim a decision will rest on. §"Findings and Checks" applies in full.
-  - Never cite an exploration result as evidence for a decision until a confirmation step has checked it.
-- **Target changes state their cost.** A proposal to change the target, goal set, or reference lists the earlier results it invalidates and whether it moves the phase deliverable closer. On approval, re-run the invalidated results or mark them stale.
-- **Models state their scope.** Per model: the decisions it may inform and those it may not (missing physics, idealised inputs). Add fidelity only when a pending decision needs it. When a model's limits bind, prefer measurement on hardware or real data to further model refinement.
-- **Reuse before building.** Before writing a component, method, solver, controller, or tool, search for existing libraries, published designs, and reference implementations. Use one unless DECISIONS.md records why not.
-- **Placeholders for missing inputs.** When work proceeds without stakeholder data, list each placeholder and the results that rest on it in the work area's continuity file. Restate the open requests at each checkpoint review. When the input arrives, re-run or mark stale the results that rest on it.
-- **Side work gets its own area.** Infrastructure fault-finding or tooling work that interrupts an investigation runs as a separate `handover/` work area; its conclusion lands in OPERATIONS.md or a skill.
+- **Serves a decision.** Name the open DECISIONS.md entry or phase deliverable it informs, and the result that would change it.
+- **Workplan first.** Before the first step, write one page in the work area's continuity file: question, frozen target, steps in order (one change per step, each labeled exploration or confirmation), a fail action per step, stop rule, budget (runs, sessions, or days). Mark it `Status: proposed` and present it. Exploration steps may run while it is pending; confirmation steps and target changes wait for the user's approval.
+- **Escalate at plan level.** Within the workplan, run steps, choose levers, and apply fail actions without asking. Return to the user with the batch of results and a recommendation when the stop rule fires, the budget is spent, the target would change, or no remaining step can change the decision.
+- **Exploration, then confirmation.**
+  - Exploration: maps behavior, tries levers, locates limits. No held-out check, no pass/fail, no user gate per step.
+  - Confirmation: checks a claim a decision will rest on. §"Findings and Checks" applies in full. VALIDATION.md checks are always confirmation.
+  - A step's label is fixed in the workplan before it runs. Relabeling after a result is a target change.
+  - Never cite an exploration result as evidence for a decision until a confirmation step has checked it: exploration has no fixed criteria.
+- **Changes state their cost.** When a target, goal set, reference, or placeholder input changes, list the results resting on it and whether the change moves the phase deliverable closer; re-run those results or mark them stale. When work proceeds on placeholders for missing stakeholder input, list them in the continuity file and restate the open requests at each checkpoint review.
+- **Models state their scope.** Per model: the decisions it may inform and those it may not (omitted effects, idealized inputs). Add fidelity only when a pending decision needs it. When a model's limits bind, prefer real-world measurement or data to further refinement.
+- **Reuse before building.** Before writing a component, method, solver, controller, or tool, search for existing libraries, published designs, and reference implementations; use one where it fits. Record the search and choice in the workplan; in DECISIONS.md only when the choice has project-wide effect. Component-level counterpart of the INSPIRATIONS.md live search.
 
 # File Updates
 
@@ -101,10 +100,11 @@ Skip unchanged candidates silently. Surface uncertain cases per §"Inconsistency
 - `reports/` — a topic report, when a session completes an investigation worth reusing.
 - `handover/` — the session entry and roadmap statuses, at the end of a working session.
 
-**Records state, not history.** Keep each record to its job; put run-by-run history where it belongs and point to it.
-- Status lines (CLAUDE.md setup state, IMPLEMENTATION.md state of progress): current state in one line, plus a pointer.
-- DECISIONS.md entries: the decision, alternatives, rationale, status. Step results go to a run register or report in `reports/` and are cited, not appended as updates.
-- OPERATIONS.md: standing facts only. Fault investigations run in `handover/`; the conclusion lands here.
+**Records state, not history.** Run-by-run history goes to a report in `reports/` (a run log is a report) or a continuity file's session log, and is cited by pointer.
+- CLAUDE.md: no status lines; state lives in IMPLEMENTATION.md or `handover/`.
+- IMPLEMENTATION.md state of progress: one line per phase, plus a pointer.
+- DECISIONS.md entries: decision, alternatives, rationale, status. Status changes and dated one-line revisions are allowed; step results are cited, not appended.
+- OPERATIONS.md: standing facts only. Fault investigations run as their own `handover/` work area; the conclusion lands here.
 
 # Versioning
 

@@ -25,7 +25,7 @@
    - `study/window_batch.sh study/results/runs_v1118.csv I02,T03,F06 5 "now|<STOP>"`, STOP a few minutes before the next 5-hour or weekly reset.
 2. GLM-5.3 harnesses: finish batch 7 — 60 runs (Claude Code I04 A1 reps 2–4, F04; OpenCode I02 rest, E05, F03, I04, F04). Status: pending (Ollama usage, next week).
    - `study/ollama_window.sh study/results/runs_v1118.csv glm-5.3:cloud F05,O02,F06,T01,I02,E05,F03,I04,F04 2 /tmp/glm_v1118_wd2 "now|<STOP>"`; done runs are skipped. Driver not yet run live (derived from the batch 6–7 driver).
-   - Steps 1–2 valid only while INIT.md is still 2026-11-18; otherwise new out file `runs_v<MMDD>.csv`.
+   - INIT.md moved to 2026-12-01 (§"Investigations", DECISIONS.md 2026-12-01): steps 1–2 as written no longer apply; finish batch 7 with the 2026-11-18 INIT.md restored in the workdir, or start a new out file `runs_v1201.csv`. Operator's call.
 3. Spot-check A0 passes on removal candidates F01, I01b, K04, P02, T03, X03 — Opus and GLM model-only (T01 showed scorer false passes; T03 model-only scorer is a keyword match). No tokens. Status: pending; can run now.
 4. Operator decisions (DECISIONS.md 2026-11-06, updates 2026-11-29). Status: open.
    - Keep the model-only layer as the removal gate for action probes (T03, I07), or also require the harness layers.
