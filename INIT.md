@@ -2,7 +2,7 @@
 
 **Authors:** S. Lisgo, Opus 4.7, Fable 5, Opus 5, Fable 5.1, Opus 5.5
 
-**Version:** 2026-11-18 (date of last substantive change; see §"Versioning")
+**Version:** 2026-12-01 (date of last substantive change; see §"Versioning")
 
 **License:** Copyright (c) 2026 S. Lisgo. MIT License: https://github.com/slisgo-projects/INIT.md/blob/main/LICENSE
 
@@ -43,6 +43,8 @@ Specification records (INTERFACES.md contracts, OPERATIONS.md entries) are the r
 
 During review: the user will request thorough reviews at checkpoints. The reviewer surfaces inconsistencies; the authoring session resolves them per the drafting rule above. Run checkpoint reviews in a context that did not author the changes under review. Checkpoint reviews also ask what can be removed: unnecessary content, requirements, phases, recurring records. Removed items follow the owning file's archive rule, if any.
 
+Propose a checkpoint review unprompted when an investigation's stop rule fires, after a week of active work on one area without a review, or when an area's records grow while its conclusions do not.
+
 # Findings and Checks
 
 - **Negative findings require a control.** Before recording anything as unavailable or broken, either show the probe succeeds on a known-good instance, or reproduce the failure through an independent pathway. Unconfirmed negatives are `open` questions in DECISIONS.md, not constraints.
@@ -50,6 +52,24 @@ During review: the user will request thorough reviews at checkpoints. The review
 - **Checks must be independent.** A check certifies a result only if nothing it relies on shaped that result. Fix checks and pass criteria before the first result exists. Record any input the check shares with the work. A check designed after the result was seen is weak evidence.
 - **Claims are closed or open.** A claim is closed only when every criterion has passed and the evidence is recorded. Anything less is open and lists what remains.
 - **Calculations run in code.** Any number recorded, relied on for a decision, or reported is computed by a script, not by the AI. Keep the script in the project. Record which script and inputs produced the number. Check the script on a known-answer case before relying on its output. Re-check AI-computed numbers already in project files when next touched.
+- **Exploration carries no verdict.** Checks and pass criteria certify claims that a decision, record, or report rests on. Steps that map behaviour or try levers are exploration: record what was run and seen, without pass/fail (see §"Investigations").
+
+# Investigations
+
+An investigation is a series of analysis, simulation, or experiment steps on one question.
+
+- **Serves a decision.** Name the open DECISIONS.md entry or phase deliverable it informs, and the result that would change it. Stop when no remaining step can change it.
+- **Workplan first.** Before the first step, write one page in the work area's continuity file or scaffolding file: question, frozen target, steps in order with one change per step, a fail action per step, stop rule, budget (runs, sessions, or days). The user approves it.
+- **Escalate at plan level.** Within an approved workplan, run steps, choose levers, and apply fail actions without asking. Return to the user when the stop rule fires, the budget is spent, or the target or goal would change; report the batch of results with a recommendation.
+- **Exploration, then confirmation.** Label each step.
+  - Exploration: maps behaviour, tries levers, locates limits. No held-out check, no pass/fail, no user gate per step.
+  - Confirmation: checks a claim a decision will rest on. §"Findings and Checks" applies in full.
+  - Never cite an exploration result as evidence for a decision until a confirmation step has checked it.
+- **Target changes state their cost.** A proposal to change the target, goal set, or reference lists the earlier results it invalidates and whether it moves the phase deliverable closer. On approval, re-run the invalidated results or mark them stale.
+- **Models state their scope.** Per model: the decisions it may inform and those it may not (missing physics, idealised inputs). Add fidelity only when a pending decision needs it. When a model's limits bind, prefer measurement on hardware or real data to further model refinement.
+- **Reuse before building.** Before writing a component, method, solver, controller, or tool, search for existing libraries, published designs, and reference implementations. Use one unless DECISIONS.md records why not.
+- **Placeholders for missing inputs.** When work proceeds without stakeholder data, list each placeholder and the results that rest on it in the work area's continuity file. Restate the open requests at each checkpoint review. When the input arrives, re-run or mark stale the results that rest on it.
+- **Side work gets its own area.** Infrastructure fault-finding or tooling work that interrupts an investigation runs as a separate `handover/` work area; its conclusion lands in OPERATIONS.md or a skill.
 
 # File Updates
 
@@ -81,13 +101,18 @@ Skip unchanged candidates silently. Surface uncertain cases per §"Inconsistency
 - `reports/` — a topic report, when a session completes an investigation worth reusing.
 - `handover/` — the session entry and roadmap statuses, at the end of a working session.
 
+**Records state, not history.** Keep each record to its job; put run-by-run history where it belongs and point to it.
+- Status lines (CLAUDE.md setup state, IMPLEMENTATION.md state of progress): current state in one line, plus a pointer.
+- DECISIONS.md entries: the decision, alternatives, rationale, status. Step results go to a run register or report in `reports/` and are cited, not appended as updates.
+- OPERATIONS.md: standing facts only. Fault investigations run in `handover/`; the conclusion lands here.
+
 # Versioning
 
 INIT.md carries a date-based version stamp at the top: `Version: YYYY-MM-DD`.
 
 Update the version date on any substantive change — additions, deletions, or content rewrites affecting:
 - The file taxonomy or per-file content specs.
-- Workflow rules (Entry Protocol, File Updates, Versioning, Inconsistency Handling, Findings and Checks, Context Refresh, Stopping Criteria, Skills, CLAUDE.md Bootstrap, Plan files).
+- Workflow rules (Entry Protocol, File Updates, Versioning, Inconsistency Handling, Findings and Checks, Investigations, Context Refresh, Stopping Criteria, Skills, CLAUDE.md Bootstrap, Plan files).
 - Writing style rules.
 
 Do not bump for typo fixes, pure prose touch-ups in MOTIVATION.md, or DECISIONS.md log entries that don't change INIT.md itself.

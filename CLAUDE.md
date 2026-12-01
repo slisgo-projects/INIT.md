@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**Initialized against INIT.md version:** 2026-11-18
+**Initialized against INIT.md version:** 2026-12-01
 
 **Auto-loaded every session** (per INIT.md §"CLAUDE.md Bootstrap"):
 
