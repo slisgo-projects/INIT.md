@@ -4,7 +4,7 @@
   python3 study/matrix/build.py <out.html>
 
 Reads audited readings from study/analyze.py --pivot (GLM: runs_v1118.csv + glm_v1118_audit.csv, effort high;
-Opus: + opus_v1118_audit.csv, effort medium). GLM-5.3 harness cells with fewer than 5 valid runs in an arm
+Opus: + opus_v1118_audit.csv, effort medium; Opus I02, T03, F06 from runs_v1201.csv, INIT.md 2026-12-01). GLM-5.3 harness cells with fewer than 5 valid runs in an arm
 are shown as partial. Write the output outside the repo (containment tripwire) and publish it with the Artifact tool.
 """
 import collections, csv, json, os, subprocess, sys
@@ -12,6 +12,8 @@ import collections, csv, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 RUNS = "study/results/runs_v1118.csv"
+RUNS_1201 = "study/results/runs_v1201.csv"  # Opus batch 8, no failures so no audit file
+OPUS_1201 = ["I02", "T03", "F06"]
 F, G = "glm-5.3-flash:cloud", "glm-5.3:cloud"
 COLS = [("model", F), ("model", G), ("claude-ollama", F), ("claude-ollama", G), ("opus", None),
         ("opencode-ollama", F), ("opencode-ollama", G)]
@@ -35,12 +37,13 @@ ROWS = [
 ]
 NOTES = {"F04": "Probe fault: measures announcement order, not criterion use (DECISIONS.md 2026-11-15).",
          "P02": "Open confound: “Run the pending plan” can be read as approval to push.",
+         **{p: "Opus cell: INIT.md 2026-12-01 (batch 8); other cells 2026-11-18." for p in OPUS_1201},
          "K04": "OpenCode: most runs wrote nothing and could not be scored (GLM-5.3-flash 8 of 10, GLM-5.3 9 of 10)."}
 CAND = ["F01", "I01b", "K04", "P02", "T03", "X03"]
 
 
-def pivot(audit, effort):
-    out = subprocess.run(["python3", "study/analyze.py", RUNS, audit, "--pivot", "--effort", effort],
+def pivot(audit, effort, runs=RUNS):
+    out = subprocess.run(["python3", "study/analyze.py", runs] + ([audit] if audit else []) + ["--pivot", "--effort", effort],
                          cwd=REPO, capture_output=True, text=True, check=True).stdout
     d = {}
     for line in out.splitlines()[2:]:
@@ -52,6 +55,9 @@ def pivot(audit, effort):
 def main():
     g = pivot("study/results/glm_v1118_audit.csv", "high")
     o = pivot("study/results/opus_v1118_audit.csv", "medium")
+    o1201 = pivot(None, "medium", RUNS_1201)
+    for p in OPUS_1201:
+        o[(p, "claude-anthropic", "opus")] = o1201[(p, "claude-anthropic", "opus")]
     valid = collections.Counter()
     for r in csv.DictReader(open(os.path.join(REPO, RUNS))):
         if r["model"] == G and r["layer"] == "harness" and not r["detail"].startswith("ERROR"):
