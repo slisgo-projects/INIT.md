@@ -34,11 +34,13 @@
 6. P02 probe confound ("run the plan" read as approval). Status: open (DECISIONS.md 2026-11-15).
 7. A2 leave-one-out on removal candidates. Status: blocked on 3, 4 and on adding an A2 arm to `study/run_pilot.py`.
 8. Propose removals to operator; log in DECISIONS.md; edit INIT.md / CODING_PRACTICES.md. Status: blocked on 7.
+9. INIT.md 2026-12-01 inventory rows (I08, F10, Q01–Q11, U06; report §"Inventory"). Status: pending operator review of classes, priors and impacts. New H rows Q05, Q06, Q07, Q09 have no probes; writing them waits on that review.
 
 ## Session log
 
 - 2026-11-20/21 — Opus batch 4. Drained: report batch 4, DECISIONS.md 2026-11-06 (commits 547495c, 8749f36).
 - 2026-11-29 — GLM batches 5–7 (09:07–10:15, 12:31–14:14, 16:14–16:50), audits, matrix page. Drained: report batches 5–7, DECISIONS.md 2026-11-06 updates (commits ac8c84b–221103b). Ollama 5-hour limit hit once (13:10); weekly reset turned out ~16:57, not the ~18:15 inferred; batch 7 hard-stopped in time.
+- 2026-12-04 — Inventory extended for INIT.md 2026-12-01: 14 B rows (4 H, 10 M); summary and test order recomputed by `scripts/inventory_counts.py`. No runs.
 
 ## Traps
 

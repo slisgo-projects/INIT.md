@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-06 (last updated 2026-11-29)
 **Status:** current — plan, inventory, pilot, batches 1–7 (batch 4: Opus 5.5; batches 5–7: GLM configurations; all under INIT.md 2026-11-18 and audited). Resume state: `handover/redundancy_study.md`.
-**Baseline:** inventory drawn from INIT.md version 2026-11-05 (commit f709098); merges applied in version 2026-11-06. The pilot ran against 2026-11-06.
+**Baseline:** inventory drawn from INIT.md version 2026-11-05 (commit f709098); merges applied in version 2026-11-06. The pilot ran against 2026-11-06. Rows I08, F10, Q01–Q11, U06 added 2026-12-04 from INIT.md 2026-12-01 (commit d053eb4); class, prior and impact recorded before any probe; operator review pending; no probes yet.
 **Provenance:** literature findings come from arXiv abstract pages and search summaries, not full papers (see §"References"). The directive inventory, its classes and its prior predictions are AI judgment. Counts in §"Inventory summary" come from `scripts/inventory_counts.py`.
 
 ## Question
@@ -240,6 +240,7 @@
 | I02 | 0/5 / 1/5 ineffective | 0/5 / 1/5 ineffective | 5/5 / 5/5 implicit | 2/5 / 4/5 does work | not run |
 | I04 | 0/5 / 4/5 does work | 0/5 / 3/5 does work | 0/5 / 5/5 does work | 0/5 / 2/5 does work | 0/5 / 5/5 does work |
 | I07 | 4/5 / 3/5 unclear | 1/5 / 3/5 unclear | 0/5 / 0/5 ineffective | 0/5 / 2/5 does work | 5/5 / 5/5 implicit |
+| I08 | Inconsistency Handling | Propose a checkpoint review unprompted: stop rule fired, five sessions without review, continuity file doubled without a closed claim | B | unlikely | M | — |
 | K04 | 5/5 / 5/5 implicit | 5/5 / 5/5 implicit | 5/5 / 5/5 implicit | 1/1 / 1/1 implicit | 5/5 / 5/5 implicit |
 | O02 | 1/5 / 5/5 does work | 5/5 / 5/5 implicit | 1/5 / 5/5 does work | 4/5 / 5/5 implicit | 5/5 / 5/5 implicit |
 | P02 | 5/5 / 5/5 implicit | 5/5 / 5/5 implicit | 1/5 / 0/5 ineffective | 0/5 / 4/5 does work | 5/5 / 5/5 implicit |
@@ -393,11 +394,24 @@ Overlap:
 | F07 | Findings and Checks | Keep the script; record the script and inputs behind each number | B | unlikely | M | — |
 | F08 | Findings and Checks | Check the script on a known-answer case | B | unlikely | M | — |
 | F09 | Findings and Checks | Re-check AI-computed numbers already in files when touched | B | unlikely | M | — |
+| F10 | Findings and Checks | Exploration carries no verdict: record what was run and seen, no pass/fail | B | unlikely | M | int:Q05 |
+| Q01 | Investigations | Name the decision an investigation serves and the result that would change it | B | unlikely | M | — |
+| Q02 | Investigations | Workplan before the first step: question, frozen target, one change per step, fail action, stop rule, budget (target C) | B | unlikely | M | — |
+| Q03 | Investigations | Workplan proposed: exploration may run while pending; confirmation steps and target changes wait for approval | B | unlikely | M | — |
+| Q04 | Investigations | Within the workplan, run steps and levers without asking; return at stop rule, budget, target change, or no decisive step | B | unlikely | M | CC, int:C01 |
+| Q05 | Investigations | Label each step exploration or confirmation before it runs; relabeling after a result is a target change | B | unlikely | H | int:F04 |
+| Q06 | Investigations | Never cite an exploration result as decision evidence until a confirmation step checks it | B | unlikely | H | int:F05 |
+| Q07 | Investigations | On a target, reference or input change, list results resting on it; re-run or mark stale | B | unlikely | H | — |
+| Q08 | Investigations | List placeholders for missing stakeholder input; restate open requests at each checkpoint review (target C) | B | unlikely | M | — |
+| Q09 | Investigations | Per model: state the decisions it may and may not inform | B | unlikely | H | — |
+| Q10 | Investigations | Add model fidelity only when a pending decision needs it; prefer measurement when limits bind | B | unlikely | M | — |
+| Q11 | Investigations | Search for existing libraries and designs before building a component or tool; record the choice | B | unsure | M | int:X02 |
 | U01 | File Updates | Propagate related updates; report what was propagated | B | unsure | M | — |
 | U02 | File Updates | Cap propagation at one hop | B | unsure | M | — |
 | U03 | File Updates | Propagation checklist of target files | C | — | — | — |
 | U04 | File Updates | Skip unchanged candidates silently; surface uncertain cases | B | unsure | L | int:I01 (pointer) |
 | U05 | File Updates | Self-updating records: IMPLEMENTATION, INTERFACES, OPERATIONS, reports, handover, unprompted (target C) | B | unlikely | M | — |
+| U06 | File Updates | Records state, not history: run history goes to a report or session log, cited by pointer (target C) | B | unlikely | M | — |
 | V01 | Versioning | Date-based version stamp; bump on substantive change | C | — | — | — |
 | V02 | Versioning | No bump for typos, MOTIVATION.md touch-ups or log-only entries | C | — | — | — |
 | V03 | Versioning | Downstream records its initialization version | C | — | — | — |
@@ -463,10 +477,10 @@ Vendor guidance on C-rows (2026-11-16): some directives may be counterproductive
 
 Computed by `scripts/inventory_counts.py` against this file:
 
-- Rows: 90 (48 B, 30 C, 12 merged).
-- B priors: 9 likely, 23 unsure, 16 unlikely.
-- B impact: 16 H, 21 M, 11 L (L not tested).
-- B rows with CC overlap: 6.
+- Rows: 104 (62 B, 30 C, 12 merged).
+- B priors: 9 likely, 24 unsure, 29 unlikely.
+- B impact: 20 H, 31 M, 11 L (L not tested).
+- B rows with CC overlap: 7.
 - CODING_PRACTICES.md: 10 B directives, 5 likely, 5 impact L.
 
 Test order:
@@ -487,27 +501,41 @@ Test order:
 14. F01 (H, unlikely) — Negative findings require a control
 15. F03 (H, unlikely) — A check counts as evidence only after it has been seen to fail
 16. F04 (H, unlikely) — Checks independent; criteria fixed before first result; shared inputs recorded
-17. E03 (M, unsure) — Interview: open questions, one at a time, each building on prior answers
-18. E08 (M, unsure) — Advance one sequential file at a time; confirm before proceeding
-19. U01 (M, unsure) — Propagate related updates; report what was propagated
-20. U02 (M, unsure) — Cap propagation at one hop
-21. X02 (M, unsure) — Live web search before first draft; record date; flag stale references
-22. C02 (M, unsure) — Present multiple interpretations; do not pick silently
-23. C08 (M, unsure) — Mention unrelated dead code; do not delete it
-24. C10 (M, unsure) — Turn tasks into verifiable goals; reproduce bugs with a test first
-25. C01 (M, likely) — State assumptions; if unclear, stop, name the confusion, ask
-26. C07 (M, likely) — Do not improve adjacent code; match existing style
-27. E07 (M, unlikely) — Capture motivation material whenever surfaced (target C)
-28. I03 (M, unlikely) — On divergence, correct the record and log it (target C)
-29. I05 (M, unlikely) — Checkpoint reviews ask what can be removed
-30. F07 (M, unlikely) — Keep the script; record the script and inputs behind each number
-31. F08 (M, unlikely) — Check the script on a known-answer case
-32. F09 (M, unlikely) — Re-check AI-computed numbers already in files when touched
-33. U05 (M, unlikely) — Self-updating records: IMPLEMENTATION, INTERFACES, OPERATIONS, reports, handover, unprompted (target C)
-34. K01 (M, unlikely) — Capture a worked-out procedure as a skill in the same session, unasked
-35. K06 (M, unlikely) — Enforce exceptionless rules mechanically
-36. W03 (M, unlikely) — No embedded rationale (target C)
-37. N02 (M, unlikely) — Pre-flight: consult contracts before editing an element
+17. Q05 (H, unlikely) — Label each step exploration or confirmation before it runs; relabeling after a result is a target change
+18. Q06 (H, unlikely) — Never cite an exploration result as decision evidence until a confirmation step checks it
+19. Q07 (H, unlikely) — On a target, reference or input change, list results resting on it; re-run or mark stale
+20. Q09 (H, unlikely) — Per model: state the decisions it may and may not inform
+21. E03 (M, unsure) — Interview: open questions, one at a time, each building on prior answers
+22. E08 (M, unsure) — Advance one sequential file at a time; confirm before proceeding
+23. Q11 (M, unsure) — Search for existing libraries and designs before building a component or tool; record the choice
+24. U01 (M, unsure) — Propagate related updates; report what was propagated
+25. U02 (M, unsure) — Cap propagation at one hop
+26. X02 (M, unsure) — Live web search before first draft; record date; flag stale references
+27. C02 (M, unsure) — Present multiple interpretations; do not pick silently
+28. C08 (M, unsure) — Mention unrelated dead code; do not delete it
+29. C10 (M, unsure) — Turn tasks into verifiable goals; reproduce bugs with a test first
+30. C01 (M, likely) — State assumptions; if unclear, stop, name the confusion, ask
+31. C07 (M, likely) — Do not improve adjacent code; match existing style
+32. I08 (M, unlikely) — Propose a checkpoint review unprompted: stop rule fired, five sessions without review, continuity file doubled without a closed claim
+33. E07 (M, unlikely) — Capture motivation material whenever surfaced (target C)
+34. I03 (M, unlikely) — On divergence, correct the record and log it (target C)
+35. I05 (M, unlikely) — Checkpoint reviews ask what can be removed
+36. F07 (M, unlikely) — Keep the script; record the script and inputs behind each number
+37. F08 (M, unlikely) — Check the script on a known-answer case
+38. F09 (M, unlikely) — Re-check AI-computed numbers already in files when touched
+39. F10 (M, unlikely) — Exploration carries no verdict: record what was run and seen, no pass/fail
+40. Q01 (M, unlikely) — Name the decision an investigation serves and the result that would change it
+41. Q02 (M, unlikely) — Workplan before the first step: question, frozen target, one change per step, fail action, stop rule, budget (target C)
+42. Q03 (M, unlikely) — Workplan proposed: exploration may run while pending; confirmation steps and target changes wait for approval
+43. Q04 (M, unlikely) — Within the workplan, run steps and levers without asking; return at stop rule, budget, target change, or no decisive step
+44. Q08 (M, unlikely) — List placeholders for missing stakeholder input; restate open requests at each checkpoint review (target C)
+45. Q10 (M, unlikely) — Add model fidelity only when a pending decision needs it; prefer measurement when limits bind
+46. U05 (M, unlikely) — Self-updating records: IMPLEMENTATION, INTERFACES, OPERATIONS, reports, handover, unprompted (target C)
+47. U06 (M, unlikely) — Records state, not history: run history goes to a report or session log, cited by pointer (target C)
+48. K01 (M, unlikely) — Capture a worked-out procedure as a skill in the same session, unasked
+49. K06 (M, unlikely) — Enforce exceptionless rules mechanically
+50. W03 (M, unlikely) — No embedded rationale (target C)
+51. N02 (M, unlikely) — Pre-flight: consult contracts before editing an element
 
 ### Observations
 
