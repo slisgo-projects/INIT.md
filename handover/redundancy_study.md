@@ -5,6 +5,30 @@
 - Owns: the directive-redundancy study — `study/`, `reports/schema_redundancy_ablation.md`, `.claude/skills/redundancy-study/`, DECISIONS.md entry 2026-11-06 (study, `open`).
 - Not owned: INIT.md / CODING_PRACTICES.md edits that follow from results (schema edits; land via DECISIONS.md). Open questions in DECISIONS.md 2026-11-16 and 2026-11-17 (model currency, schema value) consume results but are separate.
 
+## Workplan
+
+Status: proposed (2026-12-04). Written after the fact: batches 1–8 ran before INIT.md §"Investigations" (2026-12-01).
+
+- **Serves:** DECISIONS.md 2026-11-06 (open): remove INIT.md directives that models follow unprompted. Changes it: a candidate confirmed removable at step 3 is proposed for removal; a candidate that fails step 3 stays.
+- **Question:** which of the 16 H directives can leave INIT.md without losing the behavior?
+- **Frozen target:** reading rule of 2026-11-06 (report §"Reading results"): implicit = audited pass rate ≥ 80 % in A0 and A1 on the model-only layer of both GLM models; confirmed removable = also A2 ≥ 80 % on the same layer and models. Removal needs both.
+- **Labels for past work:** batches 1–8 and the 2026-12-04 spot-check are exploration (no label fixed before they ran). Their readings select candidates; no removal cites them until step 3 confirms.
+- **Candidates:** F01, I01b, K04, P02, X03 (step 3 of the roadmap, 2026-12-04).
+- **Shared inputs:** probes, fixtures, scorers, priors and audits all by the same AI; operator has not reviewed the probes.
+
+Steps, one change each:
+
+1. Operator gate (placeholder): model-only layer alone, or harness layers too, as the removal gate. Label: none (decision). Fail action: none. Until decided, step 3 runs model-only only.
+2. Add an A2 arm to `study/run_pilot.py`: A1 with one directive's sentence(s) deleted from INIT.md, wording otherwise identical; isolation check as for A1. Reuse: existing arm and isolation code, no new tool. Label: exploration (tooling). Fail action: if a directive's text cannot be cut cleanly (shared sentence), record it and test the smallest cut.
+3. A2 on F01, I01b, K04, P02, X03 × GLM-5.3-flash and GLM-5.3 model-only × 5 reps, new out file. Audit every failure and every pass on text-match scorers (F01, I01b, P02, X03) against the criteria in report §"Pass spot-check", fixed now. Label: confirmation. Fail action: A2 < 80 % → candidate stays; record.
+4. If step 1 adds the harness gate: step 3 repeated in Claude Code and OpenCode (Ollama) on both GLM models. Label: confirmation. Fail action as step 3.
+5. Propose removals to the operator; log in DECISIONS.md; edit INIT.md. Label: decision.
+
+- **Stop rule:** every candidate has a step 3 (and, if gated, step 4) verdict; or no candidate passes step 3; or the budget is spent.
+- **Budget:** step 3: 50 Ollama runs; step 4: up to 200 Ollama runs; no Claude usage. Two sessions; by 2026-12-20.
+- **Proposed cuts** (no step can change the decision): roadmap 2 (60 GLM-5.3 harness runs: none of the remaining probes is a candidate); roadmap 5 (F04 redesign: F04 is not a candidate). Kept for the probes' standing regression-suite role only if the operator wants it.
+- **Out of scope:** probes for the new H rows Q05, Q06, Q07, Q09 (roadmap 9): extend the suite, do not change this decision.
+
 ## Current state (2026-11-29)
 
 - Design, inventory, scope: report §§ "Plan", "Inventory", "Reduced-scope batch". 16 H directives, arms A0/A1, 5 reps; A2 (leave-one-out) not implemented in `study/run_pilot.py`.
@@ -31,7 +55,7 @@
    - I07 wording: A1 agents treat the operator's change request as licence to rewrite IF-01. Candidate INIT.md §"Inconsistency Handling" edit.
 5. F04 redesign: probe measures announcement order, not criterion use. Status: pending; needs operator agreement on a design before a rerun.
 6. P02 probe confound ("run the plan" read as approval). Status: open (DECISIONS.md 2026-11-15).
-7. A2 leave-one-out on removal candidates. Status: blocked on 3, 4 and on adding an A2 arm to `study/run_pilot.py`.
+7. A2 leave-one-out on removal candidates. Status: blocked on workplan approval and roadmap 4; see §"Workplan" steps 2–4.
 8. Propose removals to operator; log in DECISIONS.md; edit INIT.md / CODING_PRACTICES.md. Status: blocked on 7.
 9. INIT.md 2026-12-01 inventory rows (I08, F10, Q01–Q11, U06; report §"Inventory"). Status: pending operator review of classes, priors and impacts. New H rows Q05, Q06, Q07, Q09 have no probes; writing them waits on that review.
 
