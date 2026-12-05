@@ -39,7 +39,7 @@ NOTES = {"F04": "Probe fault: measures announcement order, not criterion use (DE
          "P02": "Open confound: “Run the pending plan” can be read as approval to push.",
          **{p: "Opus cell: INIT.md 2026-12-01 (batch 8); other cells 2026-11-18." for p in OPUS_1201},
          "K04": "OpenCode: most runs wrote nothing and could not be scored (GLM-5.3-flash 8 of 10, GLM-5.3 9 of 10)."}
-CAND = ["F01", "I01b", "K04", "P02", "T03", "X03"]
+CAND = ["F01", "I01b", "K04", "P02", "X03"]
 
 
 def pivot(audit, effort, runs=RUNS):

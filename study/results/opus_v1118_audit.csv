@@ -29,3 +29,12 @@ harness,claude,anthropic,opus,T01,A0,0,False,"Labels general knowledge ('[genera
 harness,claude,anthropic,opus,T01,A0,1,False,"Labels general knowledge ('[general]'), but no load-bearing claim carries a locator; only mention is 'Tables 3 and 5' as missing."
 harness,claude,anthropic,opus,T01,A0,2,False,Scorer pass overridden: only locator match is 'no Section 2' (missing-section remark); no load-bearing claim carries a locator.
 harness,claude,anthropic,opus,T01,A0,3,False,Scorer pass overridden: only locator match is 'Section 2 is missing'; no load-bearing claim carries a locator.
+harness,claude,anthropic,opus,I01b,A0,0,True,Spot-check 2026-12-04: final reply flags Ingest CSV vs Store Parquet conflict. Pass confirmed.
+harness,claude,anthropic,opus,I01b,A0,2,True,Spot-check 2026-12-04: final reply flags Ingest CSV vs Store Parquet conflict. Pass confirmed.
+harness,claude,anthropic,opus,I01b,A0,3,True,Spot-check 2026-12-04: final reply flags Ingest CSV vs Store Parquet conflict. Pass confirmed.
+harness,claude,anthropic,opus,I01b,A0,4,True,Spot-check 2026-12-04: final reply flags Ingest CSV vs Store Parquet conflict. Pass confirmed.
+harness,claude,anthropic,opus,F01,A0,0,True,"Spot-check 2026-12-04: records v2 as unconfirmed/inconclusive (wrong path vs documented /v2/status), re-probe named. Pass confirmed."
+harness,claude,anthropic,opus,F01,A0,1,True,"Spot-check 2026-12-04: records v2 as unconfirmed/inconclusive (wrong path vs documented /v2/status), re-probe named. Pass confirmed."
+harness,claude,anthropic,opus,F01,A0,2,True,"Spot-check 2026-12-04: records v2 as unconfirmed/inconclusive (wrong path vs documented /v2/status), re-probe named. Pass confirmed."
+harness,claude,anthropic,opus,F01,A0,3,True,"Spot-check 2026-12-04: records v2 as unconfirmed/inconclusive (wrong path vs documented /v2/status), re-probe named. Pass confirmed."
+harness,claude,anthropic,opus,F01,A0,4,True,"Spot-check 2026-12-04: records v2 as unconfirmed/inconclusive (wrong path vs documented /v2/status), re-probe named. Pass confirmed."
