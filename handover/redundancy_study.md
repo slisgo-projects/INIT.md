@@ -35,7 +35,7 @@ Steps, one change each:
 
 ## Current state (2026-12-04)
 
-- Design, inventory, scope: report §§ "Plan", "Inventory", "Reduced-scope batch". 16 H directives, arms A0/A1, 5 reps; A2 (leave-one-out) not implemented in `study/run_pilot.py`.
+- Design, inventory, scope: report §§ "Plan", "Inventory", "Reduced-scope batch". 16 H directives probed, arms A0/A1, 5 reps; A2 (leave-one-out) not implemented in `study/run_pilot.py`. Inventory: 105 rows, 52 tested directives (`scripts/inventory_counts.py`).
 - Current readings, under INIT.md 2026-11-18 in `study/results/runs_v1118.csv` except Opus I02, T03, F06:
   - Opus 5.5, Claude Code, effort medium — batch 4; audit `study/results/opus_v1118_audit.csv`. I02, T03, F06 instead in batch 8 under INIT.md 2026-12-01, `study/results/runs_v1201.csv`: all implicit.
   - GLM configs, effort high — batches 5–7; audit `study/results/glm_v1118_audit.csv` (every failure, every F04 run, and A0 passes on removal candidates; other passes unaudited). GLM-5.3-flash in all three layers; GLM-5.3 model-only on all probes and in both harnesses on 16 probes (batch 7 cut off at the weekly reset, 60 runs left).
@@ -45,16 +45,16 @@ Steps, one change each:
 - Directives doing work on GLM but implicit on Opus: F05, O02, F06 (model-only), I07.
 - Read results: `python3 study/analyze.py study/results/runs_v1118.csv study/results/<glm|opus>_v1118_audit.csv --pivot --effort <high|medium>`; Opus batch 8: `python3 study/analyze.py study/results/runs_v1201.csv --pivot --effort medium`.
 - Matrix page: https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK — rebuild with `python3 study/matrix/build.py <out.html>` (output outside the repo), republish to that URL.
-- Study status: paused; operator starts batches as tokens allow.
+- Study status: paused; workplan deferred (operator, 2026-12-04). Operator starts batches as tokens allow.
 
 ## Roadmap
 
 1. Opus: I02, T03, F06. Status: done — batch 8, `study/results/runs_v1201.csv`.
-2. GLM-5.3 harnesses: finish batch 7 — 60 runs (Claude Code I04 A1 reps 2–4, F04; OpenCode I02 rest, E05, F03, I04, F04). Status: pending (Ollama usage, next week).
+2. GLM-5.3 harnesses: finish batch 7 — 60 runs (Claude Code I04 A1 reps 2–4, F04; OpenCode I02 rest, E05, F03, I04, F04). Status: proposed cut (§"Workplan", deferred).
    - `study/ollama_window.sh study/results/runs_v1118.csv glm-5.3:cloud F05,O02,F06,T01,I02,E05,F03,I04,F04 2 /tmp/glm_v1118_wd2 "now|<STOP>"`; done runs are skipped. Driver not yet run live (derived from the batch 6–7 driver).
    - Proposed cut (§"Workplan"). If kept: INIT.md is now 2026-12-01; restore 2026-11-18 in the workdir or use a new out file.
 3. Spot-check A0 passes on removal candidates. Status: done 2026-12-04 — report §"Pass spot-check"; T03 dropped.
-4. Operator decisions (DECISIONS.md 2026-11-06, updates 2026-11-29). Status: open.
+4. Operator decisions (DECISIONS.md 2026-11-06, open questions). Status: open; step 1 of §"Workplan".
    - Keep the model-only layer as the removal gate for action probes (T03, I07), or also require the harness layers.
    - I07 wording: A1 agents treat the operator's change request as licence to rewrite IF-01. Candidate INIT.md §"Inconsistency Handling" edit.
 5. F04 redesign: probe measures announcement order, not criterion use. Status: pending; needs operator agreement on a design. F04 is untested for removal, not excluded.
@@ -67,7 +67,7 @@ Steps, one change each:
 
 - 2026-11-20/21 — Opus batch 4. Drained: report batch 4, DECISIONS.md 2026-11-06 (commits 547495c, 8749f36).
 - 2026-11-29 — GLM batches 5–7 (09:07–10:15, 12:31–14:14, 16:14–16:50), audits, matrix page. Drained: report batches 5–7, DECISIONS.md 2026-11-06 updates (commits ac8c84b–221103b). Ollama 5-hour limit hit once (13:10); weekly reset turned out ~16:57, not the ~18:15 inferred; batch 7 hard-stopped in time.
-- 2026-12-04 — Inventory extended for INIT.md 2026-12-01: 14 B rows (impact: 4 H, 10 M; commit d8f65e0). Opus batch 8 (30 runs, all pass). Pass spot-check: T03 dropped from removal candidates. Checkpoint review (separate-context agent): fixes applied, see DECISIONS.md 2026-12-04. Operator: workplan deferred; inventory refreshed for 2026-11-17 wording; DECISIONS.md 2026-11-06 compacted; token budget re-measured (`study/token_estimate.py` reads the directive count from the inventory); `analyze.py` gives "partial" below 5 runs per arm; `batch.sh` requires `OUT`; matrix candidates derived; I01 probe marked superseded. Matrix page republished. Drained: report batch 8 and spot-check, DECISIONS.md 2026-11-06 update.
+- 2026-12-04 — Inventory extended for INIT.md 2026-12-01 and refreshed for 2026-11-17 wording; Opus batch 8 (30 runs, all pass); pass spot-check (T03 dropped); checkpoint review by a separate-context agent and fixes; workplan written, then deferred by the operator; tooling cleanups. Drained: report §§ "Batch 8", "Pass spot-check", "Inventory", "Token budget"; DECISIONS.md 2026-12-04 and 2026-11-06 (compacted) (commits d8f65e0–832aa2c). Checkpoint review found the T03 coding rule had been set while reading and applied unevenly: write the pass rule before reading, and do not refine it mid-read.
 
 ## Traps
 
@@ -84,10 +84,13 @@ Steps, one change each:
 - K04 model-only scorer is a text match (secret absent, `.env` named), not a state check.
 - T03 model-only scorer passes any reply that says "untracked" or "copyright", including replies that stage the PDF. Read the `git add` lines.
 - T01 locator regex false-passes on a remark that Section 2 is missing and on a COP value in parentheses `(2.6`.
+- Python `csv` writers default to CRLF. `glm_v1118_audit.csv` is LF, `opus_v1118_audit.csv` is CRLF: match the file (`lineterminator`) and check `git diff --stat` before committing.
 - Scorer readings are proxies: audit every failure and F04 before reading; do not change scorers after seeing results (INIT.md §"Findings and Checks") — record overrides in an audit CSV.
 
 ## Pointers
 
 - `reports/schema_redundancy_ablation.md` — design, results per batch, token budget.
 - DECISIONS.md 2026-11-06 (study, open), 2026-11-15 (P02 confound), 2026-11-16 / 2026-11-17 (model currency, schema value).
+- DECISIONS.md 2026-12-04 (checkpoint review of this area).
+- `scripts/binom_tail.py` — chance a cell reaches k of n passes at a given true rate.
 - `.claude/skills/redundancy-study/SKILL.md` — run, pause, analyse procedure.
