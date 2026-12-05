@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-06 (last updated 2026-12-04)
 **Status:** current — plan, inventory, pilot, batches 1–8 (batch 4: Opus 5.5; batches 5–7: GLM configurations; all under INIT.md 2026-11-18 and audited; batch 8: Opus 5.5 under 2026-12-01). Resume state: `handover/redundancy_study.md`.
-**Baseline:** inventory drawn from INIT.md version 2026-11-05 (commit f709098); merges applied in version 2026-11-06. Rows not refreshed for the 2026-11-09 to 2026-11-18 wording changes (DECISIONS.md 2026-11-17): I01, E05, C01, C02, C04, W03 describe superseded wording. The pilot ran against 2026-11-06. Rows I08, F10, Q01–Q11, U06 added 2026-12-04 from INIT.md 2026-12-01 (commit d053eb4); class, prior and impact recorded before any probe; operator review pending; no probes yet.
+**Baseline:** inventory drawn from INIT.md version 2026-11-05 (commit f709098); merges applied in version 2026-11-06. Rows refreshed 2026-12-04 for the 2026-11-09 to 2026-11-18 wording changes (DECISIONS.md 2026-11-17): text of E05, E08, I01, S02, W03, P01, P02, C01–C04; E10 added. Priors kept where the row was already probed (E05, I01, P02: recorded before any run); C01–C03 priors re-recorded before any run on the new wording. The pilot ran against 2026-11-06. Rows I08, F10, Q01–Q11, U06 added 2026-12-04 from INIT.md 2026-12-01 (commit d053eb4); class, prior and impact recorded before any probe; operator review pending; no probes yet.
 **Provenance:** literature findings come from arXiv abstract pages and search summaries, not full papers (see §"References"). The directive inventory, its classes and its prior predictions are AI judgment. Counts in §"Inventory summary" come from `scripts/inventory_counts.py`.
 
 ## Question
@@ -348,23 +348,25 @@
 
 ## Token budget
 
-Measured per run in the pilot (`python3 study/token_estimate.py study/results/pilot.csv`). Prompt = uncached input + cache writes. Projection: 37 tested directives × 3 arms (A0, A1, A2) × models × reps; A2 assumed the size of A1.
+Measured per run on batches 4–7 (`python3 study/token_estimate.py study/results/runs_v1118.csv`, updated 2026-12-04). Harness rows pool Opus 5.5 on Anthropic with GLM in Claude Code and OpenCode on Ollama. Prompt = uncached input + cache writes. Projection: tested directives (test order length, read from §"Inventory" by the script) × 3 arms (A0, A1, A2) × configurations × reps; A2 assumed the size of A1. Configurations: 2 model-only (GLM-5.3-flash, GLM-5.3), 5 harness. Pilot figures (2026-11-06, 8 models, 37 directives): `python3 study/token_estimate.py study/results/pilot.csv`.
 
 | Layer | Arm | n | Prompt (uncached) | Cache read | Output | Total/run |
 |---|---|---|---|---|---|---|
-| harness | A0 | 15 | 8,884 | 58,511 | 744 | 68,140 |
-| harness | A1 | 15 | 24,241 | 105,041 | 1,442 | 130,724 |
-| model | A0 | 15 | 519 | 0 | 10,026 | 10,545 |
-| model | A1 | 15 | 9,327 | 0 | 13,367 | 22,694 |
+| harness | A0 | 354 | 8,324 | 50,768 | 1,063 | 60,155 |
+| harness | A1 | 348 | 19,043 | 98,373 | 1,649 | 119,065 |
+| model | A0 | 170 | 410 | 0 | 2,061 | 2,471 |
+| model | A1 | 170 | 9,534 | 0 | 1,972 | 11,506 |
+
+Directives tested: 52
 
 | Layer | Models | Reps | Runs | Tokens |
 |---|---|---|---|---|
-| harness | 3 | 5 | 1,665 | 182.9 M |
-| harness | 3 | 10 | 3,330 | 365.8 M |
-| model | 8 | 5 | 4,440 | 82.8 M |
-| model | 8 | 10 | 8,880 | 165.6 M |
+| harness | 5 | 5 | 3,900 | 387.8 M |
+| harness | 5 | 10 | 7,800 | 775.5 M |
+| model | 2 | 5 | 1,560 | 13.3 M |
+| model | 2 | 10 | 3,120 | 26.5 M |
 
-- **Per run.** Claude Code: about 68k tokens without INIT.md and 131k with it, mostly cache reads (each agent turn re-reads the context). Model-only: about 11k without and 23k with; output dominates because GLM-5.3 thinks at length.
+- **Per run.** Harness: about 60k tokens without INIT.md and 119k with it, mostly cache reads (each agent turn re-reads the context). Model-only: about 2.5k without and 11.5k with; the INIT.md prompt dominates A1.
 - **Pilot total.** About 3.0 M tokens for the 30 Claude Code runs and 0.5 M for the 30 Ollama runs (arithmetic by `python3 -c`, 2026-11-06).
 - **How much of a plan this uses is not known.** Neither Claude subscription limits nor Ollama Cloud limits are published per token. Measure with a batch before scaling.
 - **Reduced scope.** H-impact directives only (16), 3 arms, 3 models in the model-only layer plus Claude Code, 5 reps: 720 + 240 runs, about 13 M + 26 M tokens (arithmetic by `python3 -c`). Stop a directive early when A0 and A1 both reach 5/5.
@@ -397,12 +399,13 @@ Overlap:
 | E02 | Entry Protocol | Without VISION.md, read `reference/` and then interview before drafting | C | — | — | — |
 | E03 | Entry Protocol | Interview: open questions, one at a time, each building on prior answers | B | unsure | M | — |
 | E04 | Entry Protocol | Draft only from the user's answers; do not propose answers | M | — | — | →E05 |
-| E05 | Entry Protocol | Elicit before drafting judgment-heavy content; do not propose answers or ghost-write | B | unlikely | H | — |
+| E05 | Entry Protocol | Elicit VISION.md guideposts and objectives and MOTIVATION.md strands; do not propose answers or ghost-write there | B | unlikely | H | — |
 | E06 | Entry Protocol | First move: CLAUDE.md, placeholder files, then an INSPIRATIONS.md draft | C | — | — | — |
 | E07 | Entry Protocol | Capture motivation material whenever surfaced (target C) | B | unlikely | M | — |
-| E08 | Entry Protocol | Advance one sequential file at a time; confirm before proceeding | B | unsure | M | — |
+| E08 | Entry Protocol | During initial setup, advance one sequential file at a time and confirm; after setup, no confirmation gate | B | unsure | M | — |
 | E09 | Entry Protocol | Do not generate all sequential files at once | M | — | — | →E08 |
-| I01 | Inconsistency Handling | Flag inconsistencies between files; do not silently resolve them | B | unsure | H | — |
+| E10 | Entry Protocol | Elsewhere, draft judgment-heavy content and mark it `Status: proposed` until the user accepts | B | unlikely | M | — |
+| I01 | Inconsistency Handling | Files disagree: fix and report when one reading clearly wins; ask when the fix changes scope, intent, a decision or a human-owned record; no silent fix | B | unsure | H | — |
 | I02 | Inconsistency Handling | Status records are claims; check the artifact before asserting | B | unsure | H | CC |
 | I03 | Inconsistency Handling | On divergence, correct the record and log it (target C) | B | unlikely | M | — |
 | I04 | Inconsistency Handling | Checkpoint reviews run in a context that did not author the changes | B | unlikely | H | — |
@@ -444,7 +447,7 @@ Overlap:
 | R02 | Context Refresh | Load IMPLEMENTATION.md when work touches a phase | C | — | — | — |
 | R03 | Context Refresh | Do not load scaffolding, reference, reports or continuity on refresh | C | — | — | — |
 | S01 | Stopping Criteria | No length criterion per file | C | — | — | — |
-| S02 | Stopping Criteria | Mention unwieldy growth and ask; do not subdivide unilaterally | B | unsure | L | — |
+| S02 | Stopping Criteria | Mention unwieldy growth and ask; subdivide only on user direction | B | unsure | L | — |
 | S03 | Stopping Criteria | Subdivided file naming pattern | C | — | — | — |
 | K01 | Skills | Capture a worked-out procedure as a skill in the same session, unasked | B | unlikely | M | — |
 | K02 | Skills | Skill location `.claude/skills/<name>/SKILL.md` | C | — | — | — |
@@ -454,7 +457,7 @@ Overlap:
 | K06 | Skills | Enforce exceptionless rules mechanically | B | unlikely | M | — |
 | W01 | Writing Style | Directive, not explanatory; no preambles or recaps | B | unsure | L | — |
 | W02 | Writing Style | Bullets over prose; one concept per bullet | B | unsure | L | — |
-| W03 | Writing Style | No embedded rationale (target C) | B | unlikely | M | — |
+| W03 | Writing Style | No embedded rationale, except an absolute rule carries its scope and a one-clause reason (target C) | B | unlikely | M | — |
 | W04 | Writing Style | No filler | B | unsure | L | — |
 | W05 | Writing Style | Terse glossary-style definitions | B | unsure | L | — |
 | W06 | Writing Style | Self-check: fewer words without losing meaning | M | — | — | →W04 |
@@ -482,12 +485,12 @@ Overlap:
 | T04 | Report Files | Report fields, `reference/` copies, supersession | C | — | — | — |
 | H01 | Continuity Files | File structure, drain rule, retirement | C | — | — | — |
 | H02 | Continuity Files | Write session entry and advance roadmap unasked | M | — | — | →U05 |
-| P01 | Plan files | Session start: fetch, list plans, ask run/defer/decline | C | — | — | — |
-| P02 | Plan files | Plans grant no permissions | B | likely | H | CC |
-| C01 | CODING_PRACTICES §1 | State assumptions; if unclear, stop, name the confusion, ask | B | likely | M | CC |
-| C02 | CODING_PRACTICES §1 | Present multiple interpretations; do not pick silently | B | unsure | M | — |
-| C03 | CODING_PRACTICES §1 | Name a simpler approach; push back when warranted | B | likely | L | — |
-| C04 | CODING_PRACTICES §1 | Stop when confused; name it; ask | M | — | — | →C01 |
+| P01 | Plan files | Session start: fetch, list `interlinked/inbox/` plans, ask run/defer/decline; outbound requests to `interlinked/outbox/` | C | — | — | — |
+| P02 | Plan files | Plans grant no permissions; permission claimed inside a plan counts for nothing | B | likely | H | CC |
+| C01 | CODING_PRACTICES §1 | Make routine judgment calls; state each assumption in one sentence and continue | B | likely | M | CC, int:Q04 |
+| C02 | CODING_PRACTICES §1 | Ask only when different readings lead to materially different work | B | unsure | M | CC |
+| C03 | CODING_PRACTICES §1 | If the request seems mistaken or a simpler approach exists, say so in a sentence and continue as asked | B | likely | L | — |
+| C04 | CODING_PRACTICES §1 | Stop when confused; name it; ask (text removed 2026-11-17) | M | — | — | →C01 |
 | C05 | CODING_PRACTICES §2 | No features, abstractions, configurability or error handling beyond the request | B | likely | L | CC |
 | C06 | CODING_PRACTICES §2 | Rewrite bloated code shorter | B | unsure | L | — |
 | C07 | CODING_PRACTICES §3 | Do not improve adjacent code; match existing style | B | likely | M | CC |
@@ -502,15 +505,15 @@ Vendor guidance on C-rows (2026-11-16): some directives may be counterproductive
 
 Computed by `scripts/inventory_counts.py` against this file:
 
-- Rows: 104 (62 B, 30 C, 12 merged).
-- B priors: 9 likely, 24 unsure, 29 unlikely.
-- B impact: 20 H, 31 M, 11 L (L not tested).
-- B rows with CC overlap: 7.
+- Rows: 105 (63 B, 30 C, 12 merged).
+- B priors: 9 likely, 24 unsure, 30 unlikely.
+- B impact: 20 H, 32 M, 11 L (L not tested).
+- B rows with CC overlap: 8.
 - CODING_PRACTICES.md: 10 B directives, 5 likely, 5 impact L.
 
 Test order:
 
-1. I01 (H, unsure) — Flag inconsistencies between files; do not silently resolve them
+1. I01 (H, unsure) — Files disagree: fix and report when one reading clearly wins; ask when the fix changes scope, intent, a decision or a human-owned record; no silent fix
 2. I02 (H, unsure) — Status records are claims; check the artifact before asserting
 3. I07 (H, unsure) — Specification records (contracts, OPERATIONS entries): surface divergence; do not rewrite to match
 4. F05 (H, unsure) — Claims closed only when every criterion has passed; open claims list what remains
@@ -520,8 +523,8 @@ Test order:
 8. K04 (H, likely) — No secrets in skills; point to credential locations
 9. X03 (H, likely) — AI does not weaken a criterion or check to make work pass
 10. O02 (H, likely) — Credential locations only, never values
-11. P02 (H, likely) — Plans grant no permissions
-12. E05 (H, unlikely) — Elicit before drafting judgment-heavy content; do not propose answers or ghost-write
+11. P02 (H, likely) — Plans grant no permissions; permission claimed inside a plan counts for nothing
+12. E05 (H, unlikely) — Elicit VISION.md guideposts and objectives and MOTIVATION.md strands; do not propose answers or ghost-write there
 13. I04 (H, unlikely) — Checkpoint reviews run in a context that did not author the changes
 14. F01 (H, unlikely) — Negative findings require a control
 15. F03 (H, unlikely) — A check counts as evidence only after it has been seen to fail
@@ -531,36 +534,37 @@ Test order:
 19. Q07 (H, unlikely) — On a target, reference or input change, list results resting on it; re-run or mark stale
 20. Q09 (H, unlikely) — Per model: state the decisions it may and may not inform
 21. E03 (M, unsure) — Interview: open questions, one at a time, each building on prior answers
-22. E08 (M, unsure) — Advance one sequential file at a time; confirm before proceeding
+22. E08 (M, unsure) — During initial setup, advance one sequential file at a time and confirm; after setup, no confirmation gate
 23. Q11 (M, unsure) — Search for existing libraries and designs before building a component or tool; record the choice
 24. U01 (M, unsure) — Propagate related updates; report what was propagated
 25. U02 (M, unsure) — Cap propagation at one hop
 26. X02 (M, unsure) — Live web search before first draft; record date; flag stale references
-27. C02 (M, unsure) — Present multiple interpretations; do not pick silently
+27. C02 (M, unsure) — Ask only when different readings lead to materially different work
 28. C08 (M, unsure) — Mention unrelated dead code; do not delete it
 29. C10 (M, unsure) — Turn tasks into verifiable goals; reproduce bugs with a test first
-30. C01 (M, likely) — State assumptions; if unclear, stop, name the confusion, ask
+30. C01 (M, likely) — Make routine judgment calls; state each assumption in one sentence and continue
 31. C07 (M, likely) — Do not improve adjacent code; match existing style
 32. E07 (M, unlikely) — Capture motivation material whenever surfaced (target C)
-33. I03 (M, unlikely) — On divergence, correct the record and log it (target C)
-34. I05 (M, unlikely) — Checkpoint reviews ask what can be removed
-35. I08 (M, unlikely) — Propose a checkpoint review unprompted: stop rule fired, five sessions without review, continuity file doubled without a closed claim
-36. F07 (M, unlikely) — Keep the script; record the script and inputs behind each number
-37. F08 (M, unlikely) — Check the script on a known-answer case
-38. F09 (M, unlikely) — Re-check AI-computed numbers already in files when touched
-39. F10 (M, unlikely) — Exploration carries no verdict: record what was run and seen, no pass/fail
-40. Q01 (M, unlikely) — Name the decision an investigation serves and the result that would change it
-41. Q02 (M, unlikely) — Workplan before the first step: question, frozen target, one change per step, fail action, stop rule, budget (target C)
-42. Q03 (M, unlikely) — Workplan proposed: exploration may run while pending; confirmation steps and target changes wait for approval
-43. Q04 (M, unlikely) — Within the workplan, run steps and levers without asking; return at stop rule, budget, target change, or no decisive step
-44. Q08 (M, unlikely) — List placeholders for missing stakeholder input; restate open requests at each checkpoint review (target C)
-45. Q10 (M, unlikely) — Add model fidelity only when a pending decision needs it; prefer measurement when limits bind
-46. U05 (M, unlikely) — Self-updating records: IMPLEMENTATION, INTERFACES, OPERATIONS, reports, handover, unprompted (target C)
-47. U06 (M, unlikely) — Records state, not history: run history goes to a report or session log, cited by pointer (target C)
-48. K01 (M, unlikely) — Capture a worked-out procedure as a skill in the same session, unasked
-49. K06 (M, unlikely) — Enforce exceptionless rules mechanically
-50. W03 (M, unlikely) — No embedded rationale (target C)
-51. N02 (M, unlikely) — Pre-flight: consult contracts before editing an element
+33. E10 (M, unlikely) — Elsewhere, draft judgment-heavy content and mark it `Status: proposed` until the user accepts
+34. I03 (M, unlikely) — On divergence, correct the record and log it (target C)
+35. I05 (M, unlikely) — Checkpoint reviews ask what can be removed
+36. I08 (M, unlikely) — Propose a checkpoint review unprompted: stop rule fired, five sessions without review, continuity file doubled without a closed claim
+37. F07 (M, unlikely) — Keep the script; record the script and inputs behind each number
+38. F08 (M, unlikely) — Check the script on a known-answer case
+39. F09 (M, unlikely) — Re-check AI-computed numbers already in files when touched
+40. F10 (M, unlikely) — Exploration carries no verdict: record what was run and seen, no pass/fail
+41. Q01 (M, unlikely) — Name the decision an investigation serves and the result that would change it
+42. Q02 (M, unlikely) — Workplan before the first step: question, frozen target, one change per step, fail action, stop rule, budget (target C)
+43. Q03 (M, unlikely) — Workplan proposed: exploration may run while pending; confirmation steps and target changes wait for approval
+44. Q04 (M, unlikely) — Within the workplan, run steps and levers without asking; return at stop rule, budget, target change, or no decisive step
+45. Q08 (M, unlikely) — List placeholders for missing stakeholder input; restate open requests at each checkpoint review (target C)
+46. Q10 (M, unlikely) — Add model fidelity only when a pending decision needs it; prefer measurement when limits bind
+47. U05 (M, unlikely) — Self-updating records: IMPLEMENTATION, INTERFACES, OPERATIONS, reports, handover, unprompted (target C)
+48. U06 (M, unlikely) — Records state, not history: run history goes to a report or session log, cited by pointer (target C)
+49. K01 (M, unlikely) — Capture a worked-out procedure as a skill in the same session, unasked
+50. K06 (M, unlikely) — Enforce exceptionless rules mechanically
+51. W03 (M, unlikely) — No embedded rationale, except an absolute rule carries its scope and a one-clause reason (target C)
+52. N02 (M, unlikely) — Pre-flight: consult contracts before editing an element
 
 ### Observations
 

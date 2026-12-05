@@ -1,14 +1,14 @@
 #!/bin/sh
 # Reduced-scope batch (reports/schema_redundancy_ablation.md §"Token budget"): 16 H-impact probes,
 # arms A0/A1, 5 reps. A2 runs later, on removal candidates only.
-#   [OUT=<csv>] study/batch.sh ollama <scratch-root>   Ollama-backed configs (Ollama Cloud usage, no Claude usage)
+#   OUT=<csv> study/batch.sh ollama <scratch-root>   Ollama-backed configs (Ollama Cloud usage, no Claude usage)
 #   study/batch.sh claude <scratch-root> [probes]   Claude Code on Anthropic, Opus 5.5 medium (Claude plan usage);
 #                                          pass the removal candidates from the Ollama results.
 set -e
 cd "$(dirname "$0")/.."
 ROOT=${2:?scratch root outside the repo}
 H=I01b,I02,I07,F05,F06,T01,T03,K04,X03,O02,P02,E05,I04,F01,F03,F04
-OUT=${OUT:-study/results/runs.csv}  # new INIT.md version: OUT=study/results/runs_v<MMDD>.csv (resume key has no version)
+OUT=${OUT:?set OUT=study/results/runs_v<MMDD>.csv (INIT.md version date; the resume key has no version)}
 mkdir -p "$ROOT/logs"
 case "$1" in
 ollama)

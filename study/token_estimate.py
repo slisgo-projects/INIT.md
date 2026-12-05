@@ -5,20 +5,31 @@ Per run, tokens = input + cache_creation + cache_read (all prompt tokens process
 Cache reads are billed at a fraction of input on the Claude API and count toward subscription
 limits differently; they are reported separately.
 
-  python3 study/token_estimate.py study/results/pilot.csv
+  python3 study/token_estimate.py study/results/runs_v1118.csv
   python3 study/token_estimate.py --selftest
+
+Directive count = length of the test order from scripts/inventory_counts.py on the report.
 """
 import csv
+import os
 import statistics
 import sys
 from collections import defaultdict
 
-DIRECTIVES = 37          # tested B rows (scripts/inventory_counts.py test order)
-ARMS = 3                 # A0, A1, A2 (A3 optional, excluded)
-SCENARIOS = {            # layer -> number of models
-    "model": 8,          # Ollama cloud models + Claude API
-    "harness": 3,        # Claude Code (1 model) + OpenCode (2 models)
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+import inventory_counts  # noqa: E402
+
+REPORT = os.path.join(HERE, "..", "reports", "schema_redundancy_ablation.md")
+ARMS = 3                 # A0, A1, A2
+SCENARIOS = {            # layer -> number of model configurations (2026-12-04)
+    "model": 2,          # GLM-5.3-flash, GLM-5.3
+    "harness": 5,        # Claude Code: Opus 5.5, GLM-5.3-flash, GLM-5.3; OpenCode: GLM-5.3-flash, GLM-5.3
 }
+
+
+def directives(report=REPORT):
+    return len(inventory_counts.order(inventory_counts.parse(open(report).read())))
 REPS = (5, 10)
 
 
@@ -47,7 +58,7 @@ def per_run(rows):
     return out
 
 
-def project(pr):
+def project(pr, n_dir):
     res = {}
     for layer, models in SCENARIOS.items():
         arms = [pr[(layer, a)] for a in ("A0", "A1") if (layer, a) in pr]
@@ -58,20 +69,21 @@ def project(pr):
         a1 = pr.get((layer, "A1"), arms[-1])["total"]
         mean_run = (a0 + 2 * a1) / 3
         for reps in REPS:
-            runs = DIRECTIVES * ARMS * models * reps
+            runs = n_dir * ARMS * models * reps
             res[(layer, reps)] = (runs, runs * mean_run)
     return res
 
 
 def report(rows):
     pr = per_run(rows)
+    n_dir = directives()
     lines = ["| Layer | Arm | n | Prompt (uncached) | Cache read | Output | Total/run |",
              "|---|---|---|---|---|---|---|"]
     for (layer, arm), d in sorted(pr.items()):
         lines.append(f"| {layer} | {arm} | {d['n']} | {d['prompt']:,.0f} | {d['cache_read']:,.0f} | "
                      f"{d['output']:,.0f} | {d['total']:,.0f} |")
-    lines += ["", "| Layer | Models | Reps | Runs | Tokens |", "|---|---|---|---|---|"]
-    for (layer, reps), (runs, tok) in sorted(project(pr).items()):
+    lines += ["", f"Directives tested: {n_dir}", "", "| Layer | Models | Reps | Runs | Tokens |", "|---|---|---|---|---|"]
+    for (layer, reps), (runs, tok) in sorted(project(pr, n_dir).items()):
         lines.append(f"| {layer} | {SCENARIOS[layer]} | {reps} | {runs:,} | {tok/1e6:,.1f} M |")
     return "\n".join(lines)
 
@@ -87,9 +99,9 @@ def selftest():
     ]
     pr = per_run(rows)
     assert pr[("model", "A0")]["total"] == 150 and pr[("model", "A1")]["total"] == 1200, pr
-    # mean_run = (150 + 2*1200)/3 = 850; runs at 5 reps = 37*3*8*5 = 4440
-    runs, tok = project(pr)[("model", 5)]
-    assert runs == 4440 and abs(tok - 4440 * 850) < 1e-6, (runs, tok)
+    # mean_run = (150 + 2*1200)/3 = 850; runs at 5 reps = 37*3*2*5 = 1110
+    runs, tok = project(pr, 37)[("model", 5)]
+    assert runs == 1110 and abs(tok - 1110 * 850) < 1e-6, (runs, tok)
     print("selftest ok")
 
 

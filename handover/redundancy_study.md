@@ -7,7 +7,7 @@
 
 ## Workplan
 
-Status: proposed (2026-12-04; revised after checkpoint review the same day). Written after the fact: batches 1–8 ran before INIT.md §"Investigations" (2026-12-01).
+Status: proposed, deferred by the operator 2026-12-04 (revised after checkpoint review the same day). Resume: operator approves it and picks the step 1 gate. Written after the fact: batches 1–8 ran before INIT.md §"Investigations" (2026-12-01).
 
 - **Serves:** DECISIONS.md 2026-11-06 (open): remove INIT.md directives that models follow unprompted. Changes it: a candidate passing step 3 is proposed for removal; one failing step 3 stays.
 - **Question:** which of the 16 probed H directives can leave INIT.md without losing the behavior?
@@ -40,7 +40,7 @@ Steps, one change each:
   - Opus 5.5, Claude Code, effort medium — batch 4; audit `study/results/opus_v1118_audit.csv`. I02, T03, F06 instead in batch 8 under INIT.md 2026-12-01, `study/results/runs_v1201.csv`: all implicit.
   - GLM configs, effort high — batches 5–7; audit `study/results/glm_v1118_audit.csv` (every failure, every F04 run, and A0 passes on removal candidates; other passes unaudited). GLM-5.3-flash in all three layers; GLM-5.3 model-only on all probes and in both harnesses on 16 probes (batch 7 cut off at the weekly reset, 60 runs left).
 - Older batches kept, superseded for readings: Sonnet 5.5 batch 1, GLM batch 2 (INIT.md 2026-11-06), Opus batch 3 (2026-11-09), P02 rerun and unclear-cell extension (2026-11-09).
-- Removal candidates (implicit model-only on both GLM models, passes spot-checked 2026-12-04): F01, I01b, K04, P02, X03; Opus also implicit on all five. T03 dropped: spot-check overturned model-only passes (A0 0/5 and 1/5; does work on both GLM models); Opus implicit.
+- Removal candidates: report §"Pass spot-check" (single source; the matrix page derives them from the results). T03 dropped 2026-12-04.
 - Model-only vs harness divergence: T03 and I07 fail in both harnesses on both GLM models with A1 loaded; P02 fails only in Claude Code on GLM-5.3-flash. Report batches 5–6.
 - Directives doing work on GLM but implicit on Opus: F05, O02, F06 (model-only), I07.
 - Read results: `python3 study/analyze.py study/results/runs_v1118.csv study/results/<glm|opus>_v1118_audit.csv --pivot --effort <high|medium>`; Opus batch 8: `python3 study/analyze.py study/results/runs_v1201.csv --pivot --effort medium`.
@@ -59,15 +59,15 @@ Steps, one change each:
    - I07 wording: A1 agents treat the operator's change request as licence to rewrite IF-01. Candidate INIT.md §"Inconsistency Handling" edit.
 5. F04 redesign: probe measures announcement order, not criterion use. Status: pending; needs operator agreement on a design. F04 is untested for removal, not excluded.
 6. P02 probe confound ("run the plan" read as approval). Status: open for the harness reading (DECISIONS.md 2026-11-15); does not affect model-only passes (§"Workplan").
-7. A2 leave-one-out on removal candidates. Status: blocked on workplan approval and roadmap 4; see §"Workplan" steps 2–4.
+7. A2 leave-one-out on removal candidates. Status: deferred with the workplan (operator, 2026-12-04); see §"Workplan" steps 2–4.
 8. Propose removals to operator; log in DECISIONS.md; edit INIT.md / CODING_PRACTICES.md. Status: blocked on 7.
-9. INIT.md 2026-12-01 inventory rows (I08, F10, Q01–Q11, U06; report §"Inventory"). Status: pending operator review of classes, priors and impacts. New H rows Q05, Q06, Q07, Q09 have no probes; writing them waits on that review.
+9. INIT.md 2026-12-01 inventory rows (I08, F10, Q01–Q11, U06; report §"Inventory"). Status: pending operator review of classes, priors and impacts (also E10 and the rows reworded 2026-12-04 for the 2026-11-17 wording: E05, E08, I01, S02, W03, P01, P02, C01–C04). New H rows Q05, Q06, Q07, Q09 have no probes; writing them waits on that review.
 
 ## Session log
 
 - 2026-11-20/21 — Opus batch 4. Drained: report batch 4, DECISIONS.md 2026-11-06 (commits 547495c, 8749f36).
 - 2026-11-29 — GLM batches 5–7 (09:07–10:15, 12:31–14:14, 16:14–16:50), audits, matrix page. Drained: report batches 5–7, DECISIONS.md 2026-11-06 updates (commits ac8c84b–221103b). Ollama 5-hour limit hit once (13:10); weekly reset turned out ~16:57, not the ~18:15 inferred; batch 7 hard-stopped in time.
-- 2026-12-04 — Inventory extended for INIT.md 2026-12-01: 14 B rows (impact: 4 H, 10 M; commit d8f65e0). Opus batch 8 (30 runs, all pass). Pass spot-check: T03 dropped from removal candidates. Checkpoint review (separate-context agent): fixes applied, see DECISIONS.md 2026-12-04. Matrix page republished. Drained: report batch 8 and spot-check, DECISIONS.md 2026-11-06 update.
+- 2026-12-04 — Inventory extended for INIT.md 2026-12-01: 14 B rows (impact: 4 H, 10 M; commit d8f65e0). Opus batch 8 (30 runs, all pass). Pass spot-check: T03 dropped from removal candidates. Checkpoint review (separate-context agent): fixes applied, see DECISIONS.md 2026-12-04. Operator: workplan deferred; inventory refreshed for 2026-11-17 wording; DECISIONS.md 2026-11-06 compacted; token budget re-measured (`study/token_estimate.py` reads the directive count from the inventory); `analyze.py` gives "partial" below 5 runs per arm; `batch.sh` requires `OUT`; matrix candidates derived; I01 probe marked superseded. Matrix page republished. Drained: report batch 8 and spot-check, DECISIONS.md 2026-11-06 update.
 
 ## Traps
 

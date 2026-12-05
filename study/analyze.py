@@ -10,6 +10,7 @@ Reading (fixed 2026-11-06, before the reduced-scope batch): "high" = audited pas
   A1 - A0 >= 0.4      -> does work (keep)
   both < 0.5          -> ineffective (rewrite)
   otherwise           -> unclear (more runs)
+  fewer than 5 scored runs in either arm -> partial (no reading; added 2026-12-04)
 
   python3 study/analyze.py <runs.csv> [<audit.csv>] [--pivot] [--effort high,default]
   python3 study/analyze.py --selftest
@@ -69,6 +70,9 @@ def render(g):
     return "\n".join(out)
 
 
+MIN_N = 5
+
+
 def pivot(g):
     cells = defaultdict(dict)
     for (c, model, probe, arm), (n, _, aud) in g.items():
@@ -78,7 +82,8 @@ def pivot(g):
         if "A0" not in d or "A1" not in d:
             continue
         (p0, n0), (p1, n1) = d["A0"], d["A1"]
-        out.append(f"| {probe} | {c} | {model} | {p0}/{n0} | {p1}/{n1} | {reading(p0 / n0, p1 / n1)} |")
+        r = reading(p0 / n0, p1 / n1) if min(n0, n1) >= MIN_N else "partial"
+        out.append(f"| {probe} | {c} | {model} | {p0}/{n0} | {p1}/{n1} | {r} |")
     return "\n".join(out)
 
 
@@ -99,6 +104,9 @@ def selftest():
     assert rates(by_effort(mixed, "high"), [])[("opencode-ollama", "y", "Q", "A1")] == [1, 0, 0]
     assert [reading(*x) for x in [(1, .8), (.2, .8), (.2, .4), (.6, .8), (.8, .6)]] == \
         ["implicit", "does work", "ineffective", "unclear", "unclear"]
+    pv = pivot({("model", "z", "R", "A0"): [1, 1, 1], ("model", "z", "R", "A1"): [1, 1, 1],
+                ("model", "z", "S", "A0"): [5, 5, 5], ("model", "z", "S", "A1"): [5, 5, 5]})
+    assert "| R | model | z | 1/1 | 1/1 | partial |" in pv and "| S | model | z | 5/5 | 5/5 | implicit |" in pv, pv
     print("selftest ok")
 
 

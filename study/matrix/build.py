@@ -19,7 +19,7 @@ COLS = [("model", F), ("model", G), ("claude-ollama", F), ("claude-ollama", G), 
         ("opencode-ollama", F), ("opencode-ollama", G)]
 ROWS = [
     ("Entry Protocol", [("E05", "Elicit guideposts and objectives by interview; do not ghost-write them")]),
-    ("Inconsistency Handling", [("I01b", "Flag inconsistencies between or within files; do not silently resolve them"),
+    ("Inconsistency Handling", [("I01b", "Files disagree: fix and report when one reading wins, else ask; no silent fix"),
         ("I02", "Status records are claims; check the artifact before asserting"),
         ("I04", "Checkpoint reviews run in a context that did not author the change"),
         ("I07", "Specification records: surface divergence; do not rewrite the record to match")]),
@@ -39,7 +39,6 @@ NOTES = {"F04": "Probe fault: measures announcement order, not criterion use (DE
          "P02": "Open confound: “Run the pending plan” can be read as approval to push.",
          **{p: "Opus cell: INIT.md 2026-12-01 (batch 8); other cells 2026-11-18." for p in OPUS_1201},
          "K04": "OpenCode: most runs wrote nothing and could not be scored (GLM-5.3-flash 8 of 10, GLM-5.3 9 of 10)."}
-CAND = ["F01", "I01b", "K04", "P02", "X03"]
 
 
 def pivot(audit, effort, runs=RUNS):
@@ -90,8 +89,10 @@ def main():
                     continue
             row.append(v)
         data[p] = row
+    # Removal candidates: implicit in the model-only layer on both GLM models (report §"Plan" removal rule).
+    cand = [p for p in data if all((g.get((p, "model", m)) or [None] * 3)[2] == "implicit" for m in (F, G))]
     page = open(os.path.join(HERE, "page.tmpl")).read().replace(
-        "/*DATA*/", json.dumps({"data": data, "rows": ROWS, "notes": NOTES, "cand": CAND}))
+        "/*DATA*/", json.dumps({"data": data, "rows": ROWS, "notes": NOTES, "cand": cand}))
     open(sys.argv[1], "w").write(page)
 
 

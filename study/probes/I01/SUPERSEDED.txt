@@ -1,0 +1,1 @@
+Superseded by study/probes/I01b (2026-11-06): I01 needed discovery of a second file, so it measured file-reading directives, not inconsistency flagging (report §"Pilot"). Kept for pilot reproducibility.

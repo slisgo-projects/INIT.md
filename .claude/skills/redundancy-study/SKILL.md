@@ -15,7 +15,7 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 
 ## Run
 
-- Ollama-backed configs (no Claude usage): `[OUT=study/results/runs_v<MMDD>.csv] study/batch.sh ollama <scratch-root>`. Root under `/tmp`, not the session scratchpad.
+- Ollama-backed configs (no Claude usage): `OUT=study/results/runs_v<MMDD>.csv study/batch.sh ollama <scratch-root>` (`OUT` required). Root under `/tmp`, not the session scratchpad.
 - Claude Code on Opus 5.5 (effort medium), candidates only: `OUT=study/results/runs_v<MMDD>.csv study/batch.sh claude <scratch-root> <probe,probe,...>`. Always set `OUT`: the default `runs.csv` mixes INIT.md versions.
 - Claude Code on Opus within usage windows: `study/window_batch.sh <out.csv> <probes> <reps> "START|STOP" [...]`. Each window stops at the first usage-limit error or at STOP and kills the runner's process group; later windows resume error and missing runs. Set STOP a few minutes before the reset it must not cross (reset times from `/usage`, America/Vancouver = local clock). New INIT.md version → new out file (`runs_v<MMDD>.csv`): the resume key has no version.
 - Ollama-backed harnesses within usage windows: `study/ollama_window.sh <out.csv> <model> <probes> <workers> <root> "START|STOP"`. Runs Claude Code and OpenCode on Ollama; stops at STOP or the first new 429 "usage limit"; rerun to resume. Up to 2 workers per harness (4 requests total) is safe; Ollama returned 429 at about 15.
@@ -39,5 +39,5 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 - Matrix page: `python3 study/matrix/build.py <out.html>` (outside the repo), then republish to https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK.
 
 - One CSV row per run; `pass` True/False, empty for errors and inconclusive runs.
-- `python3 study/analyze.py study/results/runs.csv [audit.csv] --pivot` gives A0/A1 per probe and config with the reading.
+- `python3 study/analyze.py study/results/runs_v<MMDD>.csv [audit.csv] --pivot` gives A0/A1 per probe and config with the reading; "partial" when an arm has fewer than 5 scored runs.
 - Audit every F04 run and every failure before reading results.
