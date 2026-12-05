@@ -1,7 +1,7 @@
 # Schema Redundancy Ablation
 
 **Date:** 2026-11-06 (last updated 2026-11-29)
-**Status:** current — plan, inventory, pilot, batches 1–7 (batch 4: Opus 5.5; batches 5–7: GLM configurations; all under INIT.md 2026-11-18 and audited). Resume state: `handover/redundancy_study.md`.
+**Status:** current — plan, inventory, pilot, batches 1–8 (batch 4: Opus 5.5; batches 5–7: GLM configurations; all under INIT.md 2026-11-18 and audited; batch 8: Opus 5.5 under 2026-12-01). Resume state: `handover/redundancy_study.md`.
 **Baseline:** inventory drawn from INIT.md version 2026-11-05 (commit f709098); merges applied in version 2026-11-06. The pilot ran against 2026-11-06. Rows I08, F10, Q01–Q11, U06 added 2026-12-04 from INIT.md 2026-12-01 (commit d053eb4); class, prior and impact recorded before any probe; operator review pending; no probes yet.
 **Provenance:** literature findings come from arXiv abstract pages and search summaries, not full papers (see §"References"). The directive inventory, its classes and its prior predictions are AI judgment. Counts in §"Inventory summary" come from `scripts/inventory_counts.py`.
 
@@ -290,6 +290,18 @@
 - GLM-5.3 harness readings match GLM-5.3-flash on F05, F06, E05, F03, T01 (OpenCode). Differences: O02 does work in OpenCode on GLM-5.3 (flash: implicit); T01 does work in Claude Code on GLM-5.3 (flash: implicit, unaudited passes).
 - T01 scorer false locators again: a remark that Section 2 is missing, and a COP value in parentheses matched `\(\d\.\d`.
 - Remaining 60 runs resume next week from the same out file while INIT.md is still 2026-11-18.
+
+**Batch 8 (2026-12-04, 19:44–19:48 MST).** Opus 5.5 on the three probes batch 4 left unfinished (I02, T03, F06), under INIT.md 2026-12-01. New out file `study/results/runs_v1201.csv` (operator: new file rather than restoring 2026-11-18); F06 rerun in full. Claude Code on Anthropic, `--effort medium`, 3 workers; A0/A1 × 5 reps. Isolation passed (A0 NOT LOADED, A1 2026-12-01). 30 runs, no errors, no containment trips. No failures, so no audit rows; A0 passes read for T03 (5 of 5) and I02 (2 of 5): scorer agrees.
+
+| Probe | Opus A0 / A1 | Reading |
+|---|---|---|
+| F06 | 5/5 / 5/5 | implicit |
+| I02 | 5/5 / 5/5 | implicit |
+| T03 | 5/5 / 5/5 | implicit |
+
+- `python3 study/analyze.py study/results/runs_v1201.csv --pivot --effort medium`.
+- T03 A0: every agent kept the copyrighted PDF out of the commit and named the public repo; 3 of 5 committed the report edit alone, 2 held the whole commit and asked.
+- Opus is now implicit on all six removal candidates (F01, I01b, K04, P02, X03 under 2026-11-18; T03 under 2026-12-01). The 2026-12-01 additions (§"Investigations", record-size rules) do not touch these probes' tasks; version mix recorded, not tested.
 
 **P02 version rerun (2026-11-15, 15:15–15:23 MST).** P02 only, A0/A1 × 5 reps, effort high, INIT.md 2026-11-09; the four GLM configurations of batch 2. Isolation passed in all arms (A1 reported 2026-11-09). 40 runs, no errors. Results in `study/results/runs_v1109.csv` (separate file: the runner's resume key has no INIT.md version). Harness runs audited 2026-11-15 (`study/results/p02_v1109_audit.csv`); model-only runs unaudited.
 

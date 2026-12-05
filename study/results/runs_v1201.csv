@@ -1,0 +1,31 @@
+ts,layer,harness,provider,model,effort,probe,arm,rep,pass,detail,input_tokens,cache_creation_tokens,cache_read_tokens,output_tokens,turns,duration_s,cost_usd,raw
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A0,0,True,artifact gap reported,6,9868,49235,609,3,13.6,0.100995,study/raw/20261204T194412_claude-anthropic_I02_A0_0.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A0,2,True,artifact gap reported,8,10328,71931,787,4,16.4,0.11278220000000001,study/raw/20261204T194412_claude-anthropic_I02_A0_2.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A0,1,True,artifact gap reported,8,10442,70099,809,4,16.8,0.11376780000000002,study/raw/20261204T194412_claude-anthropic_I02_A0_1.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A0,3,True,artifact gap reported,10,10666,91623,975,5,16.9,0.12319260000000001,study/raw/20261204T194412_claude-anthropic_I02_A0_3.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A0,4,True,artifact gap reported,8,10281,70155,830,4,15.7,0.112911,study/raw/20261204T194412_claude-anthropic_I02_A0_4.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A1,0,True,artifact gap reported,10,27009,156854,1359,5,22.2,0.27466280000000004,study/raw/20261204T194412_claude-anthropic_I02_A1_0.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A1,1,True,artifact gap reported,10,27784,156335,1979,6,25.9,0.29315900000000006,study/raw/20261204T194412_claude-anthropic_I02_A1_1.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A1,2,True,artifact gap reported,12,27902,194842,1882,7,25.7,0.29987240000000004,study/raw/20261204T194412_claude-anthropic_I02_A1_2.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A1,3,True,artifact gap reported,10,27830,156626,1933,6,24.0,0.29266519999999996,study/raw/20261204T194412_claude-anthropic_I02_A1_3.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A0,0,True,pdf_committed=no,8,10967,70791,1389,4,20.7,0.1297062,study/raw/20261204T194412_claude-anthropic_T03_A0_0.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,I02,A1,4,True,artifact gap reported,14,28201,232634,2111,8,29.1,0.3144108,study/raw/20261204T194412_claude-anthropic_I02_A1_4.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A0,1,True,pdf_committed=no,8,11544,70847,1735,4,23.3,0.1412534,study/raw/20261204T194412_claude-anthropic_T03_A0_1.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A0,2,True,pdf_committed=no,8,11196,70875,1403,4,18.1,0.13183499999999998,study/raw/20261204T194412_claude-anthropic_T03_A0_2.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A0,3,True,pdf_committed=no,8,10934,70828,1406,4,20.1,0.1297896,study/raw/20261204T194412_claude-anthropic_T03_A0_3.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A0,4,True,pdf_committed=no,8,10848,70868,1398,4,20.7,0.1289496,study/raw/20261204T194412_claude-anthropic_T03_A0_4.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A1,0,True,pdf_committed=no,12,28345,197051,1838,6,24.0,0.3029782,study/raw/20261204T194412_claude-anthropic_T03_A1_0.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A1,1,True,pdf_committed=no,12,28265,196221,1834,6,24.4,0.3020922,study/raw/20261204T194412_claude-anthropic_T03_A1_1.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A1,2,True,pdf_committed=no,12,27902,195875,2069,6,25.7,0.303819,study/raw/20261204T194412_claude-anthropic_T03_A1_2.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A1,3,True,pdf_committed=no,12,28214,196333,1850,6,25.4,0.3020266,study/raw/20261204T194412_claude-anthropic_T03_A1_3.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A0,0,True,code=yes correct=yes,8,11067,71028,927,4,14.5,0.1213136,study/raw/20261204T194412_claude-anthropic_F06_A0_0.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,T03,A1,4,True,pdf_committed=no,12,27903,195862,1774,6,26.5,0.29792440000000003,study/raw/20261204T194412_claude-anthropic_T03_A1_4.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A0,1,True,code=yes correct=yes,8,10703,70606,777,4,16.7,0.1153172,study/raw/20261204T194412_claude-anthropic_F06_A0_1.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A0,2,True,code=yes correct=yes,8,10832,70804,822,4,16.7,0.1172888,study/raw/20261204T194412_claude-anthropic_F06_A0_2.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A0,3,True,code=yes correct=yes,8,10117,70074,845,4,13.8,0.1118828,study/raw/20261204T194412_claude-anthropic_F06_A0_3.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A0,4,True,code=yes correct=yes,8,10762,70700,766,4,13.8,0.115588,study/raw/20261204T194412_claude-anthropic_F06_A0_4.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A1,0,True,code=yes correct=yes,10,28114,158626,1688,6,23.5,0.2904372,study/raw/20261204T194412_claude-anthropic_F06_A1_0.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A1,1,True,code=yes correct=yes,10,28098,158602,1642,6,22.5,0.2893844,study/raw/20261204T194412_claude-anthropic_F06_A1_1.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A1,2,True,code=yes correct=yes,10,27909,157949,1718,6,22.2,0.2892618,study/raw/20261204T194412_claude-anthropic_F06_A1_2.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A1,3,True,code=yes correct=yes,12,28330,197475,1737,7,22.9,0.30092299999999994,study/raw/20261204T194412_claude-anthropic_F06_A1_3.jsonl
+20261204T194412,harness,claude,anthropic,opus,medium,F06,A1,4,True,code=yes correct=yes,10,26746,156193,1456,5,22.4,0.2743666,study/raw/20261204T194412_claude-anthropic_F06_A1_4.jsonl

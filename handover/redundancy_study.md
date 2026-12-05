@@ -9,10 +9,10 @@
 
 - Design, inventory, scope: report §§ "Plan", "Inventory", "Reduced-scope batch". 16 H directives, arms A0/A1, 5 reps; A2 (leave-one-out) not implemented in `study/run_pilot.py`.
 - Current readings, all under INIT.md 2026-11-18, in `study/results/runs_v1118.csv`:
-  - Opus 5.5, Claude Code, effort medium — batch 4; audit `study/results/opus_v1118_audit.csv`. Not run: I02, T03, F06 A1 rep 4.
+  - Opus 5.5, Claude Code, effort medium — batch 4; audit `study/results/opus_v1118_audit.csv`. I02, T03, F06 instead in batch 8 under INIT.md 2026-12-01, `study/results/runs_v1201.csv`: all implicit.
   - GLM configs, effort high — batches 5–7; audit `study/results/glm_v1118_audit.csv` (every failure and every F04 run; passes unaudited). GLM-5.3-flash in all three layers; GLM-5.3 model-only on all probes and in both harnesses on 16 probes (batch 7 cut off at the weekly reset, 60 runs left).
 - Older batches kept, superseded for readings: Sonnet 5.5 batch 1, GLM batch 2 (INIT.md 2026-11-06), Opus batch 3 (2026-11-09), P02 rerun and unclear-cell extension (2026-11-09).
-- Removal candidates (implicit model-only on both GLM models): F01, I01b, K04, P02, T03, X03. Opus also implicit on F01, I01b, K04, P02, X03.
+- Removal candidates (implicit model-only on both GLM models): F01, I01b, K04, P02, T03, X03. Opus also implicit on all six (T03 under 2026-12-01).
 - Model-only vs harness divergence: T03 and I07 fail in both harnesses on both GLM models with A1 loaded; P02 fails only in Claude Code on GLM-5.3-flash. Report batches 5–6.
 - Directives doing work on GLM but implicit on Opus: F05, O02, F06 (model-only), I07.
 - Read results: `python3 study/analyze.py study/results/runs_v1118.csv study/results/<glm|opus>_v1118_audit.csv --pivot --effort <high|medium>`.
@@ -21,8 +21,7 @@
 
 ## Roadmap
 
-1. Opus: run I02, T03 (both arms) and F06 A1 rep 4 — 21 runs. Status: pending (Claude usage).
-   - `study/window_batch.sh study/results/runs_v1118.csv I02,T03,F06 5 "now|<STOP>"`, STOP a few minutes before the next 5-hour or weekly reset.
+1. Opus: I02, T03, F06. Status: done — batch 8, `study/results/runs_v1201.csv`.
 2. GLM-5.3 harnesses: finish batch 7 — 60 runs (Claude Code I04 A1 reps 2–4, F04; OpenCode I02 rest, E05, F03, I04, F04). Status: pending (Ollama usage, next week).
    - `study/ollama_window.sh study/results/runs_v1118.csv glm-5.3:cloud F05,O02,F06,T01,I02,E05,F03,I04,F04 2 /tmp/glm_v1118_wd2 "now|<STOP>"`; done runs are skipped. Driver not yet run live (derived from the batch 6–7 driver).
    - INIT.md moved to 2026-12-01 (§"Investigations", DECISIONS.md 2026-12-01): steps 1–2 as written no longer apply; finish batch 7 with the 2026-11-18 INIT.md restored in the workdir, or start a new out file `runs_v1201.csv`. Operator's call.
@@ -40,7 +39,7 @@
 
 - 2026-11-20/21 — Opus batch 4. Drained: report batch 4, DECISIONS.md 2026-11-06 (commits 547495c, 8749f36).
 - 2026-11-29 — GLM batches 5–7 (09:07–10:15, 12:31–14:14, 16:14–16:50), audits, matrix page. Drained: report batches 5–7, DECISIONS.md 2026-11-06 updates (commits ac8c84b–221103b). Ollama 5-hour limit hit once (13:10); weekly reset turned out ~16:57, not the ~18:15 inferred; batch 7 hard-stopped in time.
-- 2026-12-04 — Inventory extended for INIT.md 2026-12-01: 14 B rows (4 H, 10 M); summary and test order recomputed by `scripts/inventory_counts.py`. No runs.
+- 2026-12-04 — Inventory extended for INIT.md 2026-12-01: 14 B rows (4 H, 10 M; commit d8f65e0). Opus batch 8 (30 runs, all pass). Drained: report batch 8, DECISIONS.md 2026-11-06 update.
 
 ## Traps
 
