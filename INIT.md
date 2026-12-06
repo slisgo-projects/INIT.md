@@ -2,7 +2,7 @@
 
 **Authors:** S. Lisgo, Opus 4.7, Fable 5, Opus 5, Fable 5.1, Opus 5.5
 
-**Version:** 2026-12-01 (date of last substantive change; see §"Versioning")
+**Version:** 2026-12-06 (date of last substantive change; see §"Versioning")
 
 **License:** Copyright (c) 2026 S. Lisgo. MIT License: https://github.com/slisgo-projects/INIT.md/blob/main/LICENSE
 
@@ -50,6 +50,7 @@ Propose a checkpoint review unprompted when an investigation's stop rule fires, 
 - **Negative findings require a control.** Before recording anything as unavailable or broken, either show the probe succeeds on a known-good instance, or reproduce the failure through an independent pathway. Unconfirmed negatives are `open` questions in DECISIONS.md, not constraints.
 - **Checks require a control.** A check is evidence only after it has been seen to fail: run it before the work exists, or against a seeded fault.
 - **Checks must be independent.** A check certifies a result only if nothing it relies on shaped that result. Fix checks and pass criteria before the first result exists. Record any input the check shares with the work. A check designed after the result was seen is weak evidence.
+- **Check where the user runs it.** When the session cannot reach the user's environment (hardware, GPU, browser, device), request a session that can, rather than citing a stand-in (headless, emulated, software-rendered) as evidence. A stand-in result is exploration. Prefer a session that did not author the change.
 - **Claims are closed or open.** A claim is closed only when every criterion has passed and the evidence is recorded. Anything less is open and lists what remains.
 - **Calculations run in code.** Any number recorded, relied on for a decision, or reported is computed by a script, not by the AI. Keep the script in the project. Record which script and inputs produced the number. Check the script on a known-answer case before relying on its output. Re-check AI-computed numbers already in project files when next touched.
 - **Exploration carries no verdict.** Checks and pass criteria certify claims that a decision rests on or that a report states as established. Steps that map behavior or try levers are exploration: record what was run and seen, without pass/fail (see §"Investigations").
