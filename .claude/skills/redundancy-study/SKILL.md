@@ -41,3 +41,11 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 - One CSV row per run; `pass` True/False, empty for errors and inconclusive runs.
 - `python3 study/analyze.py study/results/runs_v<MMDD>.csv [audit.csv] --pivot` gives A0/A1 per probe and config with the reading; "partial" when an arm has fewer than 5 scored runs.
 - Audit every F04 run and every failure before reading results.
+
+## Local Qwen (`qwen4-p100`)
+
+`python3 study/run_pilot.py --layer model|harness --model qwen4-p100 --provider p100 --effort high --probes <ids> --arms A0,A1,A2 --root ~/Projects-p100/redundancy_wd --out <csv>`
+
+- One server, one worker. "in use by another claude-p100 session": ask the operator; do not kill it.
+- No usage limit. A rerun of the same command retries only rows recorded as ERROR or missing.
+- Valid run: all `isolation ... ok` lines, no ERROR rows.

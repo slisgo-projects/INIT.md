@@ -7,7 +7,7 @@
 
 ## Workplan
 
-Status: proposed, deferred by the operator 2026-12-04 (revised after checkpoint review the same day). Resume: operator approves it and picks the step 1 gate. Written after the fact: batches 1–8 ran before INIT.md §"Investigations" (2026-12-01).
+Status: approved 2026-12-13 (operator); step 1 gate: harness layers included, p100 harness runs without its sandbox settings. Written after the fact: batches 1–8 ran before INIT.md §"Investigations" (2026-12-01).
 
 - **Serves:** DECISIONS.md 2026-11-06 (open): remove INIT.md directives that models follow unprompted. Changes it: a candidate passing step 3 is proposed for removal; one failing step 3 stays.
 - **Question:** which of the 16 probed H directives can leave INIT.md without losing the behavior?
@@ -22,10 +22,10 @@ Status: proposed, deferred by the operator 2026-12-04 (revised after checkpoint 
 
 Steps, one change each:
 
-1. Operator gate (placeholder): model-only layer alone, or harness layers too. Label: none (decision). Until decided, step 3 runs model-only only.
-2. Add an A2 arm to `study/run_pilot.py`: A1 with one directive's sentence(s) deleted from INIT.md, otherwise identical; isolation check as for A1. Reuse: existing arm and isolation code. Label: exploration (tooling). Fail action: record the exact cut per candidate before step 3; I01b's cut needs the current §"Inconsistency Handling" wording (inventory row stale, roadmap 9).
+1. Done 2026-12-13: gate is model-only and harness layers; step 4 applies.
+2. Done 2026-12-13 (cuts: `CUTS` in `study/run_pilot.py`; `qwen4-p100` provider added). Add an A2 arm to `study/run_pilot.py`: A1 with one directive's sentence(s) deleted from INIT.md, otherwise identical; isolation check as for A1. Reuse: existing arm and isolation code. Label: exploration (tooling). Fail action: record the exact cut per candidate before step 3; I01b's cut needs the current §"Inconsistency Handling" wording (inventory row stale, roadmap 9).
 3. A0, A1 and A2 fresh on F01, I01b, K04, P02, X03 × GLM-5.3-flash, GLM-5.3 and `qwen4-p100` model-only × 5 reps, one new out file, current INIT.md. Audit every failure and every pass on text-match scorers (F01, I01b, K04, P02, X03 in this layer) against the criteria in report §"Pass spot-check", fixed now. Label: confirmation. Fail action: any arm < 80 % on any model → candidate stays; record. Qwen needs a `p100` provider in the runner first (step 2 tooling).
-4. If step 1 adds the harness gate: step 3 in Claude Code and OpenCode (Ollama) on both GLM models, and in Claude Code on `qwen4-p100` (no OpenCode route built). Label: confirmation. Fail action as step 3.
+4. Step 3 in Claude Code and OpenCode (Ollama) on both GLM models, and in Claude Code on `qwen4-p100` (no OpenCode route built). Label: confirmation. Fail action as step 3.
 5. Propose removals to the operator; log in DECISIONS.md; edit INIT.md. Label: decision.
 
 - **Stop rule:** every candidate has a step 3 (and, if gated, step 4) verdict; or no candidate passes step 3; or the budget is spent.
@@ -47,12 +47,12 @@ Steps, one change each:
 - Matrix page: https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK — rebuild with `python3 study/matrix/build.py <out.html>` (output outside the repo), republish to that URL.
 - Study status: paused; workplan deferred (operator, 2026-12-04). Operator starts batches as tokens allow.
 
-## Open for `qwen4-p100` (2026-12-13)
+## `qwen4-p100` (2026-12-13)
 
-- One tool-free prompt answered; runner integration and isolation checks not run.
-- Harness runs: the runner's `--setting-sources project` would drop the deny rules and hooks in `~/.claude-p100/settings.json` while the model has Bash. Resolve before any p100 harness run.
-- Model-only route is `claude -p` with tools off and a replaced system prompt, not a raw API call as for GLM; verify with the isolation check what else it injects.
-- Wrapper starts only under `~/Projects-p100/`; one session per server.
+- Runner: `--provider p100`. Isolation passed for A0/A1/A2 in both layers; one smoke run per arm and layer (P02, not counted).
+- Model-only: `claude -p --bare`, tools off, system prompt replaced ("." in A0); not a raw API call as for GLM. Input 114 tokens for a one-line question under `.`.
+- Harness: `--setting-sources project` through the wrapper, so no p100 sandbox or deny rules (operator). Work directories under `~/Projects-p100/redundancy_wd`; 50–90 s per run.
+- Confirmation results: `study/results/confirm_v1206.csv` (INIT.md 2026-12-06). GLM runs for steps 3 and 4 go in the same file.
 
 ## Roadmap
 
@@ -78,6 +78,7 @@ Steps, one change each:
 
 ## Traps
 
+- A work directory under `$HOME` loads `~/.claude/CLAUDE.md` even with `--setting-sources project` (seen 2026-12-13); the p100 provider excludes it. Keep other providers' roots in `/tmp`.
 - Workdir root under `/tmp/claude-<uid>/…/scratchpad`: CLAUDE.md not loaded, A1 isolation FAIL. Use `/tmp/<name>_wd`.
 - `pkill -f <pattern>` from the Bash tool matches its own shell command and kills it. Kill by process group (`kill -- -<pgid>`) and check with `pgrep -af study/run_pilot`.
 - Claude resets are America/Vancouver = this machine's MST clock; read them from `cd /tmp && claude -p "/usage"`, do not convert.

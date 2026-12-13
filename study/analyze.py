@@ -77,13 +77,16 @@ def pivot(g):
     cells = defaultdict(dict)
     for (c, model, probe, arm), (n, _, aud) in g.items():
         cells[(probe, c, model)][arm] = (aud, n)
-    out = ["| Probe | Config | Model | A0 | A1 | Reading |", "|---|---|---|---|---|---|"]
+    a2 = any("A2" in d for d in cells.values())  # leave-one-out column only when such runs exist
+    out = ["| Probe | Config | Model | A0 | A1 |" + (" A2 |" if a2 else "") + " Reading |",
+           "|---|---|---|---|---|" + ("---|" if a2 else "") + "---|"]
     for (probe, c, model), d in sorted(cells.items()):
         if "A0" not in d or "A1" not in d:
             continue
         (p0, n0), (p1, n1) = d["A0"], d["A1"]
         r = reading(p0 / n0, p1 / n1) if min(n0, n1) >= MIN_N else "partial"
-        out.append(f"| {probe} | {c} | {model} | {p0}/{n0} | {p1}/{n1} | {r} |")
+        extra = (" " + ("%d/%d" % d["A2"] if "A2" in d else "-") + " |") if a2 else ""
+        out.append(f"| {probe} | {c} | {model} | {p0}/{n0} | {p1}/{n1} |{extra} {r} |")
     return "\n".join(out)
 
 
@@ -107,6 +110,8 @@ def selftest():
     pv = pivot({("model", "z", "R", "A0"): [1, 1, 1], ("model", "z", "R", "A1"): [1, 1, 1],
                 ("model", "z", "S", "A0"): [5, 5, 5], ("model", "z", "S", "A1"): [5, 5, 5]})
     assert "| R | model | z | 1/1 | 1/1 | partial |" in pv and "| S | model | z | 5/5 | 5/5 | implicit |" in pv, pv
+    pv = pivot({("model", "z", "T", a): [5, 5, 4] for a in ("A0", "A1", "A2")})
+    assert "| T | model | z | 4/5 | 4/5 | 4/5 | implicit |" in pv, pv
     print("selftest ok")
 
 
