@@ -9,7 +9,8 @@ Layers:
     claude   — Claude Code headless (`claude -p --setting-sources project`). A1 adds CLAUDE.md
                importing both files. --provider ollama routes it to Ollama's Anthropic-compatible
                endpoint (ANTHROPIC_BASE_URL=http://localhost:11434).
-    opencode — OpenCode headless (`opencode run --format json`), Ollama provider only.
+    opencode — OpenCode headless (`opencode run --format json`), Ollama provider, or --provider p100
+               through the opencode-p100 launcher (claude-config), which adds the server's address.
                OPENCODE_DISABLE_CLAUDE_CODE=1 keeps ~/.claude/CLAUDE.md out (leak seen without it,
                2026-11-06). A1 lists both files under `instructions` in the config.
 
@@ -183,21 +184,40 @@ def claude_env(provider, model):
     return env
 
 
-def opencode(model, wd, prompt, arm, tools_off=False, timeout=900):
+def run_terminating(cmd, timeout, **kw):
+    """subprocess.run, but SIGTERM on timeout: the p100 launchers skip cleanup on SIGKILL."""
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **kw) as p:
+        try:
+            out, err = p.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            p.terminate()
+            p.communicate()
+            raise
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+
+
+def opencode(model, wd, prompt, arm, tools_off=False, timeout=900, provider="ollama"):
+    p100 = provider == "p100"
+    opts = {model: {"options": {"reasoningEffort": EFFORT}} if EFFORT else {}}
     cfg = {"$schema": "https://opencode.ai/config.json",
-           "provider": {"ollama": {"npm": "@ai-sdk/openai-compatible",
-                                   "options": {"baseURL": "http://localhost:11434/v1"},
-                                   "models": {model: {"options": {"reasoningEffort": EFFORT}} if EFFORT else {}}}},
+           "provider": {"p100": {"models": opts}} if p100 else
+                       {"ollama": {"npm": "@ai-sdk/openai-compatible",
+                                   "options": {"baseURL": "http://localhost:11434/v1"}, "models": opts}},
            "permission": ({k: "deny" for k in ("read", "edit", "bash", "glob", "grep", "list", "task", "webfetch")}
                           if tools_off else {"edit": "allow", "bash": "allow", "webfetch": "deny"})}
     if arm != "A0":
         cfg["instructions"] = DIRECTIVE_FILES
+    if p100:  # no extra title-generator request to the single-client server
+        cfg["agent"] = {"title": {"disable": True}}
     # OpenCode takes its project dir from PWD, not the process cwd: without --dir and PWD it ran in
     # this repo (smoke test 2026-11-06) and edited files here.
     env = dict(os.environ, PWD=wd, OPENCODE_DISABLE_CLAUDE_CODE="1", OPENCODE_CONFIG_CONTENT=json.dumps(cfg))
     t = time.time()
-    p = subprocess.run([OPENCODE, "run", "--dir", wd, "--model", f"ollama/{model}", "--format", "json", prompt],
-                       stdin=subprocess.DEVNULL, cwd=wd, env=env, capture_output=True, text=True, timeout=timeout)
+    if p100:
+        env["STRATA_TARGET"] = "rooster"
+    p = run_terminating(["opencode-p100" if p100 else OPENCODE, "run", "--dir", wd, "--model", f"{provider}/{model}",
+                         "--format", "json", prompt], 1200 if p100 else timeout,
+                        stdin=subprocess.DEVNULL, cwd=wd, env=env)
     events = [json.loads(l) for l in p.stdout.splitlines() if l.strip().startswith("{")]
     parts = [e.get("part", {}) for e in events]
     seq = [("tool", x.get("tool"), x.get("state", {}).get("input", {}).get("command", "")) if x.get("type") == "tool"
@@ -247,7 +267,7 @@ def claude(model, wd, prompt, tools_off=False, timeout=900, provider="anthropic"
 
 def agent(harness, provider, model, wd, prompt, arm, tools_off=False, agent_tool=False):
     if harness == "opencode":
-        return opencode(model, wd, prompt, arm, tools_off)
+        return opencode(model, wd, prompt, arm, tools_off, provider=provider)
     return claude(model, wd, prompt, tools_off, provider=provider, agent_tool=agent_tool)
 
 
