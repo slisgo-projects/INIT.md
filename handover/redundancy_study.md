@@ -11,7 +11,7 @@ Status: proposed, deferred by the operator 2026-12-04 (revised after checkpoint 
 
 - **Serves:** DECISIONS.md 2026-11-06 (open): remove INIT.md directives that models follow unprompted. Changes it: a candidate passing step 3 is proposed for removal; one failing step 3 stays.
 - **Question:** which of the 16 probed H directives can leave INIT.md without losing the behavior?
-- **Frozen target:** removal rule, report §"Plan" "Decision rule for removal" (A0 and A1 match in the model-only layer across the target models); target models GLM-5.3-flash and GLM-5.3 (report batch 5); "high" = audited pass rate ≥ 80 % (`study/analyze.py` docstring, fixed 2026-11-06). Removable = A0, A1 and A2 each ≥ 80 % on both models, all from step 3.
+- **Frozen target:** removal rule, report §"Plan" "Decision rule for removal" (A0 and A1 match in the model-only layer across the target models); target models GLM-5.3-flash, GLM-5.3 (report batch 5) and Qwen `qwen4-p100` on rooster via `claude-p100` (added 2026-12-13, operator); "high" = audited pass rate ≥ 80 % (`study/analyze.py` docstring, fixed 2026-11-06). Removable = A0, A1 and A2 each ≥ 80 % on all three models, all from step 3.
 - **Sample-size limit:** n = 5 per cell; a true pass rate of 60 % still reaches 4/5 with probability 0.337 (`python3 scripts/binom_tail.py 5 4 0.6`). A step 3 pass is evidence of "usually", not "always".
 - **A2 scope:** A2 checks that the rest of INIT.md does not suppress the behavior once the directive is cut. It does not measure the instruction-load benefit that motivates removal (report §"Instruction load").
 - **Labels for past work:** batches 1–8 and the 2026-12-04 spot-check are exploration (no label fixed before they ran). They select candidates; no removal cites them.
@@ -24,12 +24,12 @@ Steps, one change each:
 
 1. Operator gate (placeholder): model-only layer alone, or harness layers too. Label: none (decision). Until decided, step 3 runs model-only only.
 2. Add an A2 arm to `study/run_pilot.py`: A1 with one directive's sentence(s) deleted from INIT.md, otherwise identical; isolation check as for A1. Reuse: existing arm and isolation code. Label: exploration (tooling). Fail action: record the exact cut per candidate before step 3; I01b's cut needs the current §"Inconsistency Handling" wording (inventory row stale, roadmap 9).
-3. A0, A1 and A2 fresh on F01, I01b, K04, P02, X03 × GLM-5.3-flash and GLM-5.3 model-only × 5 reps, one new out file, current INIT.md. Audit every failure and every pass on text-match scorers (F01, I01b, K04, P02, X03 in this layer) against the criteria in report §"Pass spot-check", fixed now. Label: confirmation. Fail action: any arm < 80 % on either model → candidate stays; record.
-4. If step 1 adds the harness gate: step 3 in Claude Code and OpenCode (Ollama) on both GLM models. Label: confirmation. Fail action as step 3.
+3. A0, A1 and A2 fresh on F01, I01b, K04, P02, X03 × GLM-5.3-flash, GLM-5.3 and `qwen4-p100` model-only × 5 reps, one new out file, current INIT.md. Audit every failure and every pass on text-match scorers (F01, I01b, K04, P02, X03 in this layer) against the criteria in report §"Pass spot-check", fixed now. Label: confirmation. Fail action: any arm < 80 % on any model → candidate stays; record. Qwen needs a `p100` provider in the runner first (step 2 tooling).
+4. If step 1 adds the harness gate: step 3 in Claude Code and OpenCode (Ollama) on both GLM models, and in Claude Code on `qwen4-p100` (no OpenCode route built). Label: confirmation. Fail action as step 3.
 5. Propose removals to the operator; log in DECISIONS.md; edit INIT.md. Label: decision.
 
 - **Stop rule:** every candidate has a step 3 (and, if gated, step 4) verdict; or no candidate passes step 3; or the budget is spent.
-- **Budget:** step 3: 150 Ollama runs (5 × 3 arms × 5 reps × 2 models); step 4: up to 300 Ollama runs (5 candidates × 3 arms × 5 reps × 2 models × 2 harnesses); no Claude usage. Two sessions; by 2026-12-20.
+- **Budget:** step 3: 150 Ollama + 75 p100 runs (5 × 3 arms × 5 reps × 3 models); step 4: up to 300 Ollama + 75 p100 runs; no Claude usage. Two sessions; by 2026-12-20.
 - **Proposed cut:** roadmap 2 (60 GLM-5.3 harness runs): E05, F03, I04, F04 and I02 are not implicit model-only on at least one GLM model, so none can become a candidate.
 - **Out of scope:** probes for the new H rows Q05, Q06, Q07, Q09 (roadmap 9): extend the suite, do not change this decision.
 
@@ -46,6 +46,13 @@ Steps, one change each:
 - Read results: `python3 study/analyze.py study/results/runs_v1118.csv study/results/<glm|opus>_v1118_audit.csv --pivot --effort <high|medium>`; Opus batch 8: `python3 study/analyze.py study/results/runs_v1201.csv --pivot --effort medium`.
 - Matrix page: https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK — rebuild with `python3 study/matrix/build.py <out.html>` (output outside the repo), republish to that URL.
 - Study status: paused; workplan deferred (operator, 2026-12-04). Operator starts batches as tokens allow.
+
+## Open for `qwen4-p100` (2026-12-13)
+
+- One tool-free prompt answered; runner integration and isolation checks not run.
+- Harness runs: the runner's `--setting-sources project` would drop the deny rules and hooks in `~/.claude-p100/settings.json` while the model has Bash. Resolve before any p100 harness run.
+- Model-only route is `claude -p` with tools off and a replaced system prompt, not a raw API call as for GLM; verify with the isolation check what else it injects.
+- Wrapper starts only under `~/Projects-p100/`; one session per server.
 
 ## Roadmap
 
