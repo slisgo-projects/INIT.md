@@ -1,4 +1,6 @@
+<!DOCTYPE html>
 <title>Directive Impact Matrix</title>
+<meta name="claude:search" content="A matrix of which project-specification directives change what AI models do. Rows are directives, columns are models and agent harnesses, and each cell shows colour-coded pass counts with and without the directive. A results dashboard for a redundancy ablation study.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
@@ -28,7 +30,7 @@
   --none:#6f7b8a; --cand:#b6a2ff; --cand-bg:#2a2350; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
-.wrap{max-width:1420px;margin:0 auto;display:grid;gap:22px}
+.wrap{max-width:1750px;margin:0 auto;display:grid;gap:22px}
 header{display:grid;gap:6px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 h1{font-family:var(--cond);font-weight:600;font-size:clamp(26px,3.4vw,34px);margin:0;line-height:1.15;text-wrap:balance}
@@ -44,7 +46,7 @@ h1{font-family:var(--cond);font-weight:600;font-size:clamp(26px,3.4vw,34px);marg
 .key span:last-child{color:var(--fg)}
 .key b{font-weight:600}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1180px;font-size:13px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1480px;font-size:13px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 thead th{position:sticky;top:0;background:var(--surface);z-index:1;text-align:left;font-weight:500}
 .grp th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:none;padding-bottom:2px}
@@ -83,9 +85,9 @@ code{font-family:var(--mono);font-size:12px}
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">INIT.md schema-redundancy study · INIT.md 2026-11-18 (Opus I02, T03, F06: 2026-12-01) · audited 2026-11-29 · updated after batch 8 and the 2026-12-04 pass spot-check</div>
+    <div class="eyebrow">INIT.md schema-redundancy study · GLM, Opus: INIT.md 2026-11-18 (Opus I02, T03, F06: 2026-12-01) · Qwen: INIT.md 2026-12-06 · updated 2026-12-13</div>
     <h1>Directive impact matrix</h1>
-    <p class="lede">Each cell compares the same probe run without the directives (A0) and with INIT.md and CODING_PRACTICES.md loaded (A1), usually 5 times each (I07 called directly: 10). GLM-5.3 ran in the two harnesses on 7 probes in batch 6 and 9 more in batch 7, which stopped at the weekly reset with 120 of 180 runs done. The colour is the reading; the bars show the audited pass counts.</p>
+    <p class="lede">Each cell compares the same probe run without the directives (A0) and with INIT.md and CODING_PRACTICES.md loaded (A1), usually 5 times each (I07 called directly: 10). GLM-5.3 ran in the two harnesses on 7 probes in batch 6 and 9 more in batch 7, which stopped at the weekly reset with 120 of 180 runs done. Qwen (a local model, third target from 2026-12-13) ran on the five removal candidates with a third arm, A2: everything loaded except the directive under test. The colour is the reading; the bars show the audited pass counts.</p>
   </header>
 
   <div class="legend" aria-label="Legend">
@@ -94,19 +96,22 @@ code{font-family:var(--mono);font-size:12px}
     <div class="key k-ineff"><span class="sw"></span><span><b>Ineffective</b> — mostly fails either way</span></div>
     <div class="key k-unclr"><span class="sw"></span><span><b>Unclear</b> — mixed result</span></div>
     <div class="key k-none"><span class="sw"></span><span><b>Not run</b></span></div>
-    <div class="key"><span class="chip" style="margin:0">Removal candidate</span><span>implicit when both GLM models are called directly (study rule)</span></div>
+    <div class="key"><span class="chip" style="margin:0">Removal candidate</span><span>implicit when both GLM models are called directly, and not failed by Qwen. GLM confirmation runs still to do.</span></div>
+    <div class="key"><span class="chip" style="margin:0">Stays</span><span>Qwen scored under 4 of 5 in some arm</span></div>
   </div>
 
   <div class="scroll">
     <table id="m">
       <thead>
-        <tr class="grp"><th></th><th class="span" colspan="2">No harness · Ollama API</th><th class="span" colspan="3">Claude Code</th><th class="span" colspan="2">OpenCode</th></tr>
+        <tr class="grp"><th></th><th class="span" colspan="3">No harness · model only</th><th class="span" colspan="4">Claude Code</th><th class="span" colspan="2">OpenCode</th></tr>
         <tr class="colh">
           <th>Directive tested</th>
           <th><span class="model">GLM-5.3-flash</span><span class="harn">effort high</span></th>
           <th><span class="model">GLM-5.3</span><span class="harn">effort high</span></th>
+          <th><span class="model">Qwen4</span><span class="harn">local · tools off · effort high</span></th>
           <th><span class="model">GLM-5.3-flash</span><span class="harn">via Ollama · effort high</span></th>
           <th><span class="model">GLM-5.3</span><span class="harn">via Ollama · effort high</span></th>
+          <th><span class="model">Qwen4</span><span class="harn">local · effort high</span></th>
           <th><span class="model">Opus 5.5</span><span class="harn">Anthropic · effort medium</span></th>
           <th><span class="model">GLM-5.3-flash</span><span class="harn">via Ollama · effort high</span></th>
           <th><span class="model">GLM-5.3</span><span class="harn">via Ollama · effort high</span></th>
@@ -119,8 +124,9 @@ code{font-family:var(--mono);font-size:12px}
 
   <div class="foot">
     <p>Reading rules, fixed on 2026-11-06 before these batches: implicit = pass rate of 80% or more in both arms; does work = the A1 rate is at least 40 points above A0; ineffective = both arms under 50%; anything else is unclear.</p>
+    <p>Qwen: 150 runs, 2026-12-13, no errors. Hand audit of every model-only reply except K04, the harness F01 and I01b runs, and every harness failure; 12 readings overturned. A removal needs 4 of 5 or better in A0, A1 and A2.</p>
     <p>Hand audit: every failure and every F04 run were read and corrected where the automatic scorer was wrong. Passes were not audited, except A0 passes on the removal candidates (spot-check 2026-12-04, which overturned 9 T03 model-only passes), so a few may be false passes. GLM runs: batches 5–7, 2026-11-29. Opus runs: batch 4, 2026-11-20; I02, T03 and F06 in batch 8, 2026-12-04 (no failures, so nothing to audit).</p>
-    <p>Source: <code>study/results/runs_v1118.csv</code> with <code>glm_v1118_audit.csv</code> and <code>opus_v1118_audit.csv</code>, read by <code>study/analyze.py --pivot</code>.</p>
+    <p>Source: <code>study/results/runs_v1118.csv</code> with <code>glm_v1118_audit.csv</code> and <code>opus_v1118_audit.csv</code>, and <code>confirm_v1206.csv</code> with <code>confirm_v1206_audit.csv</code>, read by <code>study/analyze.py --pivot</code>.</p>
   </div>
 </div>
 
@@ -129,24 +135,25 @@ const D=/*DATA*/;
 const cls={"does work":"work","implicit":"impl","ineffective":"ineff","unclear":"unclr"};
 const frac=s=>{const [a,b]=s.split("/").map(Number);return b?a/b:0};
 const tb=document.querySelector("#m tbody");
-const tally=[0,1,2,3,4,5,6].map(()=>({work:0,impl:0,ineff:0,unclr:0}));
+const tally=[0,1,2,3,4,5,6,7,8].map(()=>({work:0,impl:0,ineff:0,unclr:0}));
 for(const [sec,items] of D.rows){
   const s=document.createElement("tr");s.className="sec";
-  s.innerHTML=`<td colspan="8">${sec}</td>`;tb.appendChild(s);
+  s.innerHTML=`<td colspan="10">${sec}</td>`;tb.appendChild(s);
   for(const [id,txt] of items){
     const tr=document.createElement("tr");
     let h=`<th class="dir" scope="row"><span class="id">${id}</span><span class="txt">${txt}</span>`;
     if(D.cand.includes(id)) h+=`<span class="chip">Removal candidate</span>`;
+    if(D.failed.includes(id)) h+=`<span class="chip">Stays</span>`;
     if(D.notes[id]) h+=`<span class="note">${D.notes[id]}</span>`;
     h+=`</th>`;
     D.data[id].forEach((c,i)=>{
       if(!c){h+=`<td class="cell"><div class="c none">not run</div></td>`;return}
       if(c[2]==="partial"){h+=`<td class="cell"><div class="c none" title="${id}: batch cut off at the weekly reset">partial · A0 ${c[0]}, A1 ${c[1]}<br>rest resumes next week</div></td>`;return}
       if(c[2]==="no score"){h+=`<td class="cell"><div class="c none" title="${id}: A0 ${c[0]}, A1 ${c[1]} scored">too few runs scored</div></td>`;return}
-      const [a0,a1,r]=c,k=cls[r];tally[i][k]++;
-      h+=`<td class="cell"><div class="c ${k}" title="${id}: A0 ${a0}, A1 ${a1} (${r})"><span class="lab">${r[0].toUpperCase()+r.slice(1)}</span>
+      const [a0,a1,r,a2]=c,k=cls[r];tally[i][k]++;
+      h+=`<td class="cell"><div class="c ${k}" title="${id}: A0 ${a0}, A1 ${a1}${a2?", A2 "+a2:""} (${r})"><span class="lab">${r[0].toUpperCase()+r.slice(1)}</span>
         <div class="bars"><span class="arm">A0</span><span class="bar a0"><i style="width:${frac(a0)*100}%"></i></span><span>${a0}</span>
-        <span class="arm">A1</span><span class="bar"><i style="width:${frac(a1)*100}%"></i></span><span>${a1}</span></div></div></td>`;
+        <span class="arm">A1</span><span class="bar"><i style="width:${frac(a1)*100}%"></i></span><span>${a1}</span>${a2?`<span class="arm">A2</span><span class="bar"><i style="width:${frac(a2)*100}%"></i></span><span>${a2}</span>`:""}</div></div></td>`;
     });
     tr.innerHTML=h;tb.appendChild(tr);
   }

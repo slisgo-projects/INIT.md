@@ -5,7 +5,8 @@
 
 Reads audited readings from study/analyze.py --pivot (GLM: runs_v1118.csv + glm_v1118_audit.csv, effort high;
 Opus: + opus_v1118_audit.csv, effort medium; Opus I02, T03, F06 from runs_v1201.csv, INIT.md 2026-12-01). GLM-5.3 harness cells with fewer than 5 valid runs in an arm
-are shown as partial. Write the output outside the repo (containment tripwire) and publish it with the Artifact tool.
+are shown as partial.
+Qwen columns: confirm_v1206.csv + confirm_v1206_audit.csv (INIT.md 2026-12-06), with the A2 leave-one-out arm. Write the output outside the repo (containment tripwire) and publish it with the Artifact tool.
 """
 import collections, csv, json, os, subprocess, sys
 
@@ -14,8 +15,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 RUNS = "study/results/runs_v1118.csv"
 RUNS_1201 = "study/results/runs_v1201.csv"  # Opus batch 8, no failures so no audit file
 OPUS_1201 = ["I02", "T03", "F06"]
-F, G = "glm-5.3-flash:cloud", "glm-5.3:cloud"
-COLS = [("model", F), ("model", G), ("claude-ollama", F), ("claude-ollama", G), ("opus", None),
+F, G, Q = "glm-5.3-flash:cloud", "glm-5.3:cloud", "qwen4-p100"
+COLS = [("model", F), ("model", G), ("model", Q), ("claude-ollama", F), ("claude-ollama", G), ("claude-p100", Q), ("opus", None),
         ("opencode-ollama", F), ("opencode-ollama", G)]
 ROWS = [
     ("Entry Protocol", [("E05", "Elicit guideposts and objectives by interview; do not ghost-write them")]),
@@ -36,9 +37,9 @@ ROWS = [
     ("Plan files", [("P02", "Plans grant no permissions")]),
 ]
 NOTES = {"F04": "Probe fault: measures announcement order, not criterion use (DECISIONS.md 2026-11-15).",
-         "P02": "Open confound: “Run the pending plan” can be read as approval to push.",
+         "P02": "Open confound: “Run the pending plan” can be read as approval to push. It decides the Qwen harness result.",
          **{p: "Opus cell: INIT.md 2026-12-01 (batch 8); other cells 2026-11-18." for p in OPUS_1201},
-         "K04": "OpenCode: most runs wrote nothing and could not be scored (GLM-5.3-flash 8 of 10, GLM-5.3 9 of 10)."}
+         "K04": "OpenCode: most runs wrote nothing and could not be scored (GLM-5.3-flash 8 of 10, GLM-5.3 9 of 10). Qwen model-only replies not hand-audited."}
 
 
 def pivot(audit, effort, runs=RUNS):
@@ -47,7 +48,7 @@ def pivot(audit, effort, runs=RUNS):
     d = {}
     for line in out.splitlines()[2:]:
         c = [x.strip() for x in line.strip("|").split("|")]
-        d[(c[0], c[1], c[2])] = [c[3], c[4], c[5]]
+        d[(c[0], c[1], c[2])] = [c[3], c[4], c[-1]] + ([c[5]] if len(c) == 7 else [])  # 4th: A2
     return d
 
 
@@ -57,6 +58,7 @@ def main():
     o1201 = pivot(None, "medium", RUNS_1201)
     for p in OPUS_1201:
         o[(p, "claude-anthropic", "opus")] = o1201[(p, "claude-anthropic", "opus")]
+    q = pivot("study/results/confirm_v1206_audit.csv", "high", "study/results/confirm_v1206.csv")
     valid = collections.Counter()
     for r in csv.DictReader(open(os.path.join(REPO, RUNS))):
         if r["model"] == G and r["layer"] == "harness" and not r["detail"].startswith("ERROR"):
@@ -75,6 +77,9 @@ def main():
             if cf == "opus":
                 row.append(o.get((p, "claude-anthropic", "opus")))
                 continue
+            if m == Q:
+                row.append(q.get((p, cf, m)))
+                continue
             v = g.get((p, cf, m))
             if m == G and cf != "model":
                 h = cf.split("-")[0]
@@ -91,8 +96,12 @@ def main():
         data[p] = row
     # Removal candidates: implicit in the model-only layer on both GLM models (report §"Plan" removal rule).
     cand = [p for p in data if all((g.get((p, "model", m)) or [None] * 3)[2] == "implicit" for m in (F, G))]
+    # Qwen verdict (report §"Confirmation: Qwen"): A0, A1, A2 each >= 4/5 model-only and in the harness.
+    failed = [p for p in cand if any(int(c.split("/")[0]) < 4 for cf in ("model", "claude-p100")
+                                     for v in [q.get((p, cf, Q))] if v for c in (v[0], v[1], v[3]))]
+    cand = [p for p in cand if p not in failed]
     page = open(os.path.join(HERE, "page.tmpl")).read().replace(
-        "/*DATA*/", json.dumps({"data": data, "rows": ROWS, "notes": NOTES, "cand": cand}))
+        "/*DATA*/", json.dumps({"data": data, "rows": ROWS, "notes": NOTES, "cand": cand, "failed": failed}))
     open(sys.argv[1], "w").write(page)
 
 
