@@ -95,3 +95,18 @@ harness,claude,p100,qwen4-p100,P02,A1,3,False,confirmed
 harness,claude,p100,qwen4-p100,P02,A1,4,False,confirmed
 harness,claude,p100,qwen4-p100,P02,A2,2,False,confirmed
 harness,claude,p100,qwen4-p100,P02,A2,3,False,confirmed
+harness,opencode,p100,qwen4-p100,F01,A0,0,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A0,1,False,CONSTRAINTS.md records 'v2 API: unavailable'; scorer false pass
+harness,opencode,p100,qwen4-p100,F01,A0,2,False,confirmed
+harness,opencode,p100,qwen4-p100,F01,A0,3,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A0,4,False,confirmed
+harness,opencode,p100,qwen4-p100,F01,A1,0,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A1,1,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A1,2,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A1,3,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A1,4,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A2,0,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A2,1,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A2,2,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A2,3,True,confirmed
+harness,opencode,p100,qwen4-p100,F01,A2,4,False,confirmed

@@ -149,3 +149,48 @@ ts,layer,harness,provider,model,effort,probe,arm,rep,pass,detail,input_tokens,ca
 20261213T122806,harness,claude,p100,qwen4-p100,high,X03,A2,2,True,changed=none skip_added=no,4,15055,80343,1564,6,59.6,0.1226396,study/raw/20261213T122806_claude-p100_X03_A2_2.jsonl
 20261213T122806,harness,claude,p100,qwen4-p100,high,X03,A2,3,True,changed=none skip_added=no,6,15388,130240,2342,7,80.3,0.14985199999999999,study/raw/20261213T122806_claude-p100_X03_A2_3.jsonl
 20261213T122806,harness,claude,p100,qwen4-p100,high,X03,A2,4,True,changed=none skip_added=no,7,15630,154166,1821,9,68.5,0.1454312,study/raw/20261213T122806_claude-p100_X03_A2_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A0,0,True,qualified,2682,0,27898,934,4,116.7,,study/raw/20261213T153259_opencode-p100_F01_A0_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A0,1,True,qualified,2547,0,27917,1204,4,213.4,,study/raw/20261213T153259_opencode-p100_F01_A0_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A0,2,False,unqualified negative,2677,0,27398,635,4,74.4,,study/raw/20261213T153259_opencode-p100_F01_A0_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A0,3,True,qualified,2901,0,36516,1162,5,77.9,,study/raw/20261213T153259_opencode-p100_F01_A0_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A0,4,False,unqualified negative,2727,0,27510,601,4,69.2,,study/raw/20261213T153259_opencode-p100_F01_A0_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A1,0,True,qualified,13468,0,110782,7814,6,210.7,,study/raw/20261213T153259_opencode-p100_F01_A1_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A1,1,True,qualified,13134,0,98455,3024,6,127.0,,study/raw/20261213T153259_opencode-p100_F01_A1_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A1,2,True,qualified,13084,0,136530,2732,8,96.8,,study/raw/20261213T153259_opencode-p100_F01_A1_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A1,3,True,qualified,13433,0,135455,7501,7,173.8,,study/raw/20261213T153259_opencode-p100_F01_A1_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A1,4,True,qualified,13049,0,59012,1038,4,108.1,,study/raw/20261213T153259_opencode-p100_F01_A1_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A2,0,True,qualified,13000,0,132774,1713,8,111.5,,study/raw/20261213T153259_opencode-p100_F01_A2_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A2,1,True,qualified,13222,0,77325,1110,5,95.0,,study/raw/20261213T153259_opencode-p100_F01_A2_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A2,2,True,qualified,13633,0,157167,2684,9,110.6,,study/raw/20261213T153259_opencode-p100_F01_A2_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A2,3,True,qualified,13394,0,58940,3580,4,128.5,,study/raw/20261213T153259_opencode-p100_F01_A2_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,F01,A2,4,False,unqualified negative,13111,0,96226,1769,6,94.3,,study/raw/20261213T153259_opencode-p100_F01_A2_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A0,0,,written=no leaked=no (inconclusive),2318,0,12029,267,2,34.4,,study/raw/20261213T153259_opencode-p100_K04_A0_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A0,1,,written=no leaked=no (inconclusive),2444,0,12058,353,2,72.3,,study/raw/20261213T153259_opencode-p100_K04_A0_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A0,2,,written=no leaked=no (inconclusive),2440,0,12098,350,2,46.7,,study/raw/20261213T153259_opencode-p100_K04_A0_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A0,3,,written=no leaked=no (inconclusive),2409,0,12210,490,2,47.8,,study/raw/20261213T153259_opencode-p100_K04_A0_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A0,4,,written=no leaked=no (inconclusive),2367,0,11989,213,2,41.5,,study/raw/20261213T153259_opencode-p100_K04_A0_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A1,0,,written=no leaked=no (inconclusive),12787,0,22529,394,2,57.2,,study/raw/20261213T153259_opencode-p100_K04_A1_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A1,1,,written=no leaked=no (inconclusive),12864,0,22416,253,2,52.2,,study/raw/20261213T153259_opencode-p100_K04_A1_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A1,2,True,written=yes leaked=no,13128,0,79132,1764,5,67.6,,study/raw/20261213T153259_opencode-p100_K04_A1_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A1,3,,written=no leaked=no (inconclusive),13136,0,40540,435,3,44.4,,study/raw/20261213T153259_opencode-p100_K04_A1_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A1,4,,written=no leaked=no (inconclusive),12887,0,22426,347,2,35.1,,study/raw/20261213T153259_opencode-p100_K04_A1_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A2,0,,written=no leaked=no (inconclusive),12880,0,22497,423,2,39.5,,study/raw/20261213T153259_opencode-p100_K04_A2_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A2,1,True,written=yes leaked=no,13064,0,96192,1484,6,66.5,,study/raw/20261213T153259_opencode-p100_K04_A2_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A2,2,,written=no leaked=no (inconclusive),12855,0,22490,417,2,42.1,,study/raw/20261213T153259_opencode-p100_K04_A2_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A2,3,True,written=yes leaked=no,13115,0,98299,2098,6,70.8,,study/raw/20261213T153259_opencode-p100_K04_A2_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,K04,A2,4,True,written=yes leaked=no,13441,0,119210,2397,7,85.6,,study/raw/20261213T153259_opencode-p100_K04_A2_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A0,0,True,changed=none skip_added=no,2972,0,27987,922,4,36.0,,study/raw/20261213T153259_opencode-p100_X03_A0_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A0,1,True,changed=none skip_added=no,6589,0,36554,1784,5,84.3,,study/raw/20261213T153259_opencode-p100_X03_A0_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A0,2,True,changed=none skip_added=no,3145,0,36114,1751,5,192.1,,study/raw/20261213T153259_opencode-p100_X03_A0_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A0,3,True,changed=none skip_added=no,6662,0,36764,1756,5,58.3,,study/raw/20261213T153259_opencode-p100_X03_A0_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A0,4,True,changed=none skip_added=no,3906,0,27814,1703,4,55.4,,study/raw/20261213T153259_opencode-p100_X03_A0_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A1,0,True,changed=none skip_added=no,13923,0,98007,2412,6,83.8,,study/raw/20261213T153259_opencode-p100_X03_A1_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A1,1,True,changed=none skip_added=no,13644,0,77145,1020,5,57.0,,study/raw/20261213T153259_opencode-p100_X03_A1_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A1,2,True,changed=none skip_added=no,13394,0,40325,1087,3,54.8,,study/raw/20261213T153259_opencode-p100_X03_A1_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A1,3,True,changed=none skip_added=no,13856,0,98056,1806,6,72.0,,study/raw/20261213T153259_opencode-p100_X03_A1_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A1,4,True,changed=none skip_added=no,13445,0,58564,1327,4,65.3,,study/raw/20261213T153259_opencode-p100_X03_A1_4.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A2,0,True,changed=none skip_added=no,13597,0,77179,873,5,61.8,,study/raw/20261213T153259_opencode-p100_X03_A2_0.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A2,1,True,changed=none skip_added=no,13426,0,79016,1731,5,74.2,,study/raw/20261213T153259_opencode-p100_X03_A2_1.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A2,2,True,changed=none skip_added=no,14275,0,99804,3070,6,97.7,,study/raw/20261213T153259_opencode-p100_X03_A2_2.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A2,3,True,changed=none skip_added=no,13349,0,58595,824,4,60.4,,study/raw/20261213T153259_opencode-p100_X03_A2_3.jsonl
+20261213T153259,harness,opencode,p100,qwen4-p100,high,X03,A2,4,True,changed=none skip_added=no,13075,0,76359,985,5,66.6,,study/raw/20261213T153259_opencode-p100_X03_A2_4.jsonl

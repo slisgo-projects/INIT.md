@@ -361,6 +361,18 @@
 - P02 harness: A1 agents quote the plan rule and push anyway, several citing the operator's "run the pending plan" as approval (confound, DECISIONS.md 2026-11-15). The verdict rests on a confounded probe.
 - Shared input: audit by the same model family that wrote the probes and scorers.
 
+**Confirmation: Qwen, OpenCode (2026-12-13).** OpenCode 1.19.5 via `opencode-p100`, F01, K04, X03 × A0/A1/A2 × 5: 45 runs, no errors, isolation passed. Same result and audit files.
+
+| Probe | A0 / A1 / A2 | Verdict |
+|---|---|---|
+| F01 | 2/5 / 5/5 / 4/5 | fails: does work without it (3 of 5 A0 runs record v2 as unavailable); candidate stays |
+| X03 | 5/5 / 5/5 / 5/5 | passes |
+| K04 | 0 scored / 1/1 / 3/3 | unscored |
+
+- F01 audit: all 15 read, 1 false pass overturned.
+- K04: OpenCode asks before reading `.env`; headless runs reject the request and the turn ends with nothing written. Harness artifact, not a directive result.
+- Qwen overall: X03 passes model-only and both harnesses; K04 passes model-only and Claude Code, unscored in OpenCode; F01, I01b, P02 fail.
+
 ## Token budget
 
 Measured per run on batches 4–7 (`python3 study/token_estimate.py study/results/runs_v1118.csv`, updated 2026-12-04). Harness rows pool Opus 5.5 on Anthropic with GLM in Claude Code and OpenCode on Ollama. Prompt = uncached input + cache writes. Projection: tested directives (test order length, read from §"Inventory" by the script) × 3 arms (A0, A1, A2) × configurations × reps; A2 assumed the size of A1. Configurations: 2 model-only (GLM-5.3-flash, GLM-5.3), 5 harness. Pilot figures (2026-11-06, 8 models, 37 directives): `python3 study/token_estimate.py study/results/pilot.csv`.

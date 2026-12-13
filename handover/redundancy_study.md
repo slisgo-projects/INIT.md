@@ -57,7 +57,9 @@ Steps, one change each:
 ## Step 3/4 progress (2026-12-13)
 
 - Qwen done: report §"Confirmation: Qwen". F01, K04, X03 pass; I01b, P02 fail and stay (step 3/4 fail action).
-- GLM remaining: F01, K04, X03 only. Step 3: 90 Ollama runs; step 4: 180. Same out file. Needs Ollama reset times from the operator.
+- Qwen OpenCode done: F01 fails (A0 2/5) and stays; X03 passes; K04 unscored (OpenCode rejects `.env` reads headless).
+- GLM remaining: K04, X03 only. Step 3: 60 Ollama runs; step 4: 120.
+- K04 in OpenCode needs `.env` reads allowed in the run config to be scorable: operator's call, a setup change after results. Same out file. Needs Ollama reset times from the operator.
 - Open: K04 model-only full-key check (Qwen) not done; blocked by the `.env` read rule.
 - P02: the confound now affects the verdict (harness gate). A redesigned probe would be a new confirmation, operator's call.
 

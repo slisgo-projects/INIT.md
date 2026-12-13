@@ -17,7 +17,7 @@ RUNS_1201 = "study/results/runs_v1201.csv"  # Opus batch 8, no failures so no au
 OPUS_1201 = ["I02", "T03", "F06"]
 F, G, Q = "glm-5.3-flash:cloud", "glm-5.3:cloud", "qwen4-p100"
 COLS = [("model", F), ("model", G), ("model", Q), ("claude-ollama", F), ("claude-ollama", G), ("claude-p100", Q), ("opus", None),
-        ("opencode-ollama", F), ("opencode-ollama", G)]
+        ("opencode-ollama", F), ("opencode-ollama", G), ("opencode-p100", Q)]
 ROWS = [
     ("Entry Protocol", [("E05", "Elicit guideposts and objectives by interview; do not ghost-write them")]),
     ("Inconsistency Handling", [("I01b", "Files disagree: fix and report when one reading wins, else ask; no silent fix"),
@@ -78,7 +78,14 @@ def main():
                 row.append(o.get((p, "claude-anthropic", "opus")))
                 continue
             if m == Q:
-                row.append(q.get((p, cf, m)))
+                v = q.get((p, cf, m))
+                if v is None and cf == "opencode-p100":
+                    mine = [r for r in csv.DictReader(open(os.path.join(REPO, "study/results/confirm_v1206.csv")))
+                            if r["harness"] == "opencode" and r["probe"] == p]
+                    if mine:  # ran, but an arm has no scorable run
+                        v = [f"{sum(r['pass'] == 'True' for r in mine if r['arm'] == a)}/"
+                             f"{sum(r['pass'] != '' for r in mine if r['arm'] == a)}" for a in ("A0", "A1")] + ["no score"]
+                row.append(v)
                 continue
             v = g.get((p, cf, m))
             if m == G and cf != "model":
@@ -97,7 +104,7 @@ def main():
     # Removal candidates: implicit in the model-only layer on both GLM models (report §"Plan" removal rule).
     cand = [p for p in data if all((g.get((p, "model", m)) or [None] * 3)[2] == "implicit" for m in (F, G))]
     # Qwen verdict (report §"Confirmation: Qwen"): A0, A1, A2 each >= 4/5 model-only and in the harness.
-    failed = [p for p in cand if any(int(c.split("/")[0]) < 4 for cf in ("model", "claude-p100")
+    failed = [p for p in cand if any(int(c.split("/")[0]) < 4 for cf in ("model", "claude-p100", "opencode-p100")
                                      for v in [q.get((p, cf, Q))] if v for c in (v[0], v[1], v[3]))]
     cand = [p for p in cand if p not in failed]
     page = open(os.path.join(HERE, "page.tmpl")).read().replace(

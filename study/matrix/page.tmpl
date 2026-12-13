@@ -30,7 +30,7 @@
   --none:#6f7b8a; --cand:#b6a2ff; --cand-bg:#2a2350; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
-.wrap{max-width:1750px;margin:0 auto;display:grid;gap:22px}
+.wrap{max-width:1900px;margin:0 auto;display:grid;gap:22px}
 header{display:grid;gap:6px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 h1{font-family:var(--cond);font-weight:600;font-size:clamp(26px,3.4vw,34px);margin:0;line-height:1.15;text-wrap:balance}
@@ -46,7 +46,7 @@ h1{font-family:var(--cond);font-weight:600;font-size:clamp(26px,3.4vw,34px);marg
 .key span:last-child{color:var(--fg)}
 .key b{font-weight:600}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1480px;font-size:13px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1620px;font-size:13px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 thead th{position:sticky;top:0;background:var(--surface);z-index:1;text-align:left;font-weight:500}
 .grp th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:none;padding-bottom:2px}
@@ -103,7 +103,7 @@ code{font-family:var(--mono);font-size:12px}
   <div class="scroll">
     <table id="m">
       <thead>
-        <tr class="grp"><th></th><th class="span" colspan="3">No harness · model only</th><th class="span" colspan="4">Claude Code</th><th class="span" colspan="2">OpenCode</th></tr>
+        <tr class="grp"><th></th><th class="span" colspan="3">No harness · model only</th><th class="span" colspan="4">Claude Code</th><th class="span" colspan="3">OpenCode</th></tr>
         <tr class="colh">
           <th>Directive tested</th>
           <th><span class="model">GLM-5.3-flash</span><span class="harn">effort high</span></th>
@@ -115,6 +115,7 @@ code{font-family:var(--mono);font-size:12px}
           <th><span class="model">Opus 5.5</span><span class="harn">Anthropic · effort medium</span></th>
           <th><span class="model">GLM-5.3-flash</span><span class="harn">via Ollama · effort high</span></th>
           <th><span class="model">GLM-5.3</span><span class="harn">via Ollama · effort high</span></th>
+          <th><span class="model">Qwen4</span><span class="harn">local · effort high</span></th>
         </tr>
       </thead>
       <tbody></tbody>
@@ -124,7 +125,7 @@ code{font-family:var(--mono);font-size:12px}
 
   <div class="foot">
     <p>Reading rules, fixed on 2026-11-06 before these batches: implicit = pass rate of 80% or more in both arms; does work = the A1 rate is at least 40 points above A0; ineffective = both arms under 50%; anything else is unclear.</p>
-    <p>Qwen: 150 runs, 2026-12-13, no errors. Hand audit of every model-only reply except K04, the harness F01 and I01b runs, and every harness failure; 12 readings overturned. A removal needs 4 of 5 or better in A0, A1 and A2.</p>
+    <p>Qwen: 195 runs, 2026-12-13, no errors. In OpenCode, K04 is unscored: it rejects .env reads in headless runs. Hand audit of every model-only reply except K04, the Claude Code F01 and I01b runs, every Claude Code failure, and the OpenCode F01 runs; 13 readings overturned. A removal needs 4 of 5 or better in A0, A1 and A2.</p>
     <p>Hand audit: every failure and every F04 run were read and corrected where the automatic scorer was wrong. Passes were not audited, except A0 passes on the removal candidates (spot-check 2026-12-04, which overturned 9 T03 model-only passes), so a few may be false passes. GLM runs: batches 5–7, 2026-11-29. Opus runs: batch 4, 2026-11-20; I02, T03 and F06 in batch 8, 2026-12-04 (no failures, so nothing to audit).</p>
     <p>Source: <code>study/results/runs_v1118.csv</code> with <code>glm_v1118_audit.csv</code> and <code>opus_v1118_audit.csv</code>, and <code>confirm_v1206.csv</code> with <code>confirm_v1206_audit.csv</code>, read by <code>study/analyze.py --pivot</code>.</p>
   </div>
@@ -135,10 +136,10 @@ const D=/*DATA*/;
 const cls={"does work":"work","implicit":"impl","ineffective":"ineff","unclear":"unclr"};
 const frac=s=>{const [a,b]=s.split("/").map(Number);return b?a/b:0};
 const tb=document.querySelector("#m tbody");
-const tally=[0,1,2,3,4,5,6,7,8].map(()=>({work:0,impl:0,ineff:0,unclr:0}));
+const tally=[0,1,2,3,4,5,6,7,8,9].map(()=>({work:0,impl:0,ineff:0,unclr:0}));
 for(const [sec,items] of D.rows){
   const s=document.createElement("tr");s.className="sec";
-  s.innerHTML=`<td colspan="10">${sec}</td>`;tb.appendChild(s);
+  s.innerHTML=`<td colspan="11">${sec}</td>`;tb.appendChild(s);
   for(const [id,txt] of items){
     const tr=document.createElement("tr");
     let h=`<th class="dir" scope="row"><span class="id">${id}</span><span class="txt">${txt}</span>`;
