@@ -54,6 +54,13 @@ Steps, one change each:
 - Harness: `--setting-sources project` through the wrapper, so no p100 sandbox or deny rules (operator). Work directories under `~/Projects-p100/redundancy_wd`; 50–90 s per run.
 - Confirmation results: `study/results/confirm_v1206.csv` (INIT.md 2026-12-06). GLM runs for steps 3 and 4 go in the same file.
 
+## Step 3/4 progress (2026-12-13)
+
+- Qwen done: report §"Confirmation: Qwen". F01, K04, X03 pass; I01b, P02 fail and stay (step 3/4 fail action).
+- GLM remaining: F01, K04, X03 only. Step 3: 90 Ollama runs; step 4: 180. Same out file. Needs Ollama reset times from the operator.
+- Open: K04 model-only full-key check (Qwen) not done; blocked by the `.env` read rule.
+- P02: the confound now affects the verdict (harness gate). A redesigned probe would be a new confirmation, operator's call.
+
 ## Roadmap
 
 1. Opus: I02, T03, F06. Status: done — batch 8, `study/results/runs_v1201.csv`.
