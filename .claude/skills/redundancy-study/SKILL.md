@@ -44,8 +44,11 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 
 ## Local Qwen (`qwen4-p100`)
 
-`python3 study/run_pilot.py --layer model|harness --model qwen4-p100 --provider p100 --effort high --probes <ids> --arms A0,A1,A2 --root ~/Projects-p100/redundancy_wd --out <csv>`
+`python3 study/run_pilot.py --layer model|harness [--harness opencode] --model qwen4-p100 --provider p100 --effort high --probes <ids> --arms A0,A1,A2 --root ~/Projects-p100/redundancy_wd --out <csv>`
 
+- Launchers: `claude-p100`, `opencode-p100` (claude-config). A timeout must send SIGTERM, not SIGKILL.
 - One server, one worker. "in use by another claude-p100 session": ask the operator; do not kill it.
 - No usage limit. A rerun of the same command retries only rows recorded as ERROR or missing.
 - Valid run: all `isolation ... ok` lines, no ERROR rows.
+- OpenCode headless rejects `.env` reads (K04 comes out unscored).
+- A2 cuts are `CUTS` in `study/run_pilot.py`; a probe without a cut cannot run A2.

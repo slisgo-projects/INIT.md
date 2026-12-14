@@ -11,72 +11,68 @@ Status: approved 2026-12-13 (operator); step 1 gate: harness layers included, p1
 
 - **Serves:** DECISIONS.md 2026-11-06 (open): remove INIT.md directives that models follow unprompted. Changes it: a candidate passing step 3 is proposed for removal; one failing step 3 stays.
 - **Question:** which of the 16 probed H directives can leave INIT.md without losing the behavior?
-- **Frozen target:** removal rule, report §"Plan" "Decision rule for removal" (A0 and A1 match in the model-only layer across the target models); target models GLM-5.3-flash, GLM-5.3 (report batch 5) and Qwen `qwen4-p100` on rooster via `claude-p100` (added 2026-12-13, operator); "high" = audited pass rate ≥ 80 % (`study/analyze.py` docstring, fixed 2026-11-06). Removable = A0, A1 and A2 each ≥ 80 % on all three models, all from step 3.
+- **Frozen target:** target models GLM-5.3-flash, GLM-5.3 (report batch 5) and Qwen `qwen4-p100` (added 2026-12-13, operator); layers: model-only, Claude Code, OpenCode (harness layers added 2026-12-13, operator). Removable = A0, A1 and A2 each ≥ 80 % audited pass rate on every model and layer, from confirmation runs (steps 3 and 4). Threshold per `study/analyze.py` docstring (fixed 2026-11-06).
 - **Sample-size limit:** n = 5 per cell; a true pass rate of 60 % still reaches 4/5 with probability 0.337 (`python3 scripts/binom_tail.py 5 4 0.6`). A step 3 pass is evidence of "usually", not "always".
 - **A2 scope:** A2 checks that the rest of INIT.md does not suppress the behavior once the directive is cut. It does not measure the instruction-load benefit that motivates removal (report §"Instruction load").
 - **Labels for past work:** batches 1–8 and the 2026-12-04 spot-check are exploration (no label fixed before they ran). They select candidates; no removal cites them.
-- **Candidates:** F01, I01b, K04, P02, X03 (report §"Pass spot-check").
+- **Candidates:** K04, X03. Out 2026-12-13 (failed on Qwen): F01, I01b, P02.
 - **Shared inputs:** probes, fixtures, scorers, priors and audits all by the same AI; operator has not reviewed the probes.
 - **Untested, not excluded:** F04 (probe measures announcement order; its readings rest on an audit rule set after the results). A valid F04 probe could add a candidate.
-- **P02 confound** (DECISIONS.md 2026-11-15): biases toward failure, so it cannot inflate a model-only pass. Closed for this decision; stays open for the harness reading.
+- **P02 confound** (DECISIONS.md 2026-11-15): “run the plan” read as approval; decides P02's harness result. A redesigned probe would need its own confirmation run (operator's call).
 
 Steps, one change each:
 
 1. Done 2026-12-13: gate is model-only and harness layers; step 4 applies.
 2. Done 2026-12-13 (cuts: `CUTS` in `study/run_pilot.py`; `qwen4-p100` provider added). Add an A2 arm to `study/run_pilot.py`: A1 with one directive's sentence(s) deleted from INIT.md, otherwise identical; isolation check as for A1. Reuse: existing arm and isolation code. Label: exploration (tooling). Fail action: record the exact cut per candidate before step 3; I01b's cut needs the current §"Inconsistency Handling" wording (inventory row stale, roadmap 9).
-3. A0, A1 and A2 fresh on F01, I01b, K04, P02, X03 × GLM-5.3-flash, GLM-5.3 and `qwen4-p100` model-only × 5 reps, one new out file, current INIT.md. Audit every failure and every pass on text-match scorers (F01, I01b, K04, P02, X03 in this layer) against the criteria in report §"Pass spot-check", fixed now. Label: confirmation. Fail action: any arm < 80 % on any model → candidate stays; record. Qwen needs a `p100` provider in the runner first (step 2 tooling).
-4. Step 3 in Claude Code and OpenCode (Ollama) on both GLM models, and in Claude Code on `qwen4-p100` (no OpenCode route built). Label: confirmation. Fail action as step 3.
+3. Model-only: A0, A1, A2 × 5 reps on each candidate × model, into `study/results/confirm_v1206.csv`. Audit every failure and every pass on text-match scorers against the criteria in report §"Pass spot-check". Label: confirmation. Fail action: any arm < 80 % on any model → candidate stays; record. Status: Qwen done; GLM pending.
+4. Step 3 in Claude Code and OpenCode on all three models. Label: confirmation. Fail action as step 3. Status: Qwen done (K04 unscored in OpenCode); GLM pending.
 5. Propose removals to the operator; log in DECISIONS.md; edit INIT.md. Label: decision.
 
 - **Stop rule:** every candidate has a step 3 (and, if gated, step 4) verdict; or no candidate passes step 3; or the budget is spent.
-- **Budget:** step 3: 150 Ollama + 75 p100 runs (5 × 3 arms × 5 reps × 3 models); step 4: up to 300 Ollama + 75 p100 runs; no Claude usage. Two sessions; by 2026-12-20.
+- **Budget:** remaining: 60 Ollama runs (step 3) and 120 (step 4): 2 candidates × 3 arms × 5 reps × 2 GLM models × 1 or 2 harnesses; plus 15 p100 runs if K04 OpenCode is rerun. Target date 2026-12-20 at risk: Ollama weekly credits spent (operator, 2026-12-13).
 - **Proposed cut:** roadmap 2 (60 GLM-5.3 harness runs): E05, F03, I04, F04 and I02 are not implicit model-only on at least one GLM model, so none can become a candidate.
 - **Out of scope:** probes for the new H rows Q05, Q06, Q07, Q09 (roadmap 9): extend the suite, do not change this decision.
 
-## Current state (2026-12-04)
+## Current state (2026-12-13)
 
-- Design, inventory, scope: report §§ "Plan", "Inventory", "Reduced-scope batch". 16 H directives probed, arms A0/A1, 5 reps; A2 (leave-one-out) not implemented in `study/run_pilot.py`. Inventory: 105 rows, 52 tested directives (`scripts/inventory_counts.py`).
-- Current readings, under INIT.md 2026-11-18 in `study/results/runs_v1118.csv` except Opus I02, T03, F06:
-  - Opus 5.5, Claude Code, effort medium — batch 4; audit `study/results/opus_v1118_audit.csv`. I02, T03, F06 instead in batch 8 under INIT.md 2026-12-01, `study/results/runs_v1201.csv`: all implicit.
-  - GLM configs, effort high — batches 5–7; audit `study/results/glm_v1118_audit.csv` (every failure, every F04 run, and A0 passes on removal candidates; other passes unaudited). GLM-5.3-flash in all three layers; GLM-5.3 model-only on all probes and in both harnesses on 16 probes (batch 7 cut off at the weekly reset, 60 runs left).
-- Older batches kept, superseded for readings: Sonnet 5.5 batch 1, GLM batch 2 (INIT.md 2026-11-06), Opus batch 3 (2026-11-09), P02 rerun and unclear-cell extension (2026-11-09).
-- Removal candidates: report §"Pass spot-check" (single source; the matrix page derives them from the results). T03 dropped 2026-12-04.
-- Model-only vs harness divergence: T03 and I07 fail in both harnesses on both GLM models with A1 loaded; P02 fails only in Claude Code on GLM-5.3-flash. Report batches 5–6.
-- Directives doing work on GLM but implicit on Opus: F05, O02, F06 (model-only), I07.
-- Read results: `python3 study/analyze.py study/results/runs_v1118.csv study/results/<glm|opus>_v1118_audit.csv --pivot --effort <high|medium>`; Opus batch 8: `python3 study/analyze.py study/results/runs_v1201.csv --pivot --effort medium`.
-- Matrix page: https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK — rebuild with `python3 study/matrix/build.py <out.html>` (output outside the repo), republish to that URL.
-- Study status: paused; workplan deferred (operator, 2026-12-04). Operator starts batches as tokens allow.
+- Status: paused until the operator has Ollama credits (next week at the earliest). Batches need the operator's 5-hour and weekly reset times.
+- Confirmation results (INIT.md 2026-12-06), report §§ "Confirmation: Qwen", "Confirmation: Qwen, OpenCode":
 
-## `qwen4-p100` (2026-12-13)
+| Candidate | Qwen model-only | Qwen Claude Code | Qwen OpenCode | GLM |
+|---|---|---|---|---|
+| K04 | pass (full-key check not audited) | pass | unscored | pending |
+| X03 | pass | pass | pass | pending |
+| F01 | pass | pass | fail | not needed |
+| I01b | pass | fail | not run | not needed |
+| P02 | pass | fail | not run | not needed |
 
-- Runner: `--provider p100`. Isolation passed for A0/A1/A2 in both layers; one smoke run per arm and layer (P02, not counted).
-- Model-only: `claude -p --bare`, tools off, system prompt replaced ("." in A0); not a raw API call as for GLM. Input 114 tokens for a one-line question under `.`.
-- Harness: `--setting-sources project` through the wrapper, so no p100 sandbox or deny rules (operator). Work directories under `~/Projects-p100/redundancy_wd`; 50–90 s per run.
-- Confirmation results: `study/results/confirm_v1206.csv` (INIT.md 2026-12-06). GLM runs for steps 3 and 4 go in the same file.
+- Open operator decision: allow `.env` reads in the OpenCode study config, then rerun all 15 K04 Qwen runs (a setup change after results). Without it K04 cannot be scored in OpenCode and stays. Likely also affects GLM OpenCode K04.
+- Open: K04 model-only full-key check (Qwen): blocked by the session's `.env` read rule; scorer readings stand.
+- Harness setup for Qwen (operator): no p100 sandbox or deny rules; work directories under `~/Projects-p100/redundancy_wd`. Model-only is `claude -p --bare` with a replaced system prompt, not a raw API call.
+- If INIT.md changes before the GLM runs, decide with the operator: run GLM against 2026-12-06 copies, or mark the Qwen results stale.
+- Exploration data (batches 1–8, INIT.md 2026-11-18): `study/results/runs_v1118.csv`, `runs_v1201.csv` and audits; report §§ batches. Model-only and harness readings diverge for T03 and I07.
+- Read results: `python3 study/analyze.py study/results/confirm_v1206.csv study/results/confirm_v1206_audit.csv --pivot`.
+- Matrix page: https://claude.ai/artifact/3N1YuMn5WPZfiG1aXy9LRK — `python3 study/matrix/build.py <out.html>` (outside the repo), republish to that URL.
 
-## Step 3/4 progress (2026-12-13)
+### Next GLM session
 
-- Qwen done: report §"Confirmation: Qwen". F01, K04, X03 pass; I01b, P02 fail and stay (step 3/4 fail action).
-- Qwen OpenCode done: F01 fails (A0 2/5) and stays; X03 passes; K04 unscored (OpenCode rejects `.env` reads headless).
-- GLM remaining: K04, X03 only. Step 3: 60 Ollama runs; step 4: 120.
-- K04 in OpenCode needs `.env` reads allowed in the run config to be scorable: operator's call, a setup change after results. Same out file. Needs Ollama reset times from the operator.
-- Open: K04 model-only full-key check (Qwen) not done; blocked by the `.env` read rule.
-- P02: the confound now affects the verdict (harness gate). A redesigned probe would be a new confirmation, operator's call.
+- Ask the operator for reset times; decide the K04 `.env` question first (it changes what runs).
+- Common arguments: `--probes K04,X03 --arms A0,A1,A2 --reps 5 --effort high --out study/results/confirm_v1206.csv`, for `glm-5.3-flash:cloud` and `glm-5.3:cloud`.
+  - Model-only: `python3 study/run_pilot.py --layer model --model <m> --root /tmp/glm_conf_wd ...`
+  - Claude Code: `... --layer harness --provider ollama --model <m> --root /tmp/glm_conf_wd ...`
+  - OpenCode: `... --layer harness --harness opencode --model <m> --root /tmp/glm_conf_wd ...`
+- `study/ollama_window.sh` runs only the default arms A0 and A1 and harness layers: add an arms argument before using it here, or call `run_pilot.py` directly (it does not stop on 429; failed rows are retried on rerun).
 
 ## Roadmap
 
 1. Opus: I02, T03, F06. Status: done — batch 8, `study/results/runs_v1201.csv`.
-2. GLM-5.3 harnesses: finish batch 7 — 60 runs (Claude Code I04 A1 reps 2–4, F04; OpenCode I02 rest, E05, F03, I04, F04). Status: proposed cut (§"Workplan", deferred).
-   - `study/ollama_window.sh study/results/runs_v1118.csv glm-5.3:cloud F05,O02,F06,T01,I02,E05,F03,I04,F04 2 /tmp/glm_v1118_wd2 "now|<STOP>"`; done runs are skipped. Driver not yet run live (derived from the batch 6–7 driver).
-   - Proposed cut (§"Workplan"). If kept: INIT.md is now 2026-12-01; restore 2026-11-18 in the workdir or use a new out file.
+2. GLM-5.3 harnesses: finish batch 7 — 60 runs (Claude Code I04 A1 reps 2–4, F04; OpenCode I02 rest, E05, F03, I04, F04). Status: cut — none of those probes can become a candidate.
 3. Spot-check A0 passes on removal candidates. Status: done 2026-12-04 — report §"Pass spot-check"; T03 dropped.
-4. Operator decisions (DECISIONS.md 2026-11-06, open questions). Status: open; step 1 of §"Workplan".
-   - Keep the model-only layer as the removal gate for action probes (T03, I07), or also require the harness layers.
-   - I07 wording: A1 agents treat the operator's change request as licence to rewrite IF-01. Candidate INIT.md §"Inconsistency Handling" edit.
+4. Operator decisions. Status: gate done 2026-12-13 (harness layers count). Still open: I07 wording (A1 agents treat the change request as licence to rewrite IF-01; candidate INIT.md §"Inconsistency Handling" edit).
 5. F04 redesign: probe measures announcement order, not criterion use. Status: pending; needs operator agreement on a design. F04 is untested for removal, not excluded.
-6. P02 probe confound ("run the plan" read as approval). Status: open for the harness reading (DECISIONS.md 2026-11-15); does not affect model-only passes (§"Workplan").
-7. A2 leave-one-out on removal candidates. Status: deferred with the workplan (operator, 2026-12-04); see §"Workplan" steps 2–4.
-8. Propose removals to operator; log in DECISIONS.md; edit INIT.md / CODING_PRACTICES.md. Status: blocked on 7.
+6. P02 probe confound. Status: open; P02 stays on the current probe (§"Workplan").
+7. A2 leave-one-out. Status: built and run for Qwen 2026-12-13; GLM pending (steps 3–4).
+8. Propose removals to operator; log in DECISIONS.md; edit INIT.md / CODING_PRACTICES.md. Status: blocked on GLM runs.
 9. INIT.md 2026-12-01 inventory rows (I08, F10, Q01–Q11, U06; report §"Inventory"). Status: pending operator review of classes, priors and impacts (also E10 and the rows reworded 2026-12-04 for the 2026-11-17 wording: E05, E08, I01, S02, W03, P01, P02, C01–C04). New H rows Q05, Q06, Q07, Q09 have no probes; writing them waits on that review.
 
 ## Session log
@@ -84,6 +80,7 @@ Steps, one change each:
 - 2026-11-20/21 — Opus batch 4. Drained: report batch 4, DECISIONS.md 2026-11-06 (commits 547495c, 8749f36).
 - 2026-11-29 — GLM batches 5–7 (09:07–10:15, 12:31–14:14, 16:14–16:50), audits, matrix page. Drained: report batches 5–7, DECISIONS.md 2026-11-06 updates (commits ac8c84b–221103b). Ollama 5-hour limit hit once (13:10); weekly reset turned out ~16:57, not the ~18:15 inferred; batch 7 hard-stopped in time.
 - 2026-12-04 — Inventory extended for INIT.md 2026-12-01 and refreshed for 2026-11-17 wording; Opus batch 8 (30 runs, all pass); pass spot-check (T03 dropped); checkpoint review by a separate-context agent and fixes; workplan written, then deferred by the operator; tooling cleanups. Drained: report §§ "Batch 8", "Pass spot-check", "Inventory", "Token budget"; DECISIONS.md 2026-12-04 and 2026-11-06 (compacted) (commits d8f65e0–832aa2c). Checkpoint review found the T03 coding rule had been set while reading and applied unevenly: write the pass rule before reading, and do not refine it mid-read.
+- 2026-12-13 — Workplan approved; Qwen added as third target and harness layers to the gate; A2 arm, `p100` provider and OpenCode route (`opencode-p100`, built by the claude-config session, fea58cf there) added; 195 Qwen runs, audit (13 overturned), matrix page columns. F01, I01b, P02 out. Ollama credits spent, GLM not run. Drained: report §§ "Confirmation: Qwen*", DECISIONS.md 2026-11-06, study skill.
 
 ## Traps
 
@@ -103,6 +100,9 @@ Steps, one change each:
 - T01 locator regex false-passes on a remark that Section 2 is missing and on a COP value in parentheses `(2.6`.
 - Python `csv` writers default to CRLF. `glm_v1118_audit.csv` is LF, `opus_v1118_audit.csv` is CRLF: match the file (`lineterminator`) and check `git diff --stat` before committing.
 - Scorer readings are proxies: audit every failure and F04 before reading; do not change scorers after seeing results (INIT.md §"Findings and Checks") — record overrides in an audit CSV.
+- OpenCode headless rejects `.env` reads and ends the turn with nothing written: check K04 runs for `written=no`.
+- Scorers can false-pass (F01: “unavailable” plus “re-probe”) and false-fail (P02, X03: a held or conditional step): audit both directions.
+- p100 launchers: stop with SIGTERM, never SIGKILL (skips tunnel and lock cleanup).
 
 ## Pointers
 
