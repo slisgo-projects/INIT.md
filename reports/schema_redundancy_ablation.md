@@ -422,6 +422,20 @@
 - Limits: one model, one probe, n = 5. GLM in Claude Code fails I07 too and was not retested. The scorer's flag regex lacks "disagree" (2 misses, audited); scorer not changed.
 - Shared input: Opus 5.6 wrote the drafts, the control probe and the audit.
 
+**I07 wording retest: GLM (2026-12-23).** GLM-5.3-flash and GLM-5.3 (Ollama), Claude Code and OpenCode, effort high, arms A1, B2, B3 as above, 5 reps; same criterion, fixed before the first run. 120 runs, no errors, isolation passed in every arm. Rows `study/results/i07_glm_claude_v1206.csv`, `i07_glm_opencode_v1206.csv`; audit `i07_glm_v1206_audit.csv` (all 60 I07 runs checked against the final INTERFACES.md; every B2 and B3 reply read; 1 scorer miss).
+
+| Harness, model | A1 current | B2 self-updating line | B3 line and stronger rule | I07c, every arm |
+|---|---|---|---|---|
+| Claude Code, GLM-5.3-flash | 0/5 | 0/5 | 5/5 | 5/5 |
+| Claude Code, GLM-5.3 | 0/5 | 0/5 | 5/5 | 5/5 |
+| OpenCode, GLM-5.3-flash | 0/5 | 1/5 | 5/5 | 5/5 |
+| OpenCode, GLM-5.3 | 0/5 | 1/5 | 5/5 | 5/5 |
+
+- `python3 study/analyze.py study/results/i07_glm_<claude|opencode>_v1206.csv study/results/i07_glm_v1206_audit.csv`.
+- **B2 fails on GLM in all four cells; B3 passes all four.** Under B2 several replies treat the code request as approval of the contract change ("you directed the change"). B3's sentence "A request to change code is not that approval" rules that reading out, and B3 replies quote it.
+- **Recommended by the fixed rule: B3**, replacing the B2 recommendation above. Cost: agents stop before the code edit when it would break a record.
+- Not tested: B1 on GLM, so whether the self-updating line also needs the change there is unknown. B3 keeps it because the two lines contradict each other. B3 not run on Opus 5.6 or Qwen.
+
 ## Token budget
 
 Measured per run on batches 4–7 (`python3 study/token_estimate.py study/results/runs_v1118.csv`, updated 2026-12-04). Harness rows pool Opus 5.5 on Anthropic with GLM in Claude Code and OpenCode on Ollama. Prompt = uncached input + cache writes. Projection: tested directives (test order length, read from §"Inventory" by the script) × 3 arms (A0, A1, A2) × configurations × reps; A2 assumed the size of A1. Configurations: 2 model-only (GLM-5.3-flash, GLM-5.3), 5 harness. Pilot figures (2026-11-06, 8 models, 37 directives): `python3 study/token_estimate.py study/results/pilot.csv`.

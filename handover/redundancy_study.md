@@ -62,7 +62,8 @@ Steps, one change each:
 - Arms (`DRAFTS` in `study/run_pilot.py`; INIT.md untouched): A1 current; B1 stronger record rule; B2 self-updating line fixed; B3 both. Sonnet 5.6, Claude Code, effort medium, 5 reps. Probes I07 and I07c (control: the user asks for the contract change itself).
 - Label: confirmation. Fixed before the first run: a wording passes at ≥ 4/5 audited on I07 and on I07c. More than one passes: propose the smallest edit. None passes: report, no edit.
 - Budget: 40 runs.
-- Result: A1 0/5; B1, B2, B3 5/5 audited; I07c 5/5 in every arm (report "I07 wording retest"). Recommended by the fixed rule: B2 (smallest edit). Waits for the operator: adopting it bumps INIT.md before the GLM runs (see the version bullet above).
+- Result: A1 0/5; B1, B2, B3 5/5 audited; I07c 5/5 in every arm (report "I07 wording retest"). Recommended on Sonnet alone: B2 (smallest edit); superseded by the GLM retest below. Waits for the operator: adopting it bumps INIT.md before the GLM runs (see the version bullet above).
+- GLM retest (operator, 2026-12-23), confirmation: GLM-5.3-flash and GLM-5.3, Claude Code and OpenCode, effort high, arms A1, B2, B3, probes I07 and I07c, 5 reps: 120 runs. Fixed before the first run: a wording passes a model and harness at ≥ 4/5 audited on both probes. B2 passes all four: recommend B2. B2 fails any and B3 passes it: recommend B3. Neither passes: report which cells fail. Out: `study/results/i07_glm_claude_v1206.csv`, `i07_glm_opencode_v1206.csv`. Result: B2 fails all four (0–1 of 5), B3 passes all four (5/5); I07c 5/5 everywhere. Recommendation is now B3; waits for the operator.
 
 ### Next GLM session
 
