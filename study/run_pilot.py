@@ -376,7 +376,8 @@ def main():
     os.makedirs(RAW, exist_ok=True)
     os.makedirs(a.root, exist_ok=True)
     assert not os.path.abspath(a.root).startswith(REPO), "root must be outside the repo (CLAUDE.md discovery)"
-    tag = time.strftime("%Y%m%dT%H%M%S")
+    # PID: two runners started in the same second overwrote each other's raw files (2026-12-23)
+    tag = f"{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}"
     before = repo_state()
     arms = [x for x in a.arms.split(",") if isolation(a.layer, a.model, x, a.root, tag, a.harness, a.provider, probes[0])]
     check_contained(before)

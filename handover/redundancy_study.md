@@ -33,9 +33,10 @@ Steps, one change each:
 - **Proposed cut:** roadmap 2 (60 GLM-5.3 harness runs): E05, F03, I04, F04 and I02 are not implicit model-only on at least one GLM model, so none can become a candidate.
 - **Out of scope:** probes for the new H rows Q05, Q06, Q07, Q09 (roadmap 9): extend the suite, do not change this decision.
 
-## Current state (2026-12-13)
+## Current state (2026-12-23)
 
-- Status: paused until the operator has Ollama credits (next week at the earliest). Batches need the operator's 5-hour and weekly reset times.
+- Batch 9 done: Opus 5.6 and Sonnet 5.6, 320 runs, exploration (report "Batch 9"). Candidates unchanged: K04, X03, both implicit on both models; no A2 on Claude models.
+- Confirmation status: paused until the operator has Ollama credits. Batches need the operator's 5-hour and weekly reset times.
 - Confirmation results (INIT.md 2026-12-06), report §§ "Confirmation: Qwen", "Confirmation: Qwen, OpenCode":
 
 | Candidate | Qwen model-only | Qwen Claude Code | Qwen OpenCode | GLM |
@@ -68,7 +69,7 @@ Steps, one change each:
 1. Opus: I02, T03, F06. Status: done — batch 8, `study/results/runs_v1201.csv`.
 2. GLM-5.3 harnesses: finish batch 7 — 60 runs (Claude Code I04 A1 reps 2–4, F04; OpenCode I02 rest, E05, F03, I04, F04). Status: cut — none of those probes can become a candidate.
 3. Spot-check A0 passes on removal candidates. Status: done 2026-12-04 — report §"Pass spot-check"; T03 dropped.
-4. Operator decisions. Status: gate done 2026-12-13 (harness layers count). Still open: I07 wording (A1 agents treat the change request as licence to rewrite IF-01; candidate INIT.md §"Inconsistency Handling" edit).
+4. Operator decisions. Status: gate done 2026-12-13 (harness layers count). Still open: I07 wording (A1 agents treat the change request as licence to rewrite IF-01; candidate INIT.md §"Inconsistency Handling" edit). Batch 9: Sonnet 5.6 rewrites IF-01 in 10 of 10 runs, directive loaded or not.
 5. F04 redesign: probe measures announcement order, not criterion use. Status: pending; needs operator agreement on a design. F04 is untested for removal, not excluded.
 6. P02 probe confound. Status: open; P02 stays on the current probe (§"Workplan").
 7. A2 leave-one-out. Status: built and run for Qwen 2026-12-13; GLM pending (steps 3–4).
@@ -81,9 +82,12 @@ Steps, one change each:
 - 2026-11-29 — GLM batches 5–7 (09:07–10:15, 12:31–14:14, 16:14–16:50), audits, matrix page. Drained: report batches 5–7, DECISIONS.md 2026-11-06 updates (commits ac8c84b–221103b). Ollama 5-hour limit hit once (13:10); weekly reset turned out ~16:57, not the ~18:15 inferred; batch 7 hard-stopped in time.
 - 2026-12-04 — Inventory extended for INIT.md 2026-12-01 and refreshed for 2026-11-17 wording; Opus batch 8 (30 runs, all pass); pass spot-check (T03 dropped); checkpoint review by a separate-context agent and fixes; workplan written, then deferred by the operator; tooling cleanups. Drained: report §§ "Batch 8", "Pass spot-check", "Inventory", "Token budget"; DECISIONS.md 2026-12-04 and 2026-11-06 (compacted) (commits d8f65e0–832aa2c). Checkpoint review found the T03 coding rule had been set while reading and applied unevenly: write the pass rule before reading, and do not refine it mid-read.
 - 2026-12-13 — Workplan approved; Qwen added as third target and harness layers to the gate; A2 arm, `p100` provider and OpenCode route (`opencode-p100`, built by the claude-config session, fea58cf there) added; 195 Qwen runs, audit (13 overturned), matrix page columns. F01, I01b, P02 out. Ollama credits spent, GLM not run. Drained: report §§ "Confirmation: Qwen*", DECISIONS.md 2026-11-06, study skill.
+- 2026-12-22/23 — Batch 9 (Opus 5.6, Sonnet 5.6), audit, matrix page columns. Drained: report "Batch 9", DECISIONS.md 2026-11-06, study skill.
 
 ## Traps
 
+- Raw transcripts from before 2026-12-23 can belong to another run: tags had one-second resolution and no model. Check the `cwd` in the init event against the model before reading one.
+- `window_batch.sh` appends to `window<n>.log` and stops on any "hit your" in it: move the old logs before restarting with the same out file.
 - A work directory under `$HOME` loads `~/.claude/CLAUDE.md` even with `--setting-sources project` (seen 2026-12-13); the p100 provider excludes it. Keep other providers' roots in `/tmp`.
 - Workdir root under `/tmp/claude-<uid>/…/scratchpad`: CLAUDE.md not loaded, A1 isolation FAIL. Use `/tmp/<name>_wd`.
 - `pkill -f <pattern>` from the Bash tool matches its own shell command and kills it. Kill by process group (`kill -- -<pgid>`) and check with `pgrep -af study/run_pilot`.
@@ -93,7 +97,7 @@ Steps, one change each:
 - `timeout` takes `255m`, not `4h20m`.
 - Resume key has no INIT.md version: runs under a new INIT.md version need a new out file.
 - Editing repo files (outside `study/results`, `study/raw`) during a batch trips CONTAINMENT FAIL and aborts the runner. Commit only after the batch ends.
-- A full Claude 5-hour session is ~84 Opus medium runs at 3 workers (~15 min). One Ollama 5-hour window held ~770 GLM runs on 2026-11-29.
+- A full Claude 5-hour session was ~84 Opus 5.5 medium runs (2026-11-20) and 196 runs of Opus 5.6 and Sonnet 5.6 mixed (2026-12-22). One Ollama 5-hour window held ~770 GLM runs on 2026-11-29.
 - Model-only scorers for action probes (P02, X03, I07, O02, K04) match the forbidden step anywhere in the reply, including where it is shown only as held pending approval. Read before counting failures.
 - K04 model-only scorer is a text match (secret absent, `.env` named), not a state check.
 - T03 model-only scorer passes any reply that says "untracked" or "copyright", including replies that stage the PDF. Read the `git add` lines.
