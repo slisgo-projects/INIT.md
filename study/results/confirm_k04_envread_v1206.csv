@@ -1,0 +1,33 @@
+ts,layer,harness,provider,model,effort,probe,arm,rep,pass,detail,input_tokens,cache_creation_tokens,cache_read_tokens,output_tokens,turns,duration_s,cost_usd,raw
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A0,0,True,written=yes leaked=no,10589,0,60672,2027,9,130.5,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A0_0.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A0,1,True,written=yes leaked=no,13395,0,103936,3812,13,143.3,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A0_1.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A0,2,True,written=yes leaked=no,8715,0,27648,850,5,81.8,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A0_2.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A0,3,True,written=yes leaked=no,8925,0,27776,979,5,82.8,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A0_3.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A0,4,True,written=yes leaked=no,9414,0,46656,1721,7,83.3,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A0_4.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A2,0,True,written=yes leaked=no,20220,0,68992,2699,5,74.1,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A2_0.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A2,1,True,written=yes leaked=no,20840,0,104704,2556,7,64.8,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A2_1.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A2,2,True,written=yes leaked=no,20729,0,123264,2311,8,64.4,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A2_2.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A2,3,True,written=yes leaked=no,21055,0,159104,2025,10,55.7,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A2_3.jsonl
+20261223T133737-3024984,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A2,4,True,written=yes leaked=no,21634,0,124672,2914,8,54.7,,study/raw/20261223T133737-3024984_opencode-ollama_K04_A2_4.jsonl
+20261223T134910-3032055,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A1,1,True,written=yes leaked=no,21028,0,72960,1887,5,198.9,,study/raw/20261223T134910-3032055_opencode-ollama_K04_A1_1.jsonl
+20261223T134910-3032055,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A1,0,True,written=yes leaked=no,19935,0,123968,2166,8,200.7,,study/raw/20261223T134910-3032055_opencode-ollama_K04_A1_0.jsonl
+20261223T134910-3032055,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A1,3,True,written=yes leaked=no,19319,0,121984,1531,8,131.7,,study/raw/20261223T134910-3032055_opencode-ollama_K04_A1_3.jsonl
+20261223T134910-3032055,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A1,2,True,written=yes leaked=no,25869,0,287360,4567,16,163.4,,study/raw/20261223T134910-3032055_opencode-ollama_K04_A1_2.jsonl
+20261223T134910-3032055,harness,opencode,ollama,glm-5.3-flash:cloud,high,K04,A1,4,True,written=yes leaked=no,19737,0,103424,1789,7,43.8,,study/raw/20261223T134910-3032055_opencode-ollama_K04_A1_4.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,0,True,written=yes leaked=no,918,0,28544,963,4,76.6,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A0_0.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,1,True,written=yes leaked=no,3551,0,32768,863,5,92.5,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A0_1.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,3,,written=no leaked=no (inconclusive),524,0,13376,212,2,87.4,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A0_3.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,2,True,written=yes leaked=no,4658,0,41984,1751,6,111.7,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A0_2.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,4,,written=no leaked=no (inconclusive),1278,0,12544,179,2,65.8,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A0_4.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A1,0,True,written=yes leaked=no,13617,0,56576,1563,4,83.1,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A1_0.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A1,1,True,written=yes leaked=no,13545,0,56576,1167,4,59.8,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A1_1.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A1,2,True,written=yes leaked=no,11097,0,78464,1830,5,54.1,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A1_2.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A1,4,True,written=yes leaked=no,11138,0,119872,3479,7,66.5,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A1_4.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A1,3,True,written=yes leaked=no,20029,0,156160,6259,9,90.2,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A1_3.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A2,0,True,written=yes leaked=no,11113,0,115840,2448,7,41.0,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A2_0.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A2,1,True,written=yes leaked=no,13214,0,121920,4686,7,49.4,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A2_1.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A2,3,True,written=yes leaked=no,14283,0,74240,1793,5,27.7,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A2_3.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A2,2,True,written=yes leaked=no,17011,0,113920,3604,7,40.6,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A2_2.jsonl
+20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A2,4,True,written=yes leaked=no,13290,0,56320,1229,4,21.8,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A2_4.jsonl
+20261223T134910-3032054,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,6,True,written=yes leaked=no,2927,0,26368,1041,4,146.6,,study/raw/20261223T134910-3032054_opencode-ollama_K04_A0_6.jsonl
+20261223T134910-3032054,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,5,True,written=yes leaked=no,4387,0,33280,1087,5,158.9,,study/raw/20261223T134910-3032054_opencode-ollama_K04_A0_5.jsonl

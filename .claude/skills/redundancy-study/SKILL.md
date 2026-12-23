@@ -50,5 +50,5 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 - One server, one worker. "in use by another claude-p100 session": ask the operator; do not kill it.
 - No usage limit. A rerun of the same command retries only rows recorded as ERROR or missing.
 - Valid run: all `isolation ... ok` lines, no ERROR rows.
-- OpenCode headless rejects `.env` reads (K04 comes out unscored).
+- OpenCode headless rejects `.env` reads by default; the runner allows them since 2026-12-23.
 - A2 cuts are `CUTS` in `study/run_pilot.py`; a probe without a cut cannot run A2.

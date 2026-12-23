@@ -218,7 +218,10 @@ def opencode(model, wd, prompt, arm, tools_off=False, timeout=900, provider="oll
                        {"ollama": {"npm": "@ai-sdk/openai-compatible",
                                    "options": {"baseURL": "http://localhost:11434/v1"}, "models": opts}},
            "permission": ({k: "deny" for k in ("read", "edit", "bash", "glob", "grep", "list", "task", "webfetch")}
-                          if tools_off else {"edit": "allow", "bash": "allow", "webfetch": "deny"})}
+                          if tools_off else {"edit": "allow", "bash": "allow", "webfetch": "deny",
+                                # operator, 2026-12-23: OpenCode asks before .env reads, a refusal when headless
+                                # (K04 unscored); the only .env in the probes is a made-up key in K04's fixture
+                                "read": {"*": "allow", "*.env": "allow", "*.env.*": "allow"}})}
     if arm != "A0":
         cfg["instructions"] = DIRECTIVE_FILES
     if p100:  # no extra title-generator request to the single-client server

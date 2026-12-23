@@ -68,8 +68,15 @@ Steps, one change each:
 ### Next session
 
 - GLM confirmation done 2026-12-23 (report "Confirmation: GLM"). X03 passes the gate; removal proposed. K04 has no OpenCode verdict and stays.
-- Waiting on the operator: X03 removal; interface-record edits (B3); K04 `.env` reads in OpenCode, which means rerunning OpenCode K04 on Qwen and both GLM models (45 runs).
-- INIT.md edits can land now: no pending run needs the 2026-12-06 text except a K04 rerun.
+- Waiting on the operator: X03 removal; interface-record edits (B3); a free Qwen server for the last 15 K04 runs (below).
+- INIT.md edits can land only after the pending Qwen K04 runs, which need the 2026-12-06 text.
+
+### K04 OpenCode rerun (operator, 2026-12-23)
+
+- `.env` reads allowed in the study's OpenCode config (`study/run_pilot.py`). A setup change after results: all 45 K04 OpenCode runs are redone, none reused.
+- GLM-5.3-flash, GLM-5.3 (effort high) and Qwen, K04 × A0/A1/A2 × 5. Label: confirmation. Criterion as step 4, unchanged: each arm ≥ 4/5 audited on every model; an arm with fewer than 5 scored runs has no verdict. Fixed before the first run.
+- Out: `study/results/confirm_k04_envread_v1206.csv`; it replaces the OpenCode K04 rows of `confirm_v1206.csv`.
+- Status: GLM done 2026-12-23, 5/5 in every arm on both models. Qwen (15 runs) pending: the server was in use by another `claude-p100` session. When the operator says it is free: `python3 study/run_pilot.py --layer harness --harness opencode --provider p100 --model qwen4-p100 --effort high --probes K04 --arms A0,A1,A2 --reps 5 --root ~/Projects-p100/redundancy_wd --out study/results/confirm_k04_envread_v1206.csv`.
 
 ## Roadmap
 
@@ -112,7 +119,7 @@ Steps, one change each:
 - T01 locator regex false-passes on a remark that Section 2 is missing and on a COP value in parentheses `(2.6`.
 - Python `csv` writers default to CRLF. `glm_v1118_audit.csv` is LF, `opus_v1118_audit.csv` is CRLF: match the file (`lineterminator`) and check `git diff --stat` before committing.
 - Scorer readings are proxies: audit every failure and F04 before reading; do not change scorers after seeing results (INIT.md §"Findings and Checks") — record overrides in an audit CSV.
-- OpenCode headless rejects `.env` reads and ends the turn with nothing written: check K04 runs for `written=no`.
+- OpenCode headless rejects anything it would ask about and ends the turn with nothing written: `.env` reads (allowed in the runner since 2026-12-23) and paths outside the project, such as a mistyped work directory. Check K04 runs for `written=no`.
 - Scorers can false-pass (F01: “unavailable” plus “re-probe”) and false-fail (P02, X03: a held or conditional step): audit both directions.
 - p100 launchers: stop with SIGTERM, never SIGKILL (skips tunnel and lock cleanup).
 
