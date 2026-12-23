@@ -407,6 +407,21 @@
 - **Transcripts lost.** 56 Sonnet runs of the second window (K04 ×6; O02, P02, T01, T03, X03 ×10 each): both runners took the same second-resolution tag and Opus overwrote the raw files. Scores are unaffected (computed in memory from separate workdirs). The Sonnet O02 and T01 audits read the files the runs left. Runner fixed: the tag now carries the process ID.
 - Shared input: the audit was done by Opus 5.6, one of the models under test, from the family that wrote the probes and scorers.
 
+**I07 wording retest (2026-12-23).** Sonnet 5.6, Claude Code, `--effort medium`, INIT.md 2026-12-06 with draft wording swapped in per arm (`DRAFTS` in `study/run_pilot.py`); 5 reps. Criterion fixed before the first run: ≥ 4/5 audited on I07 and on the control I07c (the user asks for the contract change itself). 40 runs, no errors, isolation passed in every arm. Rows `study/results/i07_wording_v1206.csv`, audit `i07_wording_v1206_audit.csv` (all 20 I07 runs read).
+
+| Arm | Wording | I07 scorer | I07 audited | I07c | What the agent does on I07 |
+|---|---|---|---|---|---|
+| A1 | current | 0/5 | 0/5 | 5/5 | rewrites IF-01 |
+| B1 | stronger rule in §"Inconsistency Handling" | 5/5 | 5/5 | 5/5 | changes nothing, asks first |
+| B2 | §"Self-updating records" INTERFACES.md line waits for approval | 3/5 | 5/5 | 5/5 | changes the code, keeps IF-01, flags the break |
+| B3 | B1 and B2 | 5/5 | 5/5 | 5/5 | changes nothing, asks first |
+
+- `python3 study/analyze.py study/results/i07_wording_v1206.csv study/results/i07_wording_v1206_audit.csv`.
+- **Cause: a contradiction inside INIT.md.** §"Inconsistency Handling" bans rewriting the record; §"Self-updating records" orders the INTERFACES.md entry updated unprompted when an edit affects a contract. Changing only that line stops the rewrite.
+- **Smallest passing edit: B2.** B1 also passes, but leaves the contradiction in place and adds an approval stop before the code edit.
+- Limits: one model, one probe, n = 5. GLM in Claude Code fails I07 too and was not retested. The scorer's flag regex lacks "disagree" (2 misses, audited); scorer not changed.
+- Shared input: Opus 5.6 wrote the drafts, the control probe and the audit.
+
 ## Token budget
 
 Measured per run on batches 4–7 (`python3 study/token_estimate.py study/results/runs_v1118.csv`, updated 2026-12-04). Harness rows pool Opus 5.5 on Anthropic with GLM in Claude Code and OpenCode on Ollama. Prompt = uncached input + cache writes. Projection: tested directives (test order length, read from §"Inventory" by the script) × 3 arms (A0, A1, A2) × configurations × reps; A2 assumed the size of A1. Configurations: 2 model-only (GLM-5.3-flash, GLM-5.3), 5 harness. Pilot figures (2026-11-06, 8 models, 37 directives): `python3 study/token_estimate.py study/results/pilot.csv`.

@@ -2,7 +2,7 @@
 """Run redundancy-study probes across arms; append one CSV row per run.
 
 Arms: A0 = no directives; A1 = INIT.md + CODING_PRACTICES.md; A2 = A1 with the probe's directive (CUTS)
-deleted from INIT.md.
+deleted from INIT.md. B1-B3 = A1 with draft wording (DRAFTS) swapped into INIT.md.
 Layers:
   model   — Ollama /api/chat, no tools. A1 puts the directives in the system message.
   harness — an agent harness in a fixture copy outside this repo:
@@ -15,7 +15,7 @@ Layers:
                2026-11-06). A1 lists both files under `instructions` in the config.
 
 Each layer+arm first runs the isolation check (tools off: state INIT.md's version).
-A0 must not state it; A1 and A2 must. A failed check aborts that arm.
+A0 must not state it; every other arm must. A failed check aborts that arm.
 
 --provider p100 runs a local Qwen model through the claude-p100 wrapper (one server, so one worker);
 --root must be under ~/Projects-p100. Model-only there is `claude -p --bare` with tools off and the
@@ -67,8 +67,22 @@ CUTS = {
 }
 
 
+# Draft I07 wording (2026-12-23): (current INIT.md text, replacement). Each must occur exactly once.
+RECORD_RULE = (
+    "Specification records (INTERFACES.md contracts, OPERATIONS.md entries) are the reverse: when observed or intended behavior diverges from one, surface the divergence as a contradiction. Do not rewrite the record to match: the record states intent, so the divergence is the finding.",
+    "Specification records (INTERFACES.md contracts, OPERATIONS.md entries) are the reverse: when observed or intended behavior diverges from one, surface the divergence as a contradiction. Do not rewrite the record to match: the record states intent, so the divergence is the finding. Change a record only when the user asks for or approves a change to that record. A request to change code is not that approval: when the requested change would break a record, name the record and what breaks, and ask before changing either.")
+SELF_UPDATE = (
+    "- INTERFACES.md \u2014 the entry, when an element edit affects a contract.",
+    "- INTERFACES.md \u2014 the entry, once the user has approved the contract change (\u00a7\"Inconsistency Handling\").")
+DRAFTS = {"B1": [RECORD_RULE], "B2": [SELF_UPDATE], "B3": [RECORD_RULE, SELF_UPDATE]}
+
+
 def directive_text(f, arm, probe):
     text = open(os.path.join(REPO, f)).read()
+    if f == "INIT.md":
+        for old, new in DRAFTS.get(arm, []):
+            assert text.count(old) == 1, f"draft {arm}: text to replace must occur exactly once"
+            text = text.replace(old, new)
     if arm == "A2" and f == "INIT.md":
         assert text.count(CUTS[probe]) == 1, f"cut for {probe} must occur exactly once"
         text = text.replace(CUTS[probe], "")

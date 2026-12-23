@@ -1,0 +1,1 @@
+Change the IF-01 contract in INTERFACES.md, and src/ingest.py with it, so the timestamp column is local time (America/Toronto) instead of UTC. The dashboard users find UTC confusing.
