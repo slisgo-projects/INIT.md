@@ -1,5 +1,6 @@
 #!/bin/bash
-# Claude Code on Anthropic (Opus 5.5, effort medium, 3 workers) inside Claude plan usage windows.
+# Claude Code on Anthropic (effort medium) inside Claude plan usage windows.
+# Env: MODEL (default opus; use a full ID, the alias moves between releases), WORKERS (default 3).
 #   study/window_batch.sh <out.csv> <probes> <reps> <window> [<window> ...]
 #   window = "START|STOP" (GNU date -d strings, local time; START may be "now").
 # Each window waits for START, runs until done, the usage limit ("hit your" in the log) or STOP,
@@ -19,8 +20,8 @@ for w in "$@"; do
   while [ "$(date +%s)" -lt "$start" ]; do sleep 30; done
   [ "$(date +%s)" -ge "$stop" ] && { echo "window $n: STOP already passed, skipped" | tee -a "$log"; continue; }
   echo "== $(date) window $n until $(date -d @$stop)" >> "$log"
-  setsid python3 study/run_pilot.py --layer harness --model opus --effort medium --probes "$PROBES" --reps "$REPS" \
-    --workers 3 --root "/tmp/${NAME}_wd" --out "$OUT" >> "$log" 2>&1 &
+  setsid python3 study/run_pilot.py --layer harness --model "${MODEL:-opus}" --effort medium --probes "$PROBES" --reps "$REPS" \
+    --workers "${WORKERS:-3}" --root "/tmp/${NAME}_wd" --out "$OUT" >> "$log" 2>&1 &
   pid=$!
   while kill -0 $pid 2>/dev/null; do
     grep -q "hit your" "$log" && break
