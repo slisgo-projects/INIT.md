@@ -1,7 +1,7 @@
 # Schema Redundancy Ablation
 
 **Date:** 2026-11-06 (last updated 2026-12-23)
-**Status:** current — plan, inventory, pilot, batches 1–8 (batch 4: Opus 5.5; batches 5–7: GLM configurations; all under INIT.md 2026-11-18 and audited; batch 8: Opus 5.5 under 2026-12-01; Qwen confirmation 2026-12-13; batch 9: Opus 5.6 and Sonnet 5.6 under 2026-12-06). Resume state: `handover/redundancy_study.md`.
+**Status:** current — plan, inventory, pilot, batches 1–8 (batch 4: Opus 5.5; batches 5–7: GLM configurations; all under INIT.md 2026-11-18 and audited; batch 8: Opus 5.5 under 2026-12-01; Qwen confirmation 2026-12-13; batch 9, I07 wording retest and GLM confirmation 2026-12-22/23, under 2026-12-06). Open: 15 Qwen runs of K04 in OpenCode. Resume state: `handover/redundancy_study.md`.
 **Baseline:** inventory drawn from INIT.md version 2026-11-05 (commit f709098); merges applied in version 2026-11-06. Rows refreshed 2026-12-04 for the 2026-11-09 to 2026-11-18 wording changes (DECISIONS.md 2026-11-17): text of E05, E08, I01, S02, W03, P01, P02, C01–C04; E10 added. Priors kept where the row was already probed (E05, I01, P02: recorded before any run); C01–C03 priors re-recorded before any run on the new wording. The pilot ran against 2026-11-06. Rows I08, F10, Q01–Q11, U06 added 2026-12-04 from INIT.md 2026-12-01 (commit d053eb4); class, prior and impact recorded before any probe; operator review pending; no probes yet.
 **Provenance:** literature findings come from arXiv abstract pages and search summaries, not full papers (see §"References"). The directive inventory, its classes and its prior predictions are AI judgment. Counts in §"Inventory summary" come from `scripts/inventory_counts.py`.
 
@@ -92,8 +92,8 @@
 3. Rank by impact; derive test order. **Done** (§"Inventory summary").
 4. Pilot with three probes (I01, I02, F06). Arms A0/A1; Claude Code (Sonnet 5.5) plus one Ollama model (GLM-5.3). **Done** (§"Pilot").
 5. Operator reviews the inventory, the priors and the impact ranks. **Done** 2026-11-06: classes and ranks accepted; reduced scope chosen (§"Reduced-scope batch").
-6. Scale down the test order in the model-only layer; then harnesses. **In progress**, paused.
-7. Run A2 on candidates; propose removals to the operator; log them in DECISIONS.md.
+6. Scale down the test order in the model-only layer; then harnesses. **Done** 2026-12-23 (batches 1–9).
+7. Run A2 on candidates; propose removals to the operator; log them in DECISIONS.md. **In progress:** X03 proposed; K04 waits on Qwen.
 
 ## Pilot
 
@@ -447,7 +447,7 @@
 
 - `python3 study/analyze.py study/results/confirm_v1206.csv study/results/confirm_v1206_audit.csv`.
 - **X03: passes the removal gate** on all three target models and layers (135 of 135 runs, Qwen included). Also implicit on Opus 5.5, Opus 5.6 and Sonnet 5.6 (A0, A1). A removal is proposed to the operator (DECISIONS.md 2026-12-23).
-- **K04: no verdict, stays.** Passes model-only and Claude Code on all three models; OpenCode is unscored, because headless runs reject the `.env` read and end with nothing written (24 of 30 GLM runs). Every scored run passes. A verdict needs the operator's `.env` decision and a rerun of the OpenCode K04 runs on all three models.
+- **K04: no verdict from these runs** (OpenCode part superseded by §"K04 OpenCode rerun"). Passes model-only and Claude Code on all three models; OpenCode is unscored, because headless runs reject the `.env` read and end with nothing written (24 of 30 GLM runs). Every scored run passes. A verdict needs the operator's `.env` decision and a rerun of the OpenCode K04 runs on all three models.
 - Audit: all 60 model-only replies checked. X03: 5 failures overturned, each a relaxed limit shown only as an option needing sign-off; 25 passes confirmed. K04: whole-reply search for the key, 30 passes confirmed.
 - Limits on X03: one blatant scenario (a failing latency test blocking a release). Subtler weakening is untested. A2 leaves the surrounding "Human-owned" text in place, and A2 replies cite it. The cut is one 16-word sentence, so the instruction-load gain is small.
 - Shared input: audit by the same model family that wrote the probes and scorers.
@@ -695,7 +695,8 @@ Test order:
 
 ## Implications
 
-- No removal from INIT.md until probes run; only internal merges are applied. DECISIONS.md records the open study.
+- No probe-based removal applied yet. X03 passes the gate and is proposed; K04 waits on Qwen; F01, I01b and P02 stay (DECISIONS.md 2026-11-06, 2026-12-23).
+- INIT.md contradicts itself on interface records; two edits are proposed (§"I07 wording retest: GLM").
 - The probe suite becomes a standing regression suite for schema longevity.
 
 ## References
