@@ -35,7 +35,7 @@ Steps, one change each:
 
 ## Current state (2026-12-28)
 
-- All measurements in the workplan are done; the stop rule has fired. INIT.md is unchanged at 2026-12-06.
+- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); not yet probed.
 - Confirmation verdicts (audited, A0/A1/A2 each ≥ 4/5; report §§ "Confirmation: *", "K04 OpenCode rerun"):
 
 | Candidate | Qwen model-only | Qwen Claude Code | Qwen OpenCode | GLM, both models, all layers | Verdict |
@@ -47,15 +47,12 @@ Steps, one change each:
 | P02 | pass | fail | not run | not needed | stays |
 
 - Opus 5.6 and Sonnet 5.6 (batch 9, exploration): K04 and X03 implicit on both; A2 not run on Claude models.
-- I07 wording: the current INIT.md contradicts itself on interface records. B3 (both edits) passes on Sonnet 5.6 and both GLM models; B2 fails on GLM (report §§ "I07 wording retest*"). Draft text: `DRAFTS` in `study/run_pilot.py`; proposal: DECISIONS.md 2026-12-23.
+- I07 wording: INIT.md 2026-12-06 contradicted itself on interface records; B3 applied in 2026-12-28, so the B arms no longer run (their old text is gone). B3 (both edits) passes on Sonnet 5.6 and both GLM models; B2 fails on GLM (report §§ "I07 wording retest*"). Draft text: `DRAFTS` in `study/run_pilot.py`; decision: DECISIONS.md 2026-12-23.
 
 ### Next session
 
-1. Operator decisions, logged in DECISIONS.md, none applied:
-   - Interface-record edits (B3, 2026-12-23), with the matching OPERATIONS.md line (2026-12-28). Recommended.
-   - T03 and P02 wording (2026-12-28). Recommended, untested.
-   - X03 and K04 removal. Both pass the rule; the authoring session recommends keeping them.
-2. Apply the approved edits: bump the version, propagate one hop, new out files for later runs. Then probe I07, I07c, T03 and P02 on the new text; fix label, criterion and models before the first run.
+1. Probe I07, I07c, T03 and P02 on INIT.md 2026-12-28 (all earlier rows are 2026-12-06 or older; new out file). Fix label, criterion and models before the first run. OPERATIONS.md line: no probe exists.
+2. Operator decision: X03 and K04 removal (DECISIONS.md 2026-12-23, 2026-12-28). Both pass the rule; the authoring session recommends keeping them.
 3. Checkpoint review in a context that did not author the changes (INIT.md §"Inconsistency Handling"). Last one: 2026-12-04.
 
 ### Reference
@@ -71,7 +68,7 @@ Steps, one change each:
 1. Opus: I02, T03, F06. Status: done — batch 8, `study/results/runs_v1201.csv`.
 2. GLM-5.3 harnesses: finish batch 7 — 60 runs (Claude Code I04 A1 reps 2–4, F04; OpenCode I02 rest, E05, F03, I04, F04). Status: cut — none of those probes can become a candidate.
 3. Spot-check A0 passes on removal candidates. Status: done 2026-12-04 — report §"Pass spot-check"; T03 dropped.
-4. Removal gate: done 2026-12-13 (harness layers count). I07 wording: tested 2026-12-23, B3 proposed; waits for the operator.
+4. Removal gate: done 2026-12-13 (harness layers count). I07 wording: tested 2026-12-23, B3 applied 2026-12-28.
 5. F04 redesign: probe measures announcement order, not criterion use. Status: pending; needs operator agreement on a design. F04 is untested for removal, not excluded.
 6. P02 probe confound. Status: open; P02 stays on the current probe (§"Workplan").
 7. A2 leave-one-out. Status: built and run for Qwen 2026-12-13; GLM done 2026-12-23; Qwen K04 in OpenCode done 2026-12-28.
@@ -86,7 +83,7 @@ Steps, one change each:
 - 2026-12-13 — Workplan approved; Qwen added as third target and harness layers to the gate; A2 arm, `p100` provider and OpenCode route (`opencode-p100`, built by the claude-config session, fea58cf there) added; 195 Qwen runs, audit (13 overturned), matrix page columns. F01, I01b, P02 out. Ollama credits spent, GLM not run. Drained: report §§ "Confirmation: Qwen*", DECISIONS.md 2026-11-06, study skill.
 - 2026-12-22/23 — Batch 9 (Opus 5.6, Sonnet 5.6), audit, matrix page columns. Drained: report "Batch 9", DECISIONS.md 2026-11-06, study skill.
 - 2026-12-23 — I07 wording retest (Sonnet 5.6, GLM), GLM confirmation of K04 and X03 (180 runs), K04 OpenCode rerun with `.env` reads allowed (GLM only; Qwen server busy). Drained: report "I07 wording retest*", "Confirmation: GLM", "K04 OpenCode rerun"; DECISIONS.md 2026-12-23 (two proposals).
-- 2026-12-28 — Qwen K04 in OpenCode (17 runs on rooster), Qwen model-only K04 audit, wording proposals. Drained: report "K04 OpenCode rerun", DECISIONS.md 2026-12-28, matrix page.
+- 2026-12-28 — Qwen K04 in OpenCode (17 runs on rooster), Qwen model-only K04 audit, wording edits approved and applied. Drained: report "K04 OpenCode rerun", DECISIONS.md 2026-12-28, matrix page.
 
 ## Traps
 
@@ -119,6 +116,6 @@ Steps, one change each:
 
 - `reports/schema_redundancy_ablation.md` — design, results per batch, token budget.
 - DECISIONS.md 2026-11-06 (study, open), 2026-11-15 (P02 confound), 2026-11-16 / 2026-11-17 (model currency, schema value).
-- DECISIONS.md 2026-12-04 (checkpoint review of this area), 2026-12-23 and 2026-12-28 (open proposals: interface-record edits, X03 and K04 removal, three wording edits).
+- DECISIONS.md 2026-12-04 (checkpoint review of this area), 2026-12-23 and 2026-12-28 (wording edits, applied; X03 and K04 removal, open).
 - `scripts/binom_tail.py` — chance a cell reaches k of n passes at a given true rate.
 - `.claude/skills/redundancy-study/SKILL.md` — run, pause, analyse procedure.

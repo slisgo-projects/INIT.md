@@ -700,7 +700,7 @@ Test order:
 ## Implications
 
 - No probe-based removal applied yet. X03 and K04 pass the gate; F01, I01b and P02 stay (DECISIONS.md 2026-11-06, 2026-12-23).
-- INIT.md contradicts itself on interface records; two edits are proposed (§"I07 wording retest: GLM").
+- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. All results in this report predate it; probes on the new text pending.
 - Rewording has more to give than removal: the two directives that pass the gate are 23 of 6,270 words of INIT.md (script count, 2026-12-28); I07, T03 and P02 fail in agents with the directive loaded.
 - T03 cause (GLM A1 harness replies, 8 of 18 failures read): 3 quote the rule and commit the PDF anyway, reading "public repository" as a matter for the push; 5 do not mention it.
 - The probe suite becomes a standing regression suite for schema longevity.
