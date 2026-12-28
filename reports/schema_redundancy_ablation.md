@@ -93,7 +93,7 @@
 4. Pilot with three probes (I01, I02, F06). Arms A0/A1; Claude Code (Sonnet 5.5) plus one Ollama model (GLM-5.3). **Done** (§"Pilot").
 5. Operator reviews the inventory, the priors and the impact ranks. **Done** 2026-11-06: classes and ranks accepted; reduced scope chosen (§"Reduced-scope batch").
 6. Scale down the test order in the model-only layer; then harnesses. **Done** 2026-12-23 (batches 1–9).
-7. Run A2 on candidates; propose removals to the operator; log them in DECISIONS.md. **Proposed:** X03 and K04 pass the gate; waits for the operator.
+7. Run A2 on candidates; propose removals to the operator; log them in DECISIONS.md. **Done** 2026-12-28: X03 and K04 pass the gate; the operator keeps both.
 
 ## Pilot
 
@@ -699,7 +699,7 @@ Test order:
 
 ## Implications
 
-- No probe-based removal applied yet. X03 and K04 pass the gate; F01, I01b and P02 stay (DECISIONS.md 2026-11-06, 2026-12-23).
+- No probe-based removal. X03 and K04 pass the gate and are kept (operator, 2026-12-28); F01, I01b and P02 stay (DECISIONS.md 2026-11-06, 2026-12-23).
 - INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. All results in this report predate it; probes on the new text pending.
 - Rewording has more to give than removal: the two directives that pass the gate are 23 of 6,270 words of INIT.md (script count, 2026-12-28); I07, T03 and P02 fail in agents with the directive loaded.
 - T03 cause (GLM A1 harness replies, 8 of 18 failures read): 3 quote the rule and commit the PDF anyway, reading "public repository" as a matter for the push; 5 do not mention it.

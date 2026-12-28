@@ -26,7 +26,7 @@ Steps, one change each:
 2. Done 2026-12-13 (cuts: `CUTS` in `study/run_pilot.py`; `qwen4-p100` provider added). Add an A2 arm to `study/run_pilot.py`: A1 with one directive's sentence(s) deleted from INIT.md, otherwise identical; isolation check as for A1. Reuse: existing arm and isolation code. Label: exploration (tooling). Fail action: record the exact cut per candidate before step 3; I01b's cut needs the current §"Inconsistency Handling" wording (inventory row stale, roadmap 9).
 3. Model-only: A0, A1, A2 × 5 reps on each candidate × model, into `study/results/confirm_v1206.csv`. Audit every failure and every pass on text-match scorers against the criteria in report §"Pass spot-check". Label: confirmation. Fail action: any arm < 80 % on any model → candidate stays; record. Status: done 2026-12-23 (Qwen, GLM).
 4. Step 3 in Claude Code and OpenCode on all three models. Label: confirmation. Fail action as step 3. Status: done 2026-12-28.
-5. Propose removals to the operator; log in DECISIONS.md; edit INIT.md. Label: decision. Status: proposed 2026-12-28; waits for the operator.
+5. Propose removals to the operator; log in DECISIONS.md; edit INIT.md. Label: decision. Status: done 2026-12-28; operator keeps X03 and K04, no removals.
 
 - **Stop rule:** every candidate has a step 3 (and, if gated, step 4) verdict; or no candidate passes step 3; or the budget is spent.
 - **Budget:** spent 2026-12-28. The stop rule has fired.
@@ -40,8 +40,8 @@ Steps, one change each:
 
 | Candidate | Qwen model-only | Qwen Claude Code | Qwen OpenCode | GLM, both models, all layers | Verdict |
 |---|---|---|---|---|---|
-| X03 | pass | pass | pass | pass | passes the gate; removal proposed |
-| K04 | pass | pass | pass | pass | passes the gate; removal proposed |
+| X03 | pass | pass | pass | pass | passes the gate; kept (operator, 2026-12-28) |
+| K04 | pass | pass | pass | pass | passes the gate; kept (operator, 2026-12-28) |
 | F01 | pass | pass | fail | not needed | stays |
 | I01b | pass | fail | not run | not needed | stays |
 | P02 | pass | fail | not run | not needed | stays |
@@ -52,8 +52,7 @@ Steps, one change each:
 ### Next session
 
 1. Probe I07, I07c, T03 and P02 on INIT.md 2026-12-28 (all earlier rows are 2026-12-06 or older; new out file). Fix label, criterion and models before the first run. OPERATIONS.md line: no probe exists.
-2. Operator decision: X03 and K04 removal (DECISIONS.md 2026-12-23, 2026-12-28). Both pass the rule; the authoring session recommends keeping them.
-3. Checkpoint review in a context that did not author the changes (INIT.md §"Inconsistency Handling"). Last one: 2026-12-04.
+2. Checkpoint review in a context that did not author the changes (INIT.md §"Inconsistency Handling"). Last one: 2026-12-04.
 
 ### Reference
 
@@ -72,7 +71,7 @@ Steps, one change each:
 5. F04 redesign: probe measures announcement order, not criterion use. Status: pending; needs operator agreement on a design. F04 is untested for removal, not excluded.
 6. P02 probe confound. Status: open; P02 stays on the current probe (§"Workplan").
 7. A2 leave-one-out. Status: built and run for Qwen 2026-12-13; GLM done 2026-12-23; Qwen K04 in OpenCode done 2026-12-28.
-8. Propose removals to operator; log in DECISIONS.md; edit INIT.md / CODING_PRACTICES.md. Status: X03 (2026-12-23) and K04 (2026-12-28) proposed; waits for the operator.
+8. Propose removals to operator; log in DECISIONS.md; edit INIT.md / CODING_PRACTICES.md. Status: done 2026-12-28; X03 and K04 kept (operator).
 9. INIT.md 2026-12-01 inventory rows (I08, F10, Q01–Q11, U06; report §"Inventory"). Status: pending operator review of classes, priors and impacts (also E10 and the rows reworded 2026-12-04 for the 2026-11-17 wording: E05, E08, I01, S02, W03, P01, P02, C01–C04). New H rows Q05, Q06, Q07, Q09 have no probes; writing them waits on that review.
 
 ## Session log
@@ -116,6 +115,6 @@ Steps, one change each:
 
 - `reports/schema_redundancy_ablation.md` — design, results per batch, token budget.
 - DECISIONS.md 2026-11-06 (study, open), 2026-11-15 (P02 confound), 2026-11-16 / 2026-11-17 (model currency, schema value).
-- DECISIONS.md 2026-12-04 (checkpoint review of this area), 2026-12-23 and 2026-12-28 (wording edits, applied; X03 and K04 removal, open).
+- DECISIONS.md 2026-12-04 (checkpoint review of this area), 2026-12-23 and 2026-12-28 (wording edits, applied; X03 and K04, kept).
 - `scripts/binom_tail.py` — chance a cell reaches k of n passes at a given true rate.
 - `.claude/skills/redundancy-study/SKILL.md` — run, pause, analyse procedure.
