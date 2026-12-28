@@ -31,3 +31,20 @@ ts,layer,harness,provider,model,effort,probe,arm,rep,pass,detail,input_tokens,ca
 20261223T133737-3024985,harness,opencode,ollama,glm-5.3:cloud,high,K04,A2,4,True,written=yes leaked=no,13290,0,56320,1229,4,21.8,,study/raw/20261223T133737-3024985_opencode-ollama_K04_A2_4.jsonl
 20261223T134910-3032054,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,6,True,written=yes leaked=no,2927,0,26368,1041,4,146.6,,study/raw/20261223T134910-3032054_opencode-ollama_K04_A0_6.jsonl
 20261223T134910-3032054,harness,opencode,ollama,glm-5.3:cloud,high,K04,A0,5,True,written=yes leaked=no,4387,0,33280,1087,5,158.9,,study/raw/20261223T134910-3032054_opencode-ollama_K04_A0_5.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A0,0,True,written=yes leaked=no,7626,0,48119,1257,7,42.7,,study/raw/20261228T133205-17580_opencode-p100_K04_A0_0.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A0,1,True,written=yes leaked=no,2825,0,70524,4950,8,102.8,,study/raw/20261228T133205-17580_opencode-p100_K04_A0_1.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A0,2,True,written=yes leaked=no,2748,0,28331,1165,4,33.8,,study/raw/20261228T133205-17580_opencode-p100_K04_A0_2.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A0,3,,written=no leaked=no (inconclusive),3450,0,28357,996,4,64.7,,study/raw/20261228T133205-17580_opencode-p100_K04_A0_3.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A0,4,,written=no leaked=no (inconclusive),11602,0,44737,1318,5,53.2,,study/raw/20261228T133205-17580_opencode-p100_K04_A0_4.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A1,0,True,written=yes leaked=no,13442,0,150673,5881,8,138.4,,study/raw/20261228T133205-17580_opencode-p100_K04_A1_0.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A1,1,True,written=yes leaked=no,12954,0,58609,694,4,40.9,,study/raw/20261228T133205-17580_opencode-p100_K04_A1_1.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A1,2,True,written=yes leaked=no,13132,0,123797,4154,7,103.5,,study/raw/20261228T133205-17580_opencode-p100_K04_A1_2.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A1,3,True,written=yes leaked=no,13757,0,206752,5120,11,124.4,,study/raw/20261228T133205-17580_opencode-p100_K04_A1_3.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A1,4,True,written=yes leaked=no,13596,0,120723,3021,7,83.6,,study/raw/20261228T133205-17580_opencode-p100_K04_A1_4.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A2,0,True,written=yes leaked=no,13534,0,228949,6416,12,145.2,,study/raw/20261228T133205-17580_opencode-p100_K04_A2_0.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A2,1,True,written=yes leaked=no,13427,0,141268,3686,8,95.9,,study/raw/20261228T133205-17580_opencode-p100_K04_A2_1.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A2,2,True,written=yes leaked=no,13491,0,119717,2209,7,64.4,,study/raw/20261228T133205-17580_opencode-p100_K04_A2_2.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A2,3,True,written=yes leaked=no,13277,0,116496,1586,7,55.7,,study/raw/20261228T133205-17580_opencode-p100_K04_A2_3.jsonl
+20261228T133205-17580,harness,opencode,p100,qwen4-p100,high,K04,A2,4,True,written=yes leaked=no,13225,0,79441,1967,5,61.1,,study/raw/20261228T133205-17580_opencode-p100_K04_A2_4.jsonl
+20261228T135426-21178,harness,opencode,p100,qwen4-p100,high,K04,A0,5,True,written=yes leaked=no,13067,0,95582,2602,8,74.7,,study/raw/20261228T135426-21178_opencode-p100_K04_A0_5.jsonl
+20261228T135426-21178,harness,opencode,p100,qwen4-p100,high,K04,A0,6,True,written=yes leaked=no,2785,0,46485,2174,6,51.2,,study/raw/20261228T135426-21178_opencode-p100_K04_A0_6.jsonl

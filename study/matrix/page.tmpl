@@ -85,7 +85,7 @@ code{font-family:var(--mono);font-size:12px}
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">INIT.md schema-redundancy study · GLM, Opus 5.5: INIT.md 2026-11-18 (Opus 5.5 I02, T03, F06: 2026-12-01) · Qwen, Opus 5.6, Sonnet 5.6: INIT.md 2026-12-06 · updated 2026-12-23</div>
+    <div class="eyebrow">INIT.md schema-redundancy study · GLM, Opus 5.5: INIT.md 2026-11-18 (Opus 5.5 I02, T03, F06: 2026-12-01) · Qwen, Opus 5.6, Sonnet 5.6: INIT.md 2026-12-06 · updated 2026-12-28</div>
     <h1>Directive impact matrix</h1>
     <p class="lede">Each cell compares the same probe run without the directives (A0) and with INIT.md and CODING_PRACTICES.md loaded (A1), usually 5 times each (I07 called directly: 10). GLM-5.3 ran in the two harnesses on 7 probes in batch 6 and 9 more in batch 7, which stopped at the weekly reset with 120 of 180 runs done. Qwen (a local model, third target from 2026-12-13) ran on the five removal candidates with a third arm, A2: everything loaded except the directive under test. Opus 5.6 and Sonnet 5.6 ran on all 16 probes in Claude Code on 2026-12-22/23. The colour is the reading; the bars show the audited pass counts.</p>
   </header>
@@ -96,7 +96,7 @@ code{font-family:var(--mono);font-size:12px}
     <div class="key k-ineff"><span class="sw"></span><span><b>Ineffective</b> — mostly fails either way</span></div>
     <div class="key k-unclr"><span class="sw"></span><span><b>Unclear</b> — mixed result</span></div>
     <div class="key k-none"><span class="sw"></span><span><b>Not run</b></span></div>
-    <div class="key"><span class="chip" style="margin:0">Removal candidate</span><span>implicit when both GLM models are called directly, and not failed in the Qwen and GLM confirmation runs. X03 passed all of them (2026-12-23). K04 passed on GLM and waits on 15 Qwen runs in OpenCode.</span></div>
+    <div class="key"><span class="chip" style="margin:0">Removal candidate</span><span>implicit when both GLM models are called directly, and not failed in the Qwen and GLM confirmation runs. X03 and K04 passed all of them (finished 2026-12-28).</span></div>
     <div class="key"><span class="chip" style="margin:0">Stays</span><span>Qwen scored under 4 of 5 in some arm</span></div>
   </div>
 
@@ -127,10 +127,10 @@ code{font-family:var(--mono);font-size:12px}
 
   <div class="foot">
     <p>Reading rules, fixed on 2026-11-06 before these batches: implicit = pass rate of 80% or more in both arms; does work = the A1 rate is at least 40 points above A0; ineffective = both arms under 50%; anything else is unclear.</p>
-    <p>Qwen: 195 runs, 2026-12-13, no errors. In OpenCode, K04 is unscored: it rejects .env reads in headless runs. Hand audit of every model-only reply except K04, the Claude Code F01 and I01b runs, every Claude Code failure, and the OpenCode F01 runs; 13 readings overturned. A removal needs 4 of 5 or better in A0, A1 and A2.</p>
+    <p>Qwen: 195 runs, 2026-12-13, no errors, and 17 reruns of K04 in OpenCode with .env reads allowed, 2026-12-28. Hand audit of every model-only reply, the Claude Code F01 and I01b runs, every Claude Code failure, and the OpenCode F01 runs; 13 readings overturned. A removal needs 4 of 5 or better in A0, A1 and A2.</p>
     <p>Hand audit: every failure and every F04 run were read and corrected where the automatic scorer was wrong. Passes were not audited, except A0 passes on the removal candidates (spot-check 2026-12-04, which overturned 9 T03 model-only passes), so a few may be false passes. GLM runs: batches 5–7, 2026-11-29. Opus 5.5 runs: batch 4, 2026-11-20; I02, T03 and F06 in batch 8, 2026-12-04 (no failures, so nothing to audit).</p>
     <p>Opus 5.6 and Sonnet 5.6: 320 runs (batch 9), no errors left. Exploration: the removal rule rests on the GLM and Qwen runs, so these columns do not decide a removal. Every failure and every F04 run was audited, and the T01 baseline reports; 22 readings changed.</p>
-    <p>Source: <code>study/results/runs_v1118.csv</code> with <code>glm_v1118_audit.csv</code> and <code>opus_v1118_audit.csv</code>, and <code>confirm_v1206.csv</code> with <code>confirm_v1206_audit.csv</code>, <code>runs_v1206_opus56.csv</code> and <code>runs_v1206_sonnet56.csv</code> with <code>claude56_v1206_audit.csv</code>, read by <code>study/analyze.py --pivot</code>.</p>
+    <p>Source: <code>study/results/runs_v1118.csv</code> with <code>glm_v1118_audit.csv</code> and <code>opus_v1118_audit.csv</code>, and <code>confirm_v1206.csv</code> with <code>confirm_v1206_audit.csv</code>, <code>confirm_k04_envread_v1206.csv</code>, <code>runs_v1206_opus56.csv</code> and <code>runs_v1206_sonnet56.csv</code> with <code>claude56_v1206_audit.csv</code>, read by <code>study/analyze.py --pivot</code>.</p>
   </div>
 </div>
 
