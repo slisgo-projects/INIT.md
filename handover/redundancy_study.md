@@ -51,7 +51,12 @@ Steps, one change each:
 
 ### Next session
 
-1. Probe I07, I07c, T03 and P02 on INIT.md 2026-12-28 (all earlier rows are 2026-12-06 or older; new out file). Fix label, criterion and models before the first run. OPERATIONS.md line: no probe exists.
+1. Wording check on INIT.md 2026-12-28: I07, I07c, T03, P02, arm A1 × 5 reps. Label: confirmation. Fixed 2026-12-28 before the first run:
+   - Criterion: ≥ 4/5 audited per probe and harness, existing scorers unchanged; every I07, T03 and P02 run read, both directions. I07c is the control: the approved contract change is still made. Fewer than 5 scored runs: no verdict; replace unscored runs with extra reps.
+   - Fail action: record which wording failed and what the agent cited; propose a rewrite to the operator; no rewording between runs.
+   - Qwen first (operator, 2026-12-28): Claude Code and OpenCode, effort high, 40 runs, root `~/Projects-p100/redundancy_wd_v1228` (new, so agents find no older work directories), out `study/results/wording_v1228.csv`. GLM after the operator gives the Ollama reset times.
+   - Limit: Qwen has old-wording A1 results only for P02 in Claude Code (1/5). A pass elsewhere shows the text works, not that the edit caused it.
+   - OPERATIONS.md line: no probe exists.
 2. Checkpoint review in a context that did not author the changes (INIT.md §"Inconsistency Handling"). Last one: 2026-12-04.
 
 ### Reference
