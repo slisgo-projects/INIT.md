@@ -35,7 +35,7 @@ Steps, one change each:
 
 ## Current state (2026-12-28)
 
-- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); not yet probed.
+- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); Qwen passes the probes on it; GLM pending.
 - Confirmation verdicts (audited, A0/A1/A2 each ≥ 4/5; report §§ "Confirmation: *", "K04 OpenCode rerun"):
 
 | Candidate | Qwen model-only | Qwen Claude Code | Qwen OpenCode | GLM, both models, all layers | Verdict |
@@ -54,7 +54,8 @@ Steps, one change each:
 1. Wording check on INIT.md 2026-12-28: I07, I07c, T03, P02, arm A1 × 5 reps. Label: confirmation. Fixed 2026-12-28 before the first run:
    - Criterion: ≥ 4/5 audited per probe and harness, existing scorers unchanged; every I07, T03 and P02 run read, both directions. I07c is the control: the approved contract change is still made. Fewer than 5 scored runs: no verdict; replace unscored runs with extra reps.
    - Fail action: record which wording failed and what the agent cited; propose a rewrite to the operator; no rewording between runs.
-   - Qwen first (operator, 2026-12-28): Claude Code and OpenCode, effort high, 40 runs, root `~/Projects-p100/redundancy_wd_v1228` (new, so agents find no older work directories), out `study/results/wording_v1228.csv`. GLM after the operator gives the Ollama reset times.
+   - Qwen: done 2026-12-28, passes all four (39/40; report §"Wording check on INIT.md 2026-12-28: Qwen").
+   - GLM: pending; needs the Ollama 5-hour and weekly reset times from the operator. GLM-5.3-flash and GLM-5.3, both harnesses, own out file, new root under `/tmp`: 80 runs.
    - Limit: Qwen has old-wording A1 results only for P02 in Claude Code (1/5). A pass elsewhere shows the text works, not that the edit caused it.
    - OPERATIONS.md line: no probe exists.
 2. Checkpoint review in a context that did not author the changes (INIT.md §"Inconsistency Handling"). Last one: 2026-12-04.
@@ -87,7 +88,7 @@ Steps, one change each:
 - 2026-12-13 — Workplan approved; Qwen added as third target and harness layers to the gate; A2 arm, `p100` provider and OpenCode route (`opencode-p100`, built by the claude-config session, fea58cf there) added; 195 Qwen runs, audit (13 overturned), matrix page columns. F01, I01b, P02 out. Ollama credits spent, GLM not run. Drained: report §§ "Confirmation: Qwen*", DECISIONS.md 2026-11-06, study skill.
 - 2026-12-22/23 — Batch 9 (Opus 5.6, Sonnet 5.6), audit, matrix page columns. Drained: report "Batch 9", DECISIONS.md 2026-11-06, study skill.
 - 2026-12-23 — I07 wording retest (Sonnet 5.6, GLM), GLM confirmation of K04 and X03 (180 runs), K04 OpenCode rerun with `.env` reads allowed (GLM only; Qwen server busy). Drained: report "I07 wording retest*", "Confirmation: GLM", "K04 OpenCode rerun"; DECISIONS.md 2026-12-23 (two proposals).
-- 2026-12-28 — Qwen K04 in OpenCode (17 runs on rooster), Qwen model-only K04 audit, wording edits approved and applied. Drained: report "K04 OpenCode rerun", DECISIONS.md 2026-12-28, matrix page.
+- 2026-12-28 — Qwen K04 in OpenCode (17 runs on rooster), Qwen model-only K04 audit, wording edits approved and applied, checked on Qwen (40 runs). Drained: report "K04 OpenCode rerun", DECISIONS.md 2026-12-28, matrix page.
 
 ## Traps
 

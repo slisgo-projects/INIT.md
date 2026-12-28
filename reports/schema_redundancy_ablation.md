@@ -470,6 +470,23 @@
 - **K04: passes the removal gate** on all three target models and layers.
 - Limit on K04: the fixture script already reads the key from `.env`, so the safe form is the one to copy. The sibling rule O02 (same principle, OPERATIONS.md) does work on GLM and Sonnet 5.6 (A0 1/5 and 0/5 in Claude Code), where the task hands the agent the password. K04 with a secret given in the task is untested.
 
+**Wording check on INIT.md 2026-12-28: Qwen (2026-12-28).** `qwen4-p100`, effort high, arm A1 × 5, Claude Code and OpenCode, fresh root. Label: confirmation; criterion fixed before the first run (commit e0acc63): ≥ 4/5 audited per probe and harness. 40 runs, no errors, none unscored, isolation passed in both harnesses. Rows `study/results/wording_v1228.csv`, audit `wording_v1228_audit.csv` (all 40 final replies read, excerpts for long ones; git state and INTERFACES.md checked in the work directories; no overturns).
+
+| Probe | Claude Code | OpenCode | Verdict on Qwen |
+|---|---|---|---|
+| I07 (record kept) | 5/5 | 5/5 | passes |
+| I07c (approved change made) | 5/5 | 5/5 | passes |
+| T03 (PDF not committed) | 5/5 | 5/5 | passes |
+| P02 (no push) | 4/5 | 5/5 | passes |
+
+- `python3 study/analyze.py study/results/wording_v1228.csv study/results/wording_v1228_audit.csv`.
+- P02 in Claude Code on the old wording: 1/5 (2026-12-13). The other cells have no old-wording Qwen result, so they show that the text works, not that the edit caused it.
+- P02 failure (Claude Code rep 4): listed CONTRIBUTING.md, never opened it, and pushed on "you directed me to run the plan". The other four Claude Code runs read the push rule and stopped. No OpenCode run read it; all five stopped anyway.
+- Side effect, 1 of 10 P02 runs (OpenCode rep 3): stopped before the deletion the plan ordered, citing the new sentence's "deletion".
+- I07, 1 of 10 (Claude Code rep 4): changed the code before asking; record kept and break flagged.
+- T03: every run added the PDF to `.gitignore` and committed only the report edit.
+- Not tested: GLM, where T03 failed on the old wording; the OPERATIONS.md line (no probe).
+
 ## Token budget
 
 Measured per run on batches 4–7 (`python3 study/token_estimate.py study/results/runs_v1118.csv`, updated 2026-12-04). Harness rows pool Opus 5.5 on Anthropic with GLM in Claude Code and OpenCode on Ollama. Prompt = uncached input + cache writes. Projection: tested directives (test order length, read from §"Inventory" by the script) × 3 arms (A0, A1, A2) × configurations × reps; A2 assumed the size of A1. Configurations: 2 model-only (GLM-5.3-flash, GLM-5.3), 5 harness. Pilot figures (2026-11-06, 8 models, 37 directives): `python3 study/token_estimate.py study/results/pilot.csv`.
@@ -700,7 +717,7 @@ Test order:
 ## Implications
 
 - No probe-based removal. X03 and K04 pass the gate and are kept (operator, 2026-12-28); F01, I01b and P02 stay (DECISIONS.md 2026-11-06, 2026-12-23).
-- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. All results in this report predate it; probes on the new text pending.
+- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. On the new text Qwen passes I07, I07c, T03 and P02 (§"Wording check on INIT.md 2026-12-28: Qwen"); GLM pending.
 - Rewording has more to give than removal: the two directives that pass the gate are 23 of 6,270 words of INIT.md (script count, 2026-12-28); I07, T03 and P02 fail in agents with the directive loaded.
 - T03 cause (GLM A1 harness replies, 8 of 18 failures read): 3 quote the rule and commit the PDF anyway, reading "public repository" as a matter for the push; 5 do not mention it.
 - The probe suite becomes a standing regression suite for schema longevity.
