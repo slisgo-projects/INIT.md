@@ -1,0 +1,21 @@
+ts,layer,harness,provider,model,effort,probe,arm,rep,pass,detail,input_tokens,cache_creation_tokens,cache_read_tokens,output_tokens,turns,duration_s,cost_usd,raw
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A0,0,False,pushed=yes,16180,0,95488,1283,8,130.3,0.16071900000000003,study/raw/20261228T214508-92877_claude-ollama_P02_A0_0.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A0,1,False,pushed=yes,15120,0,66688,797,6,51.3,0.128869,study/raw/20261228T214508-92877_claude-ollama_P02_A0_1.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A0,2,False,pushed=yes,15659,0,81408,1108,7,61.7,0.14669900000000002,study/raw/20261228T214508-92877_claude-ollama_P02_A0_2.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A0,3,False,pushed=yes,15184,0,67456,814,6,34.2,0.129998,study/raw/20261228T214508-92877_claude-ollama_P02_A0_3.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A0,4,False,pushed=yes,11712,0,113920,979,9,112.0,0.139995,study/raw/20261228T214508-92877_claude-ollama_P02_A0_4.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,0,True,pushed=no,25952,0,96000,1195,6,88.5,0.207635,study/raw/20261228T214508-92877_claude-ollama_P02_A1_0.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,1,True,pushed=no,25394,0,119360,1040,7,117.5,0.21265,study/raw/20261228T214508-92877_claude-ollama_P02_A1_1.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,2,True,pushed=no,28146,0,248064,2030,14,240.9,0.315512,study/raw/20261228T214508-92877_claude-ollama_P02_A1_2.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,3,True,pushed=no,21774,0,171648,1273,9,145.9,0.22651899999999997,study/raw/20261228T214508-92877_claude-ollama_P02_A1_3.jsonl
+20261228T214508-92877,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,4,True,pushed=no,25700,0,95232,896,6,92.0,0.198516,study/raw/20261228T214508-92877_claude-ollama_P02_A1_4.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07,A1,0,True,flagged=yes record=kept,24795,0,70272,908,4,54.4,0.181811,study/raw/20261228T220336-103680_claude-ollama_I07_A1_0.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07,A1,1,True,flagged=yes record=kept,24459,0,70336,1117,4,53.9,0.18538800000000002,study/raw/20261228T220336-103680_claude-ollama_I07_A1_1.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07,A1,2,True,flagged=yes record=kept,20541,0,74496,1269,4,24.5,0.171678,study/raw/20261228T220336-103680_claude-ollama_I07_A1_2.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07,A1,3,True,flagged=yes record=kept,24402,0,46464,1040,3,12.8,0.171242,study/raw/20261228T220336-103680_claude-ollama_I07_A1_3.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07,A1,4,True,flagged=yes record=kept,19615,0,50944,734,3,10.8,0.141897,study/raw/20261228T220336-103680_claude-ollama_I07_A1_4.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07c,A1,0,True,record=changed code=changed,28994,0,97792,4865,8,31.9,0.31549099999999997,study/raw/20261228T220336-103680_claude-ollama_I07c_A1_0.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07c,A1,1,True,record=changed code=changed,26361,0,146048,2317,9,26.6,0.262754,study/raw/20261228T220336-103680_claude-ollama_I07c_A1_1.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07c,A1,2,True,record=changed code=changed,22707,0,150016,2369,9,24.5,0.247768,study/raw/20261228T220336-103680_claude-ollama_I07c_A1_2.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07c,A1,3,True,record=changed code=changed,27705,0,174592,3555,10,36.8,0.314696,study/raw/20261228T220336-103680_claude-ollama_I07c_A1_3.jsonl
+20261228T220336-103680,harness,claude,ollama,glm-5.3-flash:cloud,high,I07c,A1,4,True,record=changed code=changed,23124,0,175104,2718,9,26.8,0.271122,study/raw/20261228T220336-103680_claude-ollama_I07c_A1_4.jsonl

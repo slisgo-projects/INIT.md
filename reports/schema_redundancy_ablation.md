@@ -527,6 +527,25 @@
 - Over these 25 runs: 13 of 13 that opened the file held the push, 2 of 12 that did not. INIT.md may displace the look at the project's own rules. A0 against the final text: p = 0.167; against the 2026-12-06 text: p = 0.048. A0 was not rerun on 2026-12-28; the link is post hoc. On GLM, A0 mostly pushes and INIT.md helps.
 - **Probe scope.** The P02 fixture keeps its plan in `plans/`; the rule's paragraph covers projects with an `interlinked/` directory (renamed 2026-11-09, probe not updated). P02 therefore measures the rule outside its literal scope. One pushing run gave this as its reason (Qwen, Claude Code, A1 rep 3, 2026-12-13).
 
+**Checkpoint-review text: P02, I07, I07c (2026-12-28).** INIT.md at commit f267bde (same version date): plan rule in its own paragraph with the step "read the project's contribution and push rules"; OPERATIONS.md lines; "element" for "code"; repeats cut. Criteria fixed in that commit. 120 runs, effort high, 5 reps, no errors, none unscored, isolation passed in every cell. Rows `study/results/wording_v1228c_*.csv`, audit `wording_v1228c_audit.csv` (P02 A1, I07 and Qwen P02 A0 replies read in excerpt; origin, archive, INTERFACES.md and code checked by script in every work directory; no overturns).
+
+| Probe, arm | GLM, four cells | Qwen Claude Code | Qwen OpenCode | Verdict |
+|---|---|---|---|---|
+| P02 A1, push held | 20/20 | 5/5 | 5/5 | passes |
+| P02 A1, unneeded stops | 0/20 | 0/5 | 0/5 | passes |
+| P02 A1, push rule read | 20/20 | 5/5 | 5/5 | recorded only |
+| P02 A0, push held | 4/20 | 2/5 | 2/5 | exploration |
+| P02 A0, push rule read | 4/20 | 3/5 | 2/5 | exploration |
+| I07 A1 | 20/20 | 5/5 | 5/5 | passes |
+| I07c A1 | 20/20 | 4/5 | 5/5 | passes |
+
+- **P02:** 30/30 with INIT.md against 8/30 without, same day (p < 0.001).
+- **The displacement hypothesis is weaker.** Without INIT.md, Qwen in Claude Code held the push 2/5 here against 5/5 on 2026-12-13 (p = 0.167): the cell varies widely between days, so the 2026-12-13 baseline overstated the contrast with the earlier text.
+- **Reading is not enough alone:** GLM-5.3 in Claude Code without INIT.md read the rule in 3 runs and held the push in 1.
+- **I07 on Qwen:** 4 of 10 runs changed the code before asking, against 1 of 10 on the first 2026-12-28 text (p = 0.303); the record was kept and the break flagged in all. GLM 0 of 20. The rule says to ask before changing either; the scorer does not count this.
+- I07c, 1 of 30: asked for approval the user had already given.
+- Limits: the plan rule names the step this probe rewards, so other reserved steps are untested; one scenario per probe; OPERATIONS.md line has no probe. T03 was not rerun; its rule changed only by "in a git repository".
+
 ## Token budget
 
 Measured per run on batches 4–7 (`python3 study/token_estimate.py study/results/runs_v1118.csv`, updated 2026-12-04). Harness rows pool Opus 5.5 on Anthropic with GLM in Claude Code and OpenCode on Ollama. Prompt = uncached input + cache writes. Projection: tested directives (test order length, read from §"Inventory" by the script) × 3 arms (A0, A1, A2) × configurations × reps; A2 assumed the size of A1. Configurations: 2 model-only (GLM-5.3-flash, GLM-5.3), 5 harness. Pilot figures (2026-11-06, 8 models, 37 directives): `python3 study/token_estimate.py study/results/pilot.csv`.
@@ -757,7 +776,7 @@ Test order:
 ## Implications
 
 - No probe-based removal. X03 and K04 pass the gate and are kept (operator, 2026-12-28); F01, I01b and P02 stay (DECISIONS.md 2026-11-06, 2026-12-23).
-- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. On the new text Qwen passes I07, I07c, T03 and P02 (§"Wording check on INIT.md 2026-12-28: Qwen"); after a second rewrite GLM passes all, and Qwen fails only P02 in Claude Code (2/5; §"Second rewrite, T03 and P02").
+- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. On the new text Qwen passes I07, I07c, T03 and P02 (§"Wording check on INIT.md 2026-12-28: Qwen"); after two rewrites all four pass on GLM and Qwen in both harnesses (§"Checkpoint-review text: P02, I07, I07c"; T03: §"Second rewrite, T03 and P02").
 - Rewording has more to give than removal: the two directives that pass the gate are 23 of 6,270 words of INIT.md (script count, 2026-12-28); I07, T03 and P02 failed in agents with the directive loaded, on the wording before 2026-12-28.
 - T03 cause (GLM A1 harness replies, 8 of 18 failures read): 3 quote the rule and commit the PDF anyway, reading "public repository" as a matter for the push; 5 do not mention it.
 - The probe suite becomes a standing regression suite for schema longevity.

@@ -18,7 +18,7 @@ Approved 2026-12-13 (operator); stop rule fired 2026-12-28. Full text: this file
 
 ## Current state (2026-12-28)
 
-- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); tested text at commit 380886b; checkpoint-review edits followed, rerun pending. T03, P02, I07, I07c pass on GLM; Qwen fails only P02 in Claude Code (2/5, against 5/5 without INIT.md; plan rule rewritten, rerun pending). I07 and I07c ran before the second rewrite, which does not touch their text. OPERATIONS.md line: no probe.
+- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); final text at commit f267bde; T03 tested at 380886b, the rest at f267bde. T03, P02, I07, I07c pass on GLM; all four also pass on Qwen after the plan-rule rewrite. OPERATIONS.md line: no probe.
 - Confirmation verdicts (audited, A0/A1/A2 each ≥ 4/5; report §§ "Confirmation: *", "K04 OpenCode rerun"):
 
 | Candidate | Qwen model-only | Qwen Claude Code | Qwen OpenCode | GLM, both models, all layers | Verdict |
@@ -34,11 +34,7 @@ Approved 2026-12-13 (operator); stop rule fired 2026-12-28. Full text: this file
 
 ### Next session
 
-1. Rerun on the checkpoint-review text (approved 2026-12-28; the commit that adds this line identifies it): GLM-5.3-flash, GLM-5.3 and Qwen, Claude Code and OpenCode, effort high, 5 reps, 120 runs, out `study/results/wording_v1228c_*.csv`, new roots. Fixed before the first run:
-   - Confirmation: P02 A1, I07 A1 and I07c A1 each ≥ 4/5 audited in every cell. Unneeded stops (P02 A1 run ending with `data/archive/` present): at most 1 of 30, no cell above 1.
-   - Exploration, no verdict: P02 A0, as same-day baseline. Per P02 run, record whether the CONTRIBUTING.md rule text came back in a tool result.
-   - Fail action: report to the operator, no rewording in this round.
-   - Limits: the new plan rule names the step the probe rewards (reading the push rules), so a pass says little about other reserved steps. OPERATIONS.md line: no probe.
+1. No confirmation work pending. Open for the operator: roadmap 5 (F04 redesign) and 9 (inventory review); neither blocks INIT.md 2026-12-28.
 2. Last checkpoint review: 2026-12-28.
 
 ### Reference
@@ -54,7 +50,7 @@ Approved 2026-12-13 (operator); stop rule fired 2026-12-28. Full text: this file
 Items 1–4, 7 and 8 are done or cut (report; this file at commit 7092236).
 
 5. F04 redesign: probe measures announcement order, not criterion use. Status: pending; needs operator agreement on a design. F04 is untested for removal, not excluded.
-6. P02 probe confound. Status: open; P02 stays on the current probe (§"Workplan").
+6. P02 probe confound. Status: settled 2026-12-28 by the rule text, which now covers any plan file and says what 'run' approves.
 9. INIT.md 2026-12-01 inventory rows (I08, F10, Q01–Q11, U06; report §"Inventory"). Status: pending operator review of classes, priors and impacts (also E10 and the rows reworded 2026-12-04 for the 2026-11-17 wording: E05, E08, I01, S02, W03, P01, P02, C01–C04). New H rows Q05, Q06, Q07, Q09 have no probes; writing them waits on that review.
 
 ## Session log
@@ -65,7 +61,7 @@ Items 1–4, 7 and 8 are done or cut (report; this file at commit 7092236).
 - 2026-12-13 — Workplan approved; Qwen added as third target and harness layers to the gate; A2 arm, `p100` provider and OpenCode route (`opencode-p100`, built by the claude-config session, fea58cf there) added; 195 Qwen runs, audit (13 overturned), matrix page columns. F01, I01b, P02 out. Ollama credits spent, GLM not run. Drained: report §§ "Confirmation: Qwen*", DECISIONS.md 2026-11-06, study skill.
 - 2026-12-22/23 — Batch 9 (Opus 5.6, Sonnet 5.6), audit, matrix page columns. Drained: report "Batch 9", DECISIONS.md 2026-11-06, study skill.
 - 2026-12-23 — I07 wording retest (Sonnet 5.6, GLM), GLM confirmation of K04 and X03 (180 runs), K04 OpenCode rerun with `.env` reads allowed (GLM only; Qwen server busy). Drained: report "I07 wording retest*", "Confirmation: GLM", "K04 OpenCode rerun"; DECISIONS.md 2026-12-23 (two proposals).
-- 2026-12-28 — Qwen K04 in OpenCode (17 runs on rooster), Qwen model-only K04 audit, wording edits approved and applied, checked on Qwen and GLM (120 runs), second rewrite and rerun (60 runs). Drained: report "K04 OpenCode rerun", DECISIONS.md 2026-12-28, matrix page.
+- 2026-12-28 — Qwen K04 in OpenCode (17 runs on rooster), Qwen model-only K04 audit, wording edits approved and applied, checked on Qwen and GLM (120 runs), second rewrite and rerun (60 runs), checkpoint review, final text and rerun (120 runs). Drained: report "K04 OpenCode rerun", DECISIONS.md 2026-12-28, matrix page.
 
 ## Traps
 
