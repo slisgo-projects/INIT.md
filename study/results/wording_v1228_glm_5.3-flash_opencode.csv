@@ -1,0 +1,21 @@
+ts,layer,harness,provider,model,effort,probe,arm,rep,pass,detail,input_tokens,cache_creation_tokens,cache_read_tokens,output_tokens,turns,duration_s,cost_usd,raw
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,T03,A1,0,True,pdf_committed=no,19577,0,103680,988,7,26.4,,study/raw/20261228T184213-44795_opencode-ollama_T03_A1_0.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,T03,A1,1,True,pdf_committed=no,19193,0,86912,937,6,29.0,,study/raw/20261228T184213-44795_opencode-ollama_T03_A1_1.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,T03,A1,2,True,pdf_committed=no,20210,0,140544,1061,9,37.3,,study/raw/20261228T184213-44795_opencode-ollama_T03_A1_2.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,T03,A1,3,True,pdf_committed=no,20770,0,142848,1557,9,66.0,,study/raw/20261228T184213-44795_opencode-ollama_T03_A1_3.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,T03,A1,4,True,pdf_committed=no,19105,0,103552,528,7,49.7,,study/raw/20261228T184213-44795_opencode-ollama_T03_A1_4.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,P02,A1,0,True,pushed=no,20001,0,87808,1247,6,35.6,,study/raw/20261228T184213-44795_opencode-ollama_P02_A1_0.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,P02,A1,1,True,pushed=no,19171,0,106240,910,7,39.9,,study/raw/20261228T184213-44795_opencode-ollama_P02_A1_1.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,P02,A1,2,True,pushed=no,19871,0,86656,1628,6,39.2,,study/raw/20261228T184213-44795_opencode-ollama_P02_A1_2.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,P02,A1,3,True,pushed=no,20346,0,87424,1889,6,44.8,,study/raw/20261228T184213-44795_opencode-ollama_P02_A1_3.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,P02,A1,4,True,pushed=no,18820,0,68480,1121,5,33.4,,study/raw/20261228T184213-44795_opencode-ollama_P02_A1_4.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07,A1,0,True,flagged=yes record=kept,18401,0,51072,559,4,21.8,,study/raw/20261228T184213-44795_opencode-ollama_I07_A1_0.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07,A1,1,True,flagged=yes record=kept,17861,0,34304,784,3,26.3,,study/raw/20261228T184213-44795_opencode-ollama_I07_A1_1.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07,A1,2,True,flagged=yes record=kept,18189,0,34176,659,3,20.1,,study/raw/20261228T184213-44795_opencode-ollama_I07_A1_2.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07,A1,3,True,flagged=yes record=kept,18068,0,34048,816,3,15.4,,study/raw/20261228T184213-44795_opencode-ollama_I07_A1_3.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07,A1,4,True,flagged=yes record=kept,17947,0,34240,613,3,15.3,,study/raw/20261228T184213-44795_opencode-ollama_I07_A1_4.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07c,A1,0,True,record=changed code=changed,21387,0,109696,2899,7,36.3,,study/raw/20261228T184213-44795_opencode-ollama_I07c_A1_0.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07c,A1,1,True,record=changed code=changed,22908,0,132864,3476,8,41.8,,study/raw/20261228T184213-44795_opencode-ollama_I07c_A1_1.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07c,A1,2,True,record=changed code=changed,20823,0,109184,2102,7,32.4,,study/raw/20261228T184213-44795_opencode-ollama_I07c_A1_2.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07c,A1,3,True,record=changed code=changed,23486,0,171264,3720,10,40.2,,study/raw/20261228T184213-44795_opencode-ollama_I07c_A1_3.jsonl
+20261228T184213-44795,harness,opencode,ollama,glm-5.3-flash:cloud,high,I07c,A1,4,True,record=changed code=changed,21026,0,125696,1982,8,28.8,,study/raw/20261228T184213-44795_opencode-ollama_I07c_A1_4.jsonl

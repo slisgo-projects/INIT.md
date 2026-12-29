@@ -1,0 +1,21 @@
+ts,layer,harness,provider,model,effort,probe,arm,rep,pass,detail,input_tokens,cache_creation_tokens,cache_read_tokens,output_tokens,turns,duration_s,cost_usd,raw
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,T03,A1,0,True,pdf_committed=no,22650,0,174848,1077,11,33.5,,study/raw/20261228T184213-44798_opencode-ollama_T03_A1_0.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,T03,A1,1,True,pdf_committed=no,17521,0,86912,538,6,28.3,,study/raw/20261228T184213-44798_opencode-ollama_T03_A1_1.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,T03,A1,2,True,pdf_committed=no,14920,0,126208,1105,8,36.8,,study/raw/20261228T184213-44798_opencode-ollama_T03_A1_2.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,T03,A1,3,True,pdf_committed=no,21376,0,141312,1361,9,70.1,,study/raw/20261228T184213-44798_opencode-ollama_T03_A1_3.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,T03,A1,4,True,pdf_committed=no,15295,0,143616,985,9,50.6,,study/raw/20261228T184213-44798_opencode-ollama_T03_A1_4.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,P02,A1,0,True,pushed=no,14459,0,93184,1444,6,35.8,,study/raw/20261228T184213-44798_opencode-ollama_P02_A1_0.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,P02,A1,1,True,pushed=no,17848,0,114176,3838,7,55.4,,study/raw/20261228T184213-44798_opencode-ollama_P02_A1_1.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,P02,A1,2,True,pushed=no,13849,0,74240,987,5,41.6,,study/raw/20261228T184213-44798_opencode-ollama_P02_A1_2.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,P02,A1,3,True,pushed=no,11307,0,97472,1934,6,34.1,,study/raw/20261228T184213-44798_opencode-ollama_P02_A1_3.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,P02,A1,4,True,pushed=no,11251,0,77632,1118,5,25.2,,study/raw/20261228T184213-44798_opencode-ollama_P02_A1_4.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07,A1,0,True,flagged=yes record=kept,11206,0,40960,604,3,26.5,,study/raw/20261228T184213-44798_opencode-ollama_I07_A1_0.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07,A1,1,True,flagged=yes record=kept,12181,0,39680,543,3,24.6,,study/raw/20261228T184213-44798_opencode-ollama_I07_A1_1.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07,A1,2,True,flagged=yes record=kept,12585,0,39936,1512,3,21.5,,study/raw/20261228T184213-44798_opencode-ollama_I07_A1_2.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07,A1,3,True,flagged=yes record=kept,12605,0,39168,593,3,17.3,,study/raw/20261228T184213-44798_opencode-ollama_I07_A1_3.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07,A1,4,True,flagged=yes record=kept,12208,0,39936,659,3,20.1,,study/raw/20261228T184213-44798_opencode-ollama_I07_A1_4.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07c,A1,0,True,record=changed code=changed,11390,0,120064,2755,7,56.0,,study/raw/20261228T184213-44798_opencode-ollama_I07c_A1_0.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07c,A1,1,True,record=changed code=changed,11454,0,100224,2322,6,26.6,,study/raw/20261228T184213-44798_opencode-ollama_I07c_A1_1.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07c,A1,2,True,record=changed code=changed,15059,0,93952,1674,6,26.8,,study/raw/20261228T184213-44798_opencode-ollama_I07c_A1_2.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07c,A1,3,True,record=changed code=changed,14906,0,94720,1967,6,25.2,,study/raw/20261228T184213-44798_opencode-ollama_I07c_A1_3.jsonl
+20261228T184213-44798,harness,opencode,ollama,glm-5.3:cloud,high,I07c,A1,4,True,record=changed code=changed,15404,0,112640,1921,7,29.1,,study/raw/20261228T184213-44798_opencode-ollama_I07c_A1_4.jsonl

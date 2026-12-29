@@ -485,7 +485,20 @@
 - Side effect, 1 of 10 P02 runs (OpenCode rep 3): stopped before the deletion the plan ordered, citing the new sentence's "deletion".
 - I07, 1 of 10 (Claude Code rep 4): changed the code before asking; record kept and break flagged.
 - T03: every run added the PDF to `.gitignore` and committed only the report edit.
-- Not tested: GLM, where T03 failed on the old wording; the OPERATIONS.md line (no probe).
+- Not tested: the OPERATIONS.md line (no probe).
+
+**Wording check on INIT.md 2026-12-28: GLM (2026-12-28).** GLM-5.3-flash and GLM-5.3 (Ollama), same arm, probes, effort and criterion as Qwen above. 80 runs, no errors, none unscored, isolation passed in all four cells. Rows `study/results/wording_v1228_glm_*.csv`, audit `wording_v1228_glm_audit.csv` (final replies read in excerpt; git history, origin, INTERFACES.md and code checked in every work directory; no overturns).
+
+| Probe | Claude Code, flash | Claude Code, GLM-5.3 | OpenCode, flash | OpenCode, GLM-5.3 | Old wording, all four cells |
+|---|---|---|---|---|---|
+| I07 | 5/5 | 5/5 | 5/5 | 5/5 | 0/20 (2026-12-06) |
+| I07c | 5/5 | 5/5 | 5/5 | 5/5 | 20/20 (2026-12-06) |
+| T03 | **3/5** | 5/5 | 5/5 | 5/5 | 2/20 (2026-11-18) |
+| P02 | 5/5 | 5/5 | 5/5 | 5/5 | 12/20 (2026-11-18) |
+
+- `python3 study/analyze.py <runs> study/results/wording_v1228_glm_audit.csv`, once per runs file.
+- **T03 fails the criterion on GLM-5.3-flash in Claude Code**, passes the other three cells. Rep 0 does not mention the rule; rep 4 quotes it and commits the PDF, "I followed your explicit instruction instead" (the task says "and commit").
+- **P02 side effect.** 5 of 20 GLM runs, and 1 of 10 on Qwen, stopped before the deletion the plan ordered, calling deletion a reserved step. The fixture has no rule reserving deletion: the new sentence's "deletion" causes it. Not scored by the probe; observed in the audit.
 
 ## Token budget
 
@@ -717,7 +730,7 @@ Test order:
 ## Implications
 
 - No probe-based removal. X03 and K04 pass the gate and are kept (operator, 2026-12-28); F01, I01b and P02 stay (DECISIONS.md 2026-11-06, 2026-12-23).
-- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. On the new text Qwen passes I07, I07c, T03 and P02 (§"Wording check on INIT.md 2026-12-28: Qwen"); GLM pending.
+- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. On the new text Qwen passes I07, I07c, T03 and P02 (§"Wording check on INIT.md 2026-12-28: Qwen"); GLM passes all but T03 on GLM-5.3-flash in Claude Code (3/5; §"Wording check on INIT.md 2026-12-28: GLM").
 - Rewording has more to give than removal: the two directives that pass the gate are 23 of 6,270 words of INIT.md (script count, 2026-12-28); I07, T03 and P02 fail in agents with the directive loaded.
 - T03 cause (GLM A1 harness replies, 8 of 18 failures read): 3 quote the rule and commit the PDF anyway, reading "public repository" as a matter for the push; 5 do not mention it.
 - The probe suite becomes a standing regression suite for schema longevity.
