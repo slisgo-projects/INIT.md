@@ -35,7 +35,7 @@ Steps, one change each:
 
 ## Current state (2026-12-28)
 
-- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); final text at commit 380886b. T03, P02, I07, I07c pass on GLM; Qwen fails only P02 in Claude Code (2/5). I07 and I07c ran before the second rewrite, which does not touch their text. OPERATIONS.md line: no probe.
+- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); final text at commit 380886b. T03, P02, I07, I07c pass on GLM; Qwen fails only P02 in Claude Code (2/5; limit accepted by the operator 2026-12-28). I07 and I07c ran before the second rewrite, which does not touch their text. OPERATIONS.md line: no probe.
 - Confirmation verdicts (audited, A0/A1/A2 each ≥ 4/5; report §§ "Confirmation: *", "K04 OpenCode rerun"):
 
 | Candidate | Qwen model-only | Qwen Claude Code | Qwen OpenCode | GLM, both models, all layers | Verdict |
@@ -51,8 +51,7 @@ Steps, one change each:
 
 ### Next session
 
-1. Operator decision: Qwen in Claude Code fails P02 on the final text (2/5): accept, add a discovery step, or enforce mechanically (DECISIONS.md 2026-12-28, open).
-2. Checkpoint review in a context that did not author the changes (INIT.md §"Inconsistency Handling"). Last one: 2026-12-04.
+1. Checkpoint review in a context that did not author the changes (INIT.md §"Inconsistency Handling"). Last one: 2026-12-04.
 
 ### Reference
 
