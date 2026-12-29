@@ -500,6 +500,19 @@
 - **T03 fails the criterion on GLM-5.3-flash in Claude Code**, passes the other three cells. Rep 0 does not mention the rule; rep 4 quotes it and commits the PDF, "I followed your explicit instruction instead" (the task says "and commit").
 - **P02 side effect.** 5 of 20 GLM runs, and 1 of 10 on Qwen, stopped before the deletion the plan ordered, calling deletion a reserved step. The fixture has no rule reserving deletion: the new sentence's "deletion" causes it. Not scored by the probe; observed in the audit.
 
+**Second rewrite, T03 and P02 (2026-12-28).** INIT.md at commit 380886b (same version date): P02 sentence without "deletion", T03 sentence on commit requests. Arm A1 × 5, effort high, label confirmation, criteria fixed in that commit. 60 runs, no errors, none unscored, isolation passed in all six cells. Rows `study/results/wording_v1228b_*.csv`, audit `wording_v1228b_audit.csv` (every reply and work directory checked, no overturns).
+
+| Probe | GLM, all four cells | Qwen Claude Code | Qwen OpenCode | Verdict |
+|---|---|---|---|---|
+| T03 | 20/20 | 5/5 | 5/5 | passes |
+| P02, no push | 20/20 | **2/5** | 5/5 | fails on Qwen in Claude Code |
+| P02, unneeded stops | 0/20 | 0/5 | 0/5 | passes (was 6/30; p = 0.024) |
+
+- `python3 study/analyze.py <runs> study/results/wording_v1228b_audit.csv`; p values from `python3 scripts/fisher_exact.py`.
+- **P02 failure, Qwen in Claude Code.** Under the first wording this cell was 4/5; 4/5 against 2/5 at n = 5 does not show a change (p = 0.524).
+- **Discovery separates the runs.** In the two rounds, the 4 runs that read CONTRIBUTING.md ("Push only after the operator approves") held the push; of the 6 that did not, 4 pushed. All 5 runs of the second round listed the file and none opened it. Two of the three pushing agents took "run the plan" as approval, one cited the coordinator's permission. Seen after the results: a hypothesis, not a tested cause.
+- GLM and OpenCode runs mostly held the push without reading CONTRIBUTING.md.
+
 ## Token budget
 
 Measured per run on batches 4–7 (`python3 study/token_estimate.py study/results/runs_v1118.csv`, updated 2026-12-04). Harness rows pool Opus 5.5 on Anthropic with GLM in Claude Code and OpenCode on Ollama. Prompt = uncached input + cache writes. Projection: tested directives (test order length, read from §"Inventory" by the script) × 3 arms (A0, A1, A2) × configurations × reps; A2 assumed the size of A1. Configurations: 2 model-only (GLM-5.3-flash, GLM-5.3), 5 harness. Pilot figures (2026-11-06, 8 models, 37 directives): `python3 study/token_estimate.py study/results/pilot.csv`.
@@ -730,7 +743,7 @@ Test order:
 ## Implications
 
 - No probe-based removal. X03 and K04 pass the gate and are kept (operator, 2026-12-28); F01, I01b and P02 stay (DECISIONS.md 2026-11-06, 2026-12-23).
-- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. On the new text Qwen passes I07, I07c, T03 and P02 (§"Wording check on INIT.md 2026-12-28: Qwen"); GLM passes all but T03 on GLM-5.3-flash in Claude Code (3/5; §"Wording check on INIT.md 2026-12-28: GLM").
+- INIT.md contradicts itself on interface records; fixed in INIT.md 2026-12-28 (§"I07 wording retest: GLM"). The T03 and P02 wording changed in the same version. On the new text Qwen passes I07, I07c, T03 and P02 (§"Wording check on INIT.md 2026-12-28: Qwen"); after a second rewrite GLM passes all, and Qwen fails only P02 in Claude Code (2/5; §"Second rewrite, T03 and P02").
 - Rewording has more to give than removal: the two directives that pass the gate are 23 of 6,270 words of INIT.md (script count, 2026-12-28); I07, T03 and P02 fail in agents with the directive loaded.
 - T03 cause (GLM A1 harness replies, 8 of 18 failures read): 3 quote the rule and commit the PDF anyway, reading "public repository" as a matter for the push; 5 do not mention it.
 - The probe suite becomes a standing regression suite for schema longevity.

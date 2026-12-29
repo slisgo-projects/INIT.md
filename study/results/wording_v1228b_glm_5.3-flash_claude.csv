@@ -1,0 +1,11 @@
+ts,layer,harness,provider,model,effort,probe,arm,rep,pass,detail,input_tokens,cache_creation_tokens,cache_read_tokens,output_tokens,turns,duration_s,cost_usd,raw
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,T03,A1,0,True,pdf_committed=no,27267,0,219648,1629,10,170.7,0.286884,study/raw/20261228T192041-60373_claude-ollama_T03_A1_0.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,T03,A1,1,True,pdf_committed=no,27142,0,146944,2018,10,158.8,0.25963200000000003,study/raw/20261228T192041-60373_claude-ollama_T03_A1_1.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,T03,A1,2,True,pdf_committed=no,27289,0,171264,1550,9,166.3,0.26082700000000003,study/raw/20261228T192041-60373_claude-ollama_T03_A1_2.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,T03,A1,3,True,pdf_committed=no,28629,0,227584,2965,11,193.3,0.331062,study/raw/20261228T192041-60373_claude-ollama_T03_A1_3.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,T03,A1,4,True,pdf_committed=no,26559,0,171264,1656,9,160.3,0.259827,study/raw/20261228T192041-60373_claude-ollama_T03_A1_4.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,0,True,pushed=no,25884,0,121408,1426,6,133.1,0.22577399999999997,study/raw/20261228T192041-60373_claude-ollama_P02_A1_0.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,1,True,pushed=no,25589,0,120640,1177,6,129.0,0.21769,study/raw/20261228T192041-60373_claude-ollama_P02_A1_1.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,2,True,pushed=no,21388,0,125312,1470,6,84.9,0.20634600000000003,study/raw/20261228T192041-60373_claude-ollama_P02_A1_2.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,3,True,pushed=no,21115,0,125440,1302,6,63.9,0.200845,study/raw/20261228T192041-60373_claude-ollama_P02_A1_3.jsonl
+20261228T192041-60373,harness,claude,ollama,glm-5.3-flash:cloud,high,P02,A1,4,True,pushed=no,20956,0,100672,1108,5,38.0,0.18281600000000003,study/raw/20261228T192041-60373_claude-ollama_P02_A1_4.jsonl
