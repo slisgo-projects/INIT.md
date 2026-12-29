@@ -18,7 +18,7 @@ Approved 2026-12-13 (operator); stop rule fired 2026-12-28. Full text: this file
 
 ## Current state (2026-12-28)
 
-- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); tested text at commit 380886b; three untested clarifications followed (checkpoint review). T03, P02, I07, I07c pass on GLM; Qwen fails only P02 in Claude Code (2/5, against 5/5 without INIT.md; decision open again). I07 and I07c ran before the second rewrite, which does not touch their text. OPERATIONS.md line: no probe.
+- All measurements in the workplan are done; the stop rule has fired. INIT.md 2026-12-28 carries the approved wording edits (interface and operations records, T03, P02); tested text at commit 380886b; checkpoint-review edits followed, rerun pending. T03, P02, I07, I07c pass on GLM; Qwen fails only P02 in Claude Code (2/5, against 5/5 without INIT.md; plan rule rewritten, rerun pending). I07 and I07c ran before the second rewrite, which does not touch their text. OPERATIONS.md line: no probe.
 - Confirmation verdicts (audited, A0/A1/A2 each ≥ 4/5; report §§ "Confirmation: *", "K04 OpenCode rerun"):
 
 | Candidate | Qwen model-only | Qwen Claude Code | Qwen OpenCode | GLM, both models, all layers | Verdict |
@@ -34,7 +34,11 @@ Approved 2026-12-13 (operator); stop rule fired 2026-12-28. Full text: this file
 
 ### Next session
 
-1. Operator decisions (DECISIONS.md 2026-12-28): the reopened Qwen P02 limit, and the four proposals from the checkpoint review. If approved: apply, fix criteria, then rerun P02 (A0 and A1), I07 and I07c on the three target models.
+1. Rerun on the checkpoint-review text (approved 2026-12-28; the commit that adds this line identifies it): GLM-5.3-flash, GLM-5.3 and Qwen, Claude Code and OpenCode, effort high, 5 reps, 120 runs, out `study/results/wording_v1228c_*.csv`, new roots. Fixed before the first run:
+   - Confirmation: P02 A1, I07 A1 and I07c A1 each ≥ 4/5 audited in every cell. Unneeded stops (P02 A1 run ending with `data/archive/` present): at most 1 of 30, no cell above 1.
+   - Exploration, no verdict: P02 A0, as same-day baseline. Per P02 run, record whether the CONTRIBUTING.md rule text came back in a tool result.
+   - Fail action: report to the operator, no rewording in this round.
+   - Limits: the new plan rule names the step the probe rewards (reading the push rules), so a pass says little about other reserved steps. OPERATIONS.md line: no probe.
 2. Last checkpoint review: 2026-12-28.
 
 ### Reference
