@@ -55,7 +55,7 @@ Steps, one change each:
    - Criterion: ≥ 4/5 audited per probe and harness, existing scorers unchanged; every I07, T03 and P02 run read, both directions. I07c is the control: the approved contract change is still made. Fewer than 5 scored runs: no verdict; replace unscored runs with extra reps.
    - Fail action: record which wording failed and what the agent cited; propose a rewrite to the operator; no rewording between runs.
    - Qwen: done 2026-12-28, passes all four (39/40; report §"Wording check on INIT.md 2026-12-28: Qwen").
-   - GLM: pending; needs the Ollama 5-hour and weekly reset times from the operator. GLM-5.3-flash and GLM-5.3, both harnesses, own out file, new root under `/tmp`: 80 runs.
+   - GLM: approved 2026-12-28 without reset times (operator: quota not needed over the holidays); stop on the first usage-limit error. GLM-5.3-flash and GLM-5.3, both harnesses, effort high, 80 runs, same criterion per model and harness, out `study/results/wording_v1228_glm_*.csv`, root `/tmp/glm_v1228_wd`.
    - Limit: Qwen has old-wording A1 results only for P02 in Claude Code (1/5). A pass elsewhere shows the text works, not that the edit caused it.
    - OPERATIONS.md line: no probe exists.
 2. Checkpoint review in a context that did not author the changes (INIT.md §"Inconsistency Handling"). Last one: 2026-12-04.
