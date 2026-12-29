@@ -31,7 +31,7 @@ First move: read VISION.md and the user's suggestions. Populate CLAUDE.md per §
 
 MOTIVATION.md is drafted iteratively across sessions, not in a single pass. Capture motivation material whenever the user surfaces it, regardless of which sequential file is currently in focus.
 
-During initial setup, advance one sequential file at a time. Confirm satisfaction before proceeding. After setup, edits follow §"File Updates" with no confirmation gate.
+During initial setup, advance one sequential file at a time. Confirm satisfaction before proceeding. After setup, edits follow §"File Updates" with no confirmation gate, except where §"Inconsistency Handling" requires asking.
 
 # Inconsistency Handling
 
@@ -79,7 +79,7 @@ When the user requests a change mid-project: touch the requested file, then prop
 
 **Propagation checklist.** For each first-hop candidate, check whether the edit forces an update:
 - ARCHITECTURE.md — element entries, dependencies, file or component enumerations.
-- INTERFACES.md — contracts at element boundaries the edit crosses.
+- INTERFACES.md — contracts at element boundaries the edit crosses; ask before changing an entry (§"Inconsistency Handling").
 - IMPLEMENTATION.md — phases touching affected elements.
 - USE_CASES.md — category implications or per-use-case entries affected.
 - VALIDATION.md — V&V criteria affected.
@@ -524,7 +524,7 @@ Per topic report:
 - References, at the end: per source, author or publisher, title, date, URL or path, and whether it was read in full or seen only as a search summary.
 
 Rules:
-- Where a reference can be downloaded, save a copy to `reference/`, add that path to `.gitignore` in the same step, and add its local path to the entry.
+- Where a reference can be downloaded, save a copy to `reference/`, in a git repository add that path to `.gitignore` in the same step, and add its local path to the entry.
 - Cite each topic report, path-qualified, from the flowdown file where its findings are load-bearing.
 - Not read on context refresh; load when the session touches the file's topic.
 - Report files persist; they do not move or integrate. When findings are overturned, mark the report superseded with a pointer rather than deleting it, so decisions that cited it stay traceable.

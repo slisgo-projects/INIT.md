@@ -43,7 +43,7 @@ Auto-load entry point per project: taxonomy stub + `@CODING_PRACTICES.md` / `@IN
 
 ### 6. Human companion (HUMAN.md)
 
-Sustainability framing, human responsibilities list, prose argument for team-of-one solo work over multi-year timeframes. An optional companion in `ancillary/` — not required for downstream projects. Sits outside the flowdown — not referenced from INIT.md.
+Sustainability framing, human responsibilities list, prose argument for team-of-one solo work over multi-year timeframes. An optional companion in `ancillary/` — not required for downstream projects. Sits outside the flowdown.
 
 - **Depends on:** team-of-one targeting in VISION.md.
 - **Risk:** obsolete if team-of-one assumption breaks. Otherwise the most enduring element — sustainability concerns persist regardless of AI capability shifts.
@@ -53,7 +53,7 @@ Sustainability framing, human responsibilities list, prose argument for team-of-
 Reusable AI coding behavioral guidelines, imported into downstream CLAUDE.md per Bootstrap mechanism (5); added to the tool's auto-load configuration or pasted where the tool does not expand imports.
 
 - **Depends on:** Bootstrap mechanism (5) for the import instruction.
-- **Risk:** conflicts with downstream projects' existing conventions; merge friction. Mitigated by INIT.md instruction to "merge with project-specific guidance."
+- **Risk:** conflicts with downstream projects' existing conventions; merge friction. Mitigated by INIT.md §"CLAUDE.md Bootstrap": project-specific coding guidance goes in CLAUDE.md beside the import.
 
 ### 8. Bootstrap installer (`scripts/install_init.py`)
 

@@ -87,7 +87,7 @@ Seven groups of documents, plus a few files that hold the instructions themselve
 - **Sequential**, drafted in order: `INSPIRATIONS.md`, `ARCHITECTURE.md`, `USE_CASES.md`, `VALIDATION.md`, `IMPLEMENTATION.md`.
 - **Cross-cutting**, used throughout: `GLOSSARY.md`, `CONSTRAINTS.md`, `INTERFACES.md`, `DECISIONS.md`, and `OPERATIONS.md` once something is deployed.
 - **Scaffolding:** working design notes for a project phase, in `scaffolding/`.
-- **Reference:** background material from outside, in `reference/`. This includes copies of the sources that Claude's reports cite, kept locally. Don't publish copies of other people's articles.
+- **Reference:** background material from outside, in `reference/`. This includes copies of the sources that Claude's reports cite, kept locally. Don't commit or publish copies of other people's articles.
 - **Reports:** short write-ups of investigations Claude ran, in `reports/`, each ending with its list of references.
 - **Continuity:** handover notes for long-running pieces of work, in `handover/`.
 - **Instruction files:** `INIT.md` (the rules), `USE_CASE_INIT.md` (how to describe a use case), `CODING_PRACTICES.md` (habits for the AI), and `CLAUDE.md` (the auto-loaded starter file).
