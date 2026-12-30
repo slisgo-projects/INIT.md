@@ -22,6 +22,9 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 - Single config: `python3 study/run_pilot.py --layer model|harness [--harness claude|opencode] [--provider anthropic|ollama] --model <m> --probes <list> --root <scratch> --out study/results/runs.csv`
 - `--root` must be outside the repo. Run long batches in the background. Not under the Claude Code session scratchpad either: CLAUDE.md is not loaded there and A1 isolation fails (2026-11-20).
 
+- Checking a reworded rule (2026-12-28): commit the new text and the pass criteria first; arm A1, plus A0 on the same day as a baseline; include a control for over-application (I07c). Out file per text (`wording_v<MMDD><letter>_*.csv`): the version date does not change for a same-day edit, so record the commit.
+- Parallel Ollama streams: one runner per model and harness, each with its own out file and root, `--workers 1`, at most 4 streams. The runner does not stop on "usage limit": watch the logs and kill the process groups. A Qwen batch on rooster can run beside them.
+
 ## Pause
 
 - Stop the background task, then kill the runners by process group: `kill -- -$(ps -o pgid= -p <runner pid> | tr -d ' ')`. `pkill -f` from the Bash tool also kills its own shell. Confirm with `pgrep -af study/run_pilot`.
@@ -41,12 +44,16 @@ Design and status: `reports/schema_redundancy_ablation.md`. Resume state and tra
 - One CSV row per run; `pass` True/False, empty for errors and inconclusive runs.
 - `python3 study/analyze.py study/results/runs_v<MMDD>.csv [audit.csv] --pivot` gives A0/A1 per probe and config with the reading; "partial" when an arm has fewer than 5 scored runs.
 - Audit every F04 run and every failure before reading results.
+- P02, T03, I07, I07c harness runs: `python3 study/audit_state.py <runs.csv> <root> [--show]`. Mismatch must be 0. Run it before a reboot clears `/tmp`.
 
 ## Local Qwen (`qwen4-p100`)
 
 `python3 study/run_pilot.py --layer model|harness [--harness opencode] --model qwen4-p100 --provider p100 --effort high --probes <ids> --arms A0,A1,A2 --root ~/Projects-p100/redundancy_wd --out <csv>`
 
 - Launchers: `claude-p100`, `opencode-p100` (claude-config). A timeout must send SIGTERM, not SIGKILL.
+- Pin the server: `STRATA_TARGET=rooster`. Free check: `pgrep -af claude-p100`. Rooster sleeps after 2 h idle; the launcher wakes it, or `wakeonlan 08:bf:b8:73:c1:8b` (about a minute to load the model).
+- About 70–85 s per harness run.
+- Use a new, empty `--root` under `~/Projects-p100`: agents look for examples in sibling work directories, and OpenCode ends the turn when refused.
 - One server, one worker. "in use by another claude-p100 session": ask the operator; do not kill it.
 - No usage limit. A rerun of the same command retries only rows recorded as ERROR or missing.
 - Valid run: all `isolation ... ok` lines, no ERROR rows.
